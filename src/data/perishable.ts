@@ -77,13 +77,18 @@ export const PERISHABLE = {
      quantum page already cites sixteen times for exactly these statuses; the
      check date is that page's own last read of it. "Updated in real time" is
      a claim about the register itself, so a quarterly re-read is the cadence:
-     if the register stops moving, the claim stops being true. */
+     if the register stops moving, the claim stops being true.
+     RE-READ 2026-12-03 with the quantum page's table: StarkWare rebuilt the
+     register as the Hub's roadmap page ("Last updated: 24 November 2026"),
+     which now carries the migration register and a 2027 target, and the
+     quantum page's rows cite it there. The source moves with them so this
+     entry keeps citing the same page as the rows; the wording stands. */
   "pq-roadmap-public": {
     text: "a committed roadmap to full end-to-end post-quantum security is public and updated in real time",
-    src: "https://quantum.starkware.co/migration-register",
-    checked: "2026-09-09",
-    breaks: "2026-12-09",
-    note: "StarkWare Quantum Hub, migration register: the public, per-surface register of Starknet's post-quantum migration, the same source the quantum page's surface rows cite",
+    src: "https://quantum.starkware.co/roadmap",
+    checked: "2026-12-03",
+    breaks: "2027-03-03",
+    note: "StarkWare Quantum Hub, roadmap and migration register (updated 24 November 2026): the public, per-surface register of Starknet's post-quantum migration, the same source the quantum page's surface rows cite",
   },
   /* The industry's converging deadline: the quantum page's section 01
      names Microsoft, Google and IBM at the same year and links each; its
