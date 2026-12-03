@@ -199,10 +199,12 @@ if (MOUNT) {
         /* width/height stamped on the ROOT; the file already carries its fill
            on the root too, so nothing is injected into a <path>. See the
            header note. */
-        /* WIDTH AND HEIGHT ON THE ROOT, and NOTHING ELSE. The file's five
-           paths carry their own fills (#0C0C4F disc, #EC796B and #FAFAFA
-           mark), and those fills are what the sampler below reads to tell the
-           disc from the mark, so a root fill would flatten the whole thing to
+        /* WIDTH AND HEIGHT ON THE ROOT, and NOTHING ELSE. The file's four
+           paths carry their own fills (#272727 disc, #FAFAFA star, wing and
+           dot; 2026-12-03, the new logo; it was five paths with a navy disc
+           and coral swoosh before), and those fills are what the sampler
+           below reads to tell the disc from the mark, so a root fill would
+           flatten the whole thing to
            one solid colour and the mark would rasterise as a featureless
            ball. Nothing is injected into a <path> either: a fill on a <path>
            yields an SVG Chrome silently refuses to decode. Both traps are in
@@ -241,9 +243,12 @@ if (MOUNT) {
            pixel inside the coin is a candidate at equal weight, which is what
            rasterises as a featureless ball (measured: 206,034 identical
            hits). So each lit pixel also carries its perceived luminance. The
-           #0C0C4F disc lands near 0.05 and becomes sparse dim dust; the
-           #FAFAFA and #EC796B mark paths land near 0.98 and 0.60 and become
-           the bright drawing inside it. That is the whole reason this page
+           #272727 disc lands near 0.15 and becomes sparse dim dust; the
+           #FAFAFA glyph lands near 0.98 and becomes the bright drawing inside
+           it (2026-12-03, new logo; the old navy disc sat near 0.05 and the
+           coral swoosh near 0.60, so LUM_TH 0.30 splits both). The wing's
+           cut-out slit shows the disc through it, so it samples as dim dust
+           too and stays open. That is the whole reason this page
            can sample the disc variant and still read as the Starknet mark
            rather than as quantum's cloud with a fill behind it. */
         const LUM_TH = 0.30;
