@@ -3,7 +3,7 @@
 Live STRK dashboard: price, market cap, staking (STRK and BTC), TVL, users, revenue and STRK20 privacy metrics: with tokenomics, unlocks and history.
 
 - Page: https://starknetthesis.io/strk
-- Last modified: 2026-12-04
+- Last modified: 2026-11-19
 - Author: Lyskey
 - Disclosure: Website made for educational purposes only. This is not financial advice. Always DYOR. A personal project, not affiliated with or endorsed by StarkWare. All views expressed here are my own.
 - Live numbers: Figures marked live are refreshed in the browser; the values here are the last ones committed to the site.
@@ -97,17 +97,13 @@ What comes next Proposed
 
 ### STRK, the native asset of Starknet L1. {#strk-on-starknet-l1}
 
-On December 3, 2026, Eli Ben-Sasson published the vision for Starknet L1: a lean, quantum-resistant base layer that only holds and moves assets, with today’s Starknet settling to it as an L2. This is the role it gives STRK.
+On December 3, 2026, Eli Ben-Sasson published [the vision for Starknet L1](https://x.com/EliBenSasson/status/2128529650976473282): a lean, quantum-resistant base layer that only holds and moves assets, with today’s Starknet settling to it as an L2. This is the role it gives STRK.
 
 - Native asset: STRK will be the base layer’s native token and its first supported asset.
 - Source of truth: Once mainnet launches, Starknet L1 becomes the source of truth for STRK.
 - Security: New STRK issuance secures the base layer and the L2s on top of it.
 - Capped supply: The issuance rate decreases over time, with total supply converging to a hard cap. The paper gives no figure yet.
 - Timeline: Testnet in 45 days, mainnet targeted for Q1 2027.
-
-These are proposed designs and targets. They may change, and they remain subject to further development, audits and governance votes. The supply rules are due in the technical documents of the coming weeks.
-
-[Eli Ben-Sasson, “Starknet L1: Post-Quantum Money”, 3 Dec 2026](https://x.com/EliBenSasson/status/2128529650976473282) · read 2026-12-04 · [The quantum case](https://starknetthesis.io/quantum)
 
 ## 03 · The convergence {#the-convergence}
 
