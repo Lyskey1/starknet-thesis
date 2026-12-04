@@ -79,6 +79,10 @@ export const HomeView = async () => {
       <link rel="stylesheet" href="/css/th-hero.css" precedence="shared" />
       {/* eslint-disable-next-line @next/next/no-css-tags */}
       <link rel="stylesheet" href="/css/th-selector.css" precedence="shared" />
+      {/* The landing's Markdown copy for agents (2026-12-04), the same
+          discovery link the static pages carry; React hoists it into
+          <head>. Written by scripts/build-agent-files.js. */}
+      <link rel="alternate" type="text/markdown" href="/index.md" title="Markdown copy of this page" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(getFaqStructuredData(homeFaq, claims)) }}

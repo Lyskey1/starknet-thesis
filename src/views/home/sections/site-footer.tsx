@@ -186,9 +186,41 @@ export const SiteFooter = ({ copy }: SiteFooterProps) => {
           </span>
         </div>
       </div>
+
+      {/* FOR AI AGENTS (2026-12-04): the footer's last line, the port of
+          `nav.vc-agents` in vesper-chrome.css. The label in the stronger
+          ink, then three quiet links; every item is a 44px-tall flex box
+          (the site's tap ring) and the row wraps at phone width. The files
+          are written on every build by scripts/build-agent-files.js; this
+          page's own Markdown copy is /index.md. */}
+      <nav
+        aria-label="For AI agents"
+        className="vc-agents mx-auto -mt-[28px] flex w-[calc(100%-48px)] max-w-[1392px] flex-wrap items-center gap-x-[24px] pb-[24px] font-[family-name:var(--font-plex-mono)] text-[12px] leading-[1.2] tracking-[0.06em] max-[700px]:-mt-[24px] max-[700px]:gap-x-[18px] max-[700px]:pb-[20px]"
+      >
+        <span className="vc-agents-k mr-[4px] inline-flex min-h-[44px] items-center font-medium tracking-[0.14em] text-[#fafafa] uppercase">
+          For AI agents
+        </span>
+        {AGENT_LINKS.map((link) => (
+          <a
+            key={link.href}
+            href={link.href}
+            type={link.type}
+            className="inline-flex min-h-[44px] items-center text-[rgba(250,250,250,0.55)] underline decoration-transparent decoration-1 underline-offset-4 transition-colors duration-250 hover:text-[#fafafa] hover:decoration-current focus-visible:text-[#fafafa] focus-visible:decoration-current"
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
     </footer>
   );
 };
+
+/** The FOR AI AGENTS row's links; the landing's Markdown copy is /index.md. */
+const AGENT_LINKS = [
+  { label: "llms.txt", href: "/llms.txt", type: undefined },
+  { label: "Markdown copy of this page", href: "/index.md", type: "text/markdown" },
+  { label: "Site as JSON", href: "/thesis.json", type: "application/json" },
+] as const;
 
 /** The `.vc-btn i` chevron: a bare corner rotated 45deg, no icon font. */
 const Arrow = () => (

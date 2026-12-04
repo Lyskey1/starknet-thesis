@@ -23,7 +23,23 @@ const nextConfig: NextConfig = {
   // fonts.googleapis.com, and getting that wrong silently breaks the page, so
   // it is deliberately scoped to the one directive that cannot.
   async headers() {
+    /* The "For AI agents" files (2026-12-04), written into public/ by
+       scripts/build-agent-files.js. Each Markdown copy is served as Markdown
+       and names its page as canonical, so a search engine treats it as an
+       alternate of the page rather than a duplicate. None of these paths
+       meets a rewrite or a redirect: those match `/<page>` and
+       `/<page>.html` only. */
+    const agentFiles = ["", ...STATIC_PAGES].map((page) => ({
+      source: `/${page || "index"}.md`,
+      headers: [
+        { key: "Content-Type", value: "text/markdown; charset=utf-8" },
+        { key: "Link", value: `<https://starknetthesis.io/${page}>; rel="canonical"` },
+      ],
+    }));
     return [
+      ...agentFiles,
+      { source: "/thesis.json", headers: [{ key: "Content-Type", value: "application/json; charset=utf-8" }] },
+      { source: "/llms.txt", headers: [{ key: "Content-Type", value: "text/plain; charset=utf-8" }] },
       {
         source: "/:path*",
         headers: [

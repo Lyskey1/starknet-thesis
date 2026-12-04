@@ -192,6 +192,19 @@ header.vc-header .vc-logo { position: relative; }
 header.vc-header .vc-logo::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; bottom: -12px; }
 footer.vc-footer .dgf-bar .dgf-status, footer.vc-footer .dgf-bar .dgf-status:hover { color: inherit; }
 footer.vc-footer .dgf-bar .status { font-size: 12px; }
+/* row 4, FOR AI AGENTS (2026-12-04): the footer's last line. A mono label in
+   the stronger ink, then three quiet links in the baseline bar's ink:
+   llms.txt, the page's own Markdown copy, the site as JSON (all written by
+   scripts/build-agent-files.js). Each item is a 44px-tall flex box, the
+   site's tap ring, so the row needs no invisible overlay; it wraps cleanly
+   at phone width. The nav is in the bare-nav neutraliser below.
+   KEEP IN SYNC: the landing's React port in
+   src/views/home/sections/site-footer.tsx. */
+footer.vc-footer nav.vc-agents { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 0 24px; width: calc(100% - 48px); max-width: 1392px; margin: -28px auto 0; padding: 0 0 24px; font-family: var(--vc-mono); font-size: 12px; line-height: 1.2; letter-spacing: .06em; }
+footer.vc-footer .vc-agents-k { display: inline-flex; align-items: center; min-height: 44px; margin-right: 4px; color: var(--vc-text); font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
+footer.vc-footer .vc-agents a { display: inline-flex; align-items: center; min-height: 44px; color: rgba(250,250,250,.55); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; text-decoration-thickness: 1px; transition: color .25s, text-decoration-color .25s; }
+footer.vc-footer .vc-agents a:hover, footer.vc-footer .vc-agents a:focus-visible { color: var(--vc-text); text-decoration-color: currentColor; }
+@media (max-width: 700px) { footer.vc-footer nav.vc-agents { margin-top: -24px; gap: 0 18px; padding-bottom: 20px; } }
 /* single column below 700px: rows stack, all left-aligned on the container */
 @media (max-width: 700px) {
   footer.vc-footer .dgf-grid { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
