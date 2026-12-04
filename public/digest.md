@@ -3,7 +3,7 @@
 Weekly roundups, monthly digests and research notes covering what is shipping and changing across the Starknet ecosystem, from the Starknet Research newsletter.
 
 - Page: https://starknetthesis.io/digest
-- Last modified: 2026-11-30
+- Last modified: 2026-12-04
 - Author: Lyskey
 - Disclosure: Website made for educational purposes only. This is not financial advice. Always DYOR. A personal project, not affiliated with or endorsed by StarkWare. All views expressed here are my own.
 - Live numbers: Figures marked live are refreshed in the browser; the values here are the last ones committed to the site.

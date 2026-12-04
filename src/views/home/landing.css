@@ -152,6 +152,14 @@ footer.vc-footer .dgf-bar a::before { content: ""; position: absolute; inset: -6
 .problems .qw-ch { height: 388px; }
 .lp-nowrap { white-space: nowrap; }
 .problems .qw-ch .th-stark-duo { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 0 44px; height: 100%; align-items: center; }
+/* (2026-12-04) the quantum body gained a sentence ("Next: [[l1-vision]]."):
+   between 981px and 1119px its copy column was too narrow and the text ran
+   past the fixed 388px panel, clipping "Read Quantum" (up to ~50px at
+   981px). The object column narrows there instead, so the panel keeps its
+   height, the three panels stay equal and nothing jumps between tabs. */
+@media (min-width: 981px) and (max-width: 1119px) {
+  .problems .qw-ch .th-stark-duo { grid-template-columns: minmax(0, 1fr) minmax(0, 300px); }
+}
 .problems .th-st-item { height: 100%; }
 .lp-copy { max-width: 560px; }
 .lp-h3 { margin: 0 0 10px; font-family: var(--display); font-weight: 800; font-size: 24px; letter-spacing: -.015em; line-height: 1.2; color: var(--white); }

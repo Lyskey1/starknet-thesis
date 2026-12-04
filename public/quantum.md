@@ -530,7 +530,7 @@ Fallback Starknet’s sequencer can already post state diffs as calldata instead
 
 **Base layer** {#base-layer}: On October 8, 2026, StarkWare CEO [Eli Ben-Sasson](https://x.com/EliBenSasson/status/2108110129572741426) asked publicly whether Starknet should become an L1 for post-quantum agility, and [Starknet](https://x.com/Starknet/status/2108113391525204034) confirmed the same day that it was actively considering it. A non-binding [Snapshot poll](https://starkware.co/blog/whats-next-following-the-starknet-l1-vote/) of STRK stakers and delegators followed from October 15 to 22: 93.52% of voting power backed researching it, with 3,236 votes cast.
 
-On December 3, 2026, Ben-Sasson set out the plan in a [vision paper](https://unchainedcrypto.com/starkware-proposes-a-post-quantum-vault-chain-under-starknet-targets-mainnet-in-early-2027/), “Starknet L1: Safe Ground for Money”. It proposes a new base chain that handles transfers only, with its security resting on hash functions alone. STRK would be its native asset, and today’s Starknet would keep running as a layer on top of it instead of on top of Ethereum.
+On December 3, 2026, Ben-Sasson set out the plan in a [vision paper](https://x.com/EliBenSasson/status/2128529650976473282), “Starknet L1: Post-Quantum Money”. It proposes a lean base chain that only holds and moves assets, whose first signature schemes are all hash-based. STRK would be its native asset, and today’s Starknet would keep running as a layer on top of it, settling to it through ZK-STARKs.
 
 Roadmap
 
@@ -539,7 +539,7 @@ Roadmap
 - Testnet within the next 45 days
 - Mainnet targeted for Q1 2027
 
-(sources: https://unchainedcrypto.com/starkware-proposes-a-post-quantum-vault-chain-under-starknet-targets-mainnet-in-early-2027/, https://cointelegraph.com/news/strk-jumps-starknet-quantum-resistant-l1-nikita-bier, checked 2026-12-03)
+(source: https://x.com/EliBenSasson/status/2128529650976473282, checked 2026-12-04)
 
 - Public status: Vision paper published, vote pending
 - October poll (non-binding): 93.52% in favor
@@ -643,8 +643,10 @@ Q-day
 
 **Latest Quantum × Starknet news**
 
+- 4 December, 2026: [Starknet L1 roadmap](https://x.com/StarkWareLtd/status/2128792267918090518?s=20)
 - 3 December, 2026: [Nikita Bier joins Starknet as an advisor, to prepare consumers for the transition to a post-quantum world](https://x.com/nikitabier/status/2128539378649641145)
-- 19 November, 2026: [Is Starknet post-quantum secure? StarkWare’s component-by-component status, with a 2027 target](https://starkware.co/blog/is-starknet-post-quantum-secure/)
+- 3 December, 2026: [Release of the Starknet L1 vision paper](https://x.com/EliBenSasson/status/2128529650976473282)
+- 1 December, 2026: [Reduction in the cost of preparing a quantum-safe Bitcoin tx from $60 to $3](https://x.com/StarkWareLtd/status/2127824803210076403?s=20)
 - 3 November, 2026: [Anthropic announced that it is using STARKs for its verifiable AI research](https://x.com/StarkWareLtd/status/2117717695340724544?a=KMHWo1CBsmKhcTXYIKI&s=20)
 - 26 October, 2026: [In less than a week, the Falcon Challenge has reduced Falcon-512 verification costs by 50.2%](https://x.com/StarkWareLtd/status/2114756478301315228?s=20)
 - 22 October, 2026: [93.52% of voting power backs researching a post-quantum Starknet L1](https://starkware.co/blog/whats-next-following-the-starknet-l1-vote/)
@@ -670,6 +672,7 @@ Q-day
 - February 2026: [StarkWare hires Prof. Scott Aaronson, one of the world's leading minds in quantum computing](https://x.com/StarkWareLtd/status/2019411010377908602)
 - December 2024: [Starknet's answer to Google's latest breakthrough accelerating the quantum threat](https://x.com/StarkWareLtd/status/1869392150062039076)
 - 2018: [The STARK Whitepaper: a new post-quantum-secure technology bringing scalability and privacy to blockchains.](https://x.com/StarkWareLtd/status/2058381265884033264)
+- 26 November: [Launch of a quantum autoresearch challenge](https://x.com/Starknet/status/2125975493203881995?s=20)
 
 ---
 

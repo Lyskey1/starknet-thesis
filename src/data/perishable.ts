@@ -90,6 +90,21 @@ export const PERISHABLE = {
     breaks: "2027-03-03",
     note: "StarkWare Quantum Hub, roadmap and migration register (updated 24 November 2026): the public, per-surface register of Starknet's post-quantum migration, the same source the quantum page's surface rows cite",
   },
+  /* Section 01's quantum panel and FAQ 3, the sentence after the roadmap
+     (2026-12-04): Starknet L1, proposed in Eli Ben-Sasson's X Article
+     "Starknet L1: Post-Quantum Money" (3 December 2026), the same primary
+     source the quantum page's Base layer row now cites. Every date in it is
+     a target and the design is a proposal subject to governance votes, so
+     the text says "proposed" and "targeted", never "will". The break is the
+     article's testnet target (45 days from 3 December): re-read then. */
+  "l1-vision": {
+    text: "Starknet L1, a proposed quantum-resistant base layer with STRK as its native asset, is targeted for mainnet in Q1 2027",
+    src: "https://x.com/EliBenSasson/status/2128529650976473282",
+    checked: "2026-12-04",
+    breaks: "2027-01-17",
+    says: "We are building Starknet L1, a quantum-ready, AI-safe, decentralized, and permissionless network: testnet in 45 days, mainnet in Q1 2027. | STRK will be its native token and first supported asset.",
+    note: "Eli Ben-Sasson's X Article \"Starknet L1: Post-Quantum Money\", 3 December 2026; proposed designs and targets, subject to audits and governance votes. Re-read at the testnet target.",
+  },
   /* The industry's converging deadline: the quantum page's section 01
      names Microsoft, Google and IBM at the same year and links each; its
      countdown counts to js/qday-config.js. The source here is the Google

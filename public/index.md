@@ -3,7 +3,7 @@
 An independent thesis on Starknet's three differentiators: private transfers via STRK20, a post-quantum proving system, and Bitcoin staking and DeFi (BTCFi).
 
 - Page: https://starknetthesis.io/
-- Last modified: 2026-12-03
+- Last modified: 2026-12-04
 - Author: Lyskey
 - Disclosure: Website made for educational purposes only. This is not financial advice. Always DYOR. A personal project, not affiliated with or endorsed by StarkWare. All views expressed here are my own.
 - Live numbers: The hero’s three figures are fetched live when the page loads and when it regenerates (hourly); no value for them is committed to the site, so this copy lists their sources instead.
@@ -44,7 +44,7 @@ Live on Mainnet today.
 
 ### Quantum will break most chains.
 
-Every major chain signs with elliptic-curve cryptography, and a working quantum computer breaks it. While most chains will have to migrate everything, Starknet has already done most of the work: its proofs are hash-based, which is post-quantum by construction, account abstraction lets a wallet migrate in a single transaction, and quantum-safe accounts are already running on Starknet. For the rest, a committed roadmap to full end-to-end post-quantum security is public and updated in real time. (sources: https://www.linkedin.com/posts/starkware_post-quantum-wallets-are-now-live-on-starknet-activity-7445099734052225024-MUUi, https://x.com/StarkWareLtd/status/2079955780019864015, checked 2026-08-21) (source: https://quantum.starkware.co/roadmap, checked 2026-12-03)
+Every major chain signs with elliptic-curve cryptography, and a working quantum computer breaks it. While most chains will have to migrate everything, Starknet has already done most of the work: its proofs are hash-based, which is post-quantum by construction, account abstraction lets a wallet migrate in a single transaction, and quantum-safe accounts are already running on Starknet. For the rest, a committed roadmap to full end-to-end post-quantum security is public and updated in real time. Next: Starknet L1, a proposed quantum-resistant base layer with STRK as its native asset, is targeted for mainnet in Q1 2027. (sources: https://www.linkedin.com/posts/starkware_post-quantum-wallets-are-now-live-on-starknet-activity-7445099734052225024-MUUi, https://x.com/StarkWareLtd/status/2079955780019864015, checked 2026-08-21) (source: https://quantum.starkware.co/roadmap, checked 2026-12-03) (source: https://x.com/EliBenSasson/status/2128529650976473282, checked 2026-12-04)
 
 1.93 · STRK per post-quantum account tx
 
@@ -110,7 +110,7 @@ STRK20 is a privacy pool on Starknet itself, for any token and any use case, pow
 
 ### Why does quantum matter for a blockchain today?
 
-Governments, Big Tech and researchers are converging on the same timeline, around 2029, for when quantum computers break today’s elliptic-curve cryptography. While most chains will have to migrate everything, Starknet has already done most of the work: its proofs are hash-based, which is post-quantum by construction, account abstraction allows wallets to migrate in a single transaction, and quantum-safe accounts are already running on Starknet. For the rest, a committed roadmap to full end-to-end post-quantum security is public and updated in real time. (source: https://blog.google/innovation-and-ai/technology/safety-security/cryptography-migration-timeline/, checked 2026-09-08) (sources: https://www.linkedin.com/posts/starkware_post-quantum-wallets-are-now-live-on-starknet-activity-7445099734052225024-MUUi, https://x.com/StarkWareLtd/status/2079955780019864015, checked 2026-08-21) (source: https://quantum.starkware.co/roadmap, checked 2026-12-03)
+Governments, Big Tech and researchers are converging on the same timeline, around 2029, for when quantum computers break today’s elliptic-curve cryptography. While most chains will have to migrate everything, Starknet has already done most of the work: its proofs are hash-based, which is post-quantum by construction, account abstraction allows wallets to migrate in a single transaction, and quantum-safe accounts are already running on Starknet. For the rest, a committed roadmap to full end-to-end post-quantum security is public and updated in real time. Next: Starknet L1, a proposed quantum-resistant base layer with STRK as its native asset, is targeted for mainnet in Q1 2027. (source: https://blog.google/innovation-and-ai/technology/safety-security/cryptography-migration-timeline/, checked 2026-09-08) (sources: https://www.linkedin.com/posts/starkware_post-quantum-wallets-are-now-live-on-starknet-activity-7445099734052225024-MUUi, https://x.com/StarkWareLtd/status/2079955780019864015, checked 2026-08-21) (source: https://quantum.starkware.co/roadmap, checked 2026-12-03) (source: https://x.com/EliBenSasson/status/2128529650976473282, checked 2026-12-04)
 
 [Read Quantum](https://starknetthesis.io/quantum)
 

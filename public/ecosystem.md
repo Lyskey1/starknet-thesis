@@ -3,7 +3,7 @@
 Who to follow across the Starknet ecosystem: official accounts, StarkWare and Foundation voices, builders and community figures, in one directory.
 
 - Page: https://starknetthesis.io/ecosystem
-- Last modified: 2026-11-20
+- Last modified: 2026-12-04
 - Author: Lyskey
 - Disclosure: Website made for educational purposes only. This is not financial advice. Always DYOR. A personal project, not affiliated with or endorsed by StarkWare. All views expressed here are my own.
 - Section anchors are written {#id}: append #id to the page URL to cite a section.

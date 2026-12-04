@@ -90,6 +90,11 @@ export interface FooterCopy {
  *    the sentence that existing accounts do not change by themselves. The
  *    migration register that says so is cited on the roadmap claim in the
  *    same paragraph. See src/data/perishable.ts, "pq-accounts-running".
+ *
+ * 2026-12-04: the quantum body (and FAQ 3's answer, which ends the same way)
+ * gained one closing sentence, "Next: [[l1-vision]].", naming the proposed
+ * Starknet L1 from Eli Ben-Sasson's X Article of 3 December 2026; the claim
+ * is registered in src/data/perishable.ts, "l1-vision".
  */
 export const homeProblems: ProblemsCopy = {
   title: { lead: "All three, answered ", nowrap: "on one chain." },
@@ -115,7 +120,7 @@ export const homeProblems: ProblemsCopy = {
         "breaks it. While most chains will have to migrate everything, Starknet has already done " +
         "most of the work: its proofs are hash-based, which is post-quantum by construction, " +
         "account abstraction lets a wallet migrate in a single transaction, and " +
-        "[[pq-accounts-running]]. For the rest, [[pq-roadmap-public]].",
+        "[[pq-accounts-running]]. For the rest, [[pq-roadmap-public]]. Next: [[l1-vision]].",
       statLabel: "STRK per post-quantum account tx",
       close: "Starknet has been waiting for it.",
       link: { label: "Read Quantum", href: "/quantum" },
@@ -202,7 +207,7 @@ export const homeFaq: FaqCopy = {
          (public/js/qday-config.js through src/lib/data/qday.ts), filled into
          the claim's text by the view; nothing here types it. */
       answer:
-        "Governments, Big Tech and researchers are converging on the same timeline, [[qday-timeline]], for when quantum computers break today’s elliptic-curve cryptography. While most chains will have to migrate everything, Starknet has already done most of the work: its proofs are hash-based, which is post-quantum by construction, account abstraction allows wallets to migrate in a single transaction, and [[pq-accounts-running]]. For the rest, [[pq-roadmap-public]].",
+        "Governments, Big Tech and researchers are converging on the same timeline, [[qday-timeline]], for when quantum computers break today’s elliptic-curve cryptography. While most chains will have to migrate everything, Starknet has already done most of the work: its proofs are hash-based, which is post-quantum by construction, account abstraction allows wallets to migrate in a single transaction, and [[pq-accounts-running]]. For the rest, [[pq-roadmap-public]]. Next: [[l1-vision]].",
       cta: { label: "Read Quantum", href: "/quantum" },
     },
     {
