@@ -6504,6 +6504,34 @@ html :is(#qvVideos,#l1Videos) .vctl-track{height:24px;margin-block:-4px}
    centred on the glyph; the list's line height does not move */
 html .th-pm-side li .th-pm-ast::after{content:"";position:absolute;left:50%;top:50%;width:32px;height:32px;transform:translate(-50%,-50%)}
 </style>
+<script id="hash-land">
+/* (2026-12-24) LANDING ON A TARGET INSIDE A CLOSED TAB. The hero's signals
+   and "Why AI moved the clock" link into chapters and beats that start
+   closed. Their own hashchange handlers (js/selector-panel.js, section
+   02's beat script, both registered earlier) open the tab, but the
+   browser has already tried to scroll to the element while it was
+   hidden, so some targets were left off screen. Registered last, this
+   runs after them: once the tab is open, if the target is not near the
+   top of the viewport, scroll it there (the html scroll-padding keeps it
+   under the nav). It touches nothing outside those tab devices. */
+(function(){
+  function land(){
+    var id = (location.hash || '').slice(1); if (!id) return;
+    var t = null; try { t = document.getElementById(decodeURIComponent(id)); } catch (e) { return; }
+    if (!t || !t.closest || !t.closest('.qw-ch, .qi-beat')) return;
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      var r = t.getBoundingClientRect();
+      if (r.height === 0) return;
+      if (r.top < 0 || r.top > window.innerHeight * 0.4) {
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        t.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+      }
+    }); });
+  }
+  window.addEventListener('hashchange', land);
+  if (location.hash) window.addEventListener('load', land);
+})();
+</script>
 <script id="menu-escape">
 /* (2026-11-20) Escape closes the phone menu and hands focus back to its button */
 document.addEventListener('keydown',function(e){
