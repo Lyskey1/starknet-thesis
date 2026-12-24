@@ -2181,7 +2181,7 @@ if (window.thStickyRail) {
          solve a height problem here by deleting a limit. -->
     <details class="qsb-more">
       <summary class="qsb-sum">What it costs<i class="qsb-chev" aria-hidden="true"></i></summary>
-      <p class="qsb-p">StarkWare is explicit about what this is not: QSB does not make Bitcoin itself quantum-safe, and it would not help an address whose public key was already published. The paper estimates <b>$75 to $150</b> of cloud GPU compute for the off-chain search behind a single transaction, and the transactions it produces are non-standard, so they never travel the ordinary mempool and need a direct path to a miner. It works, and it shows what quantum safety costs on a chain that was not built for it.</p>
+      <p class="qsb-p">StarkWare is explicit about what this is not: QSB does not make Bitcoin itself quantum-safe, and it would not help an address whose public key was already published. The paper estimates <b>$75 to $150</b> of cloud GPU compute for the off-chain search behind a single transaction. StarkWare has since reported lower costs for preparing one: <a class="qsb-link" href="https://x.com/StarkWareLtd/status/2109651021622354225" target="_blank" rel="noopener noreferrer">from $320 to $59</a> on October 12, 2026, then <a class="qsb-link" href="https://x.com/StarkWareLtd/status/2127824803210076403" target="_blank" rel="noopener noreferrer">from $60 to $3</a> on December 1. The transactions it produces are non-standard, so they never travel the ordinary mempool and need a direct path to a miner. It works, and it shows what quantum safety costs on a chain that was not built for it.</p>
     </details>
   </div>
 
@@ -2841,6 +2841,7 @@ if (window.thStickyRail) {
           <li><strong>Two teams</strong> wrote Falcon-512 accounts in Cairo independently, and neither needed the protocol to change: signature logic lives in the account, so shipping a post-quantum one takes nobody’s permission.</li>
           <li><span class="th-claim" data-perishable="third-party" data-src="https://starkware.co/blog/is-starknet-post-quantum-secure/" data-checked="2026-12-03" data-breaks="2027-03-03" data-says="In October 2026, StarkWare sent a proof-of-concept Starknet testnet transaction signed with an ML-DSA key that a phone generated and held inside its secure hardware."><strong>October 2026:</strong> StarkWare sent a testnet transaction signed with an ML-DSA key that a phone generated and held inside its secure hardware, verified onchain without a hard fork.</span></li>
           <li><span class="th-claim" data-perishable="third-party" data-src="https://starkware.co/blog/is-starknet-post-quantum-secure/" data-checked="2026-12-03" data-breaks="2027-03-03" data-says="In October 2026, independent developer Juno, who is not affiliated with StarkWare, showed on testnet that an existing Starknet account can switch to hybrid ECDSA and Falcon-512 signatures in a single transaction, keeping its address and funds. | His prototype works across the eleven wallet account classes he found in active mainnet use"><strong>October 2026:</strong> independent developer Juno, who is not affiliated with StarkWare, showed on testnet that an existing account can switch to hybrid ECDSA and Falcon-512 signatures in a single transaction, keeping its address and funds, across the eleven wallet account classes he found in active mainnet use.</span></li>
+          <li><strong>17 December 2026:</strong> <a href="https://x.com/Starknet/status/2133540325910266114" target="_blank" rel="noopener noreferrer">post-quantum accounts went live in Bramble Wallet</a>, for users who opt in.</li>
         </ul>
         <p>Simply put, quantum-safe accounts can be deployed on Starknet Mainnet today, and adopting one is a single transaction for the user rather than a migration for the network.</p>
         <!-- THE CLOSING LINE MIXES TWO KINDS OF CLAIM, and the wording is
@@ -3010,6 +3011,10 @@ if (window.thStickyRail) {
   text-underline-offset:3px;text-decoration-thickness:1px;
   text-decoration-color:color-mix(in srgb,var(--th-q) 45%,transparent);}
 .th-pq-qualify a:hover,.th-pq-qsrc a:hover,.th-l1-body a:hover{color:var(--th-ink);}
+/* (2026-12-24) a link inside a row's detail paragraph (the Accounts row's
+   Bramble link): the same treatment, never the browser's default blue */
+.th-detail-inner>p a{color:var(--th-q);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;}
+.th-detail-inner>p a:hover{color:var(--th-ink);}
 /* the per-row Source links added with the row audit. They live inside the
    collapsed detail rows, which is why default-blue went unnoticed. */
 .th-detail-src a{color:var(--th-q);text-decoration:underline;
@@ -3486,14 +3491,14 @@ body.page-quantum{overflow-x:clip;}
         <table class="th-pq-table" aria-label="Accounts"><colgroup><col style="width:22%"><col style="width:21%"><col style="width:20%"><col style="width:26%"><col style="width:11%"></colgroup><thead class="th-band-th"><tr><th scope="col">Surface</th><th scope="col">Current</th><th scope="col">Desired</th><th scope="col">Roadmap status</th><th scope="col">Owner</th></tr></thead>
           <tbody>
           <tr id="accounts" class="th-mainrow" data-status="demonstrated" style="--rowac:var(--th-q)"><td class="th-surface"><span class="th-chev">&#9656;</span>Accounts</td><td class="th-mono">ECDSA (Stark curve)</td><td class="th-mono">Post-quantum account</td><td><span class="th-pq-badge" style="--bc:var(--th-q)"><span class="th-bdot"></span>Demonstrated</span></td><td class="th-owner">Account owners</td></tr>
-          <tr class="th-detailrow" style="--rowac:var(--th-q)"><td colspan="5"><div class="th-detail-inner"><p>Standard Starknet accounts still sign with ECDSA on the Stark curve, which a large quantum computer running Shor’s algorithm could forge. Protocol upgrades leave existing accounts as they are: an account becomes post-quantum only when its owner moves it. Demonstrated so far: an OpenZeppelin Falcon-512 account on mainnet (July 2026), an ML-DSA account signed from phone secure hardware on testnet (October 2026), and an independent in-place migration prototype on Sepolia (October 2026). What remains: wallet support, key management, audits and adoption.</p><div class="th-detail-metas"><span class="th-detail-meta th-detail-src" data-src="https://quantum.starkware.co/roadmap" data-checked="2026-12-03"><span class="th-lbl">Source</span> <a href="https://quantum.starkware.co/roadmap" target="_blank" rel="noopener noreferrer">StarkWare Quantum Hub, roadmap and migration register (updated 24 November 2026)</a>, read <time datetime="2026-12-03">2026-12-03</time></span></div></div></td></tr>
+          <tr class="th-detailrow" style="--rowac:var(--th-q)"><td colspan="5"><div class="th-detail-inner"><p>Standard Starknet accounts still sign with ECDSA on the Stark curve, which a large quantum computer running Shor’s algorithm could forge. Protocol upgrades leave existing accounts as they are: an account becomes post-quantum only when its owner moves it. Demonstrated so far: an OpenZeppelin Falcon-512 account on mainnet (July 2026), an ML-DSA account signed from phone secure hardware on testnet (October 2026), and an independent in-place migration prototype on Sepolia (October 2026). Since December 17, 2026, post-quantum accounts have been <a href="https://x.com/Starknet/status/2133540325910266114" target="_blank" rel="noopener noreferrer">live in Bramble Wallet</a> for users who opt in; default accounts in other wallets still sign with ECDSA. What remains: wider wallet support, key management, audits and adoption.</p><div class="th-detail-metas"><span class="th-detail-meta th-detail-src" data-src="https://quantum.starkware.co/roadmap" data-checked="2026-12-03"><span class="th-lbl">Source</span> <a href="https://quantum.starkware.co/roadmap" target="_blank" rel="noopener noreferrer">StarkWare Quantum Hub, roadmap and migration register (updated 24 November 2026)</a>, read <time datetime="2026-12-03">2026-12-03</time></span></div></div></td></tr>
           </tbody>
         </table>
       </div>
       <div class="th-fl th-band-blk">
       <div class="th-fl-node" style="--ac:var(--th-q)">
-        <div class="th-fl-headrow"><div class="th-fl-txt"><div class="th-fl-phase">Accounts</div><div class="th-fl-title">The owner’s move</div></div><span class="th-fl-time">When wallets support it</span><span class="th-fl-chev">&#9656;</span></div>
-        <div class="th-fl-detail"><p>Account owners choose when to adopt a post-quantum account, once wallets support it. No network upgrade is involved.</p><div class="th-fl-sfcs"><span class="th-fl-sfc">Accounts</span></div></div>
+        <div class="th-fl-headrow"><div class="th-fl-txt"><div class="th-fl-phase">Accounts</div><div class="th-fl-title">The owner’s move</div></div><span class="th-fl-time">Opt-in, wallet by wallet</span><span class="th-fl-chev">&#9656;</span></div>
+        <div class="th-fl-detail"><p>Account owners choose when to adopt a post-quantum account. Bramble Wallet has offered one since December 17, 2026; default accounts in other wallets still sign with ECDSA. No network upgrade is involved.</p><div class="th-fl-sfcs"><span class="th-fl-sfc">Accounts</span></div></div>
       </div>
       </div>
     </div>
@@ -3579,15 +3584,20 @@ body.page-quantum{overflow-x:clip;}
           <tr class="th-or"><td colspan="5"><span>OR</span></td></tr>
           <tr id="base-layer" class="th-mainrow" data-status="l1-research" style="--rowac:var(--th-dev)"><td class="th-surface"><span class="th-chev">&#9656;</span>Base layer</td><td class="th-mono">Ethereum L2 (inherits the two surfaces above)</td><td class="th-mono">Starknet L1 (hash-based)</td><td><span class="th-pq-badge" style="--bc:var(--th-dev)"><span class="th-bdot"></span>L1 proposed</span></td><td class="th-owner">Starknet</td></tr>
           <tr class="th-detailrow" style="--rowac:var(--th-dev)"><td colspan="5"><div class="th-detail-inner" data-perish="l1-update" data-perishable="third-party" data-src="https://x.com/EliBenSasson/status/2128529650976473282" data-src-also="https://starkware.co/blog/whats-next-following-the-starknet-l1-vote/ https://x.com/Starknet/status/2108113391525204034" data-checked="2026-12-04" data-breaks="2027-01-17" data-says="The L1 only holds and moves assets. | The initial signature schemes will all be hash-based because they are currently the safest against AI math breakthroughs. | STRK will be its native token and first supported asset. | Starknet’s programmable privacy, which lives on Starknet L2, will settle to Starknet L1 via ZK-STARKs in the months to come | We are building Starknet L1, a quantum-ready, AI-safe, decentralized, and permissionless network: testnet in 45 days, mainnet in Q1 2027. | This paper describes proposed designs and targets, which may change and remain subject to further development, audits, and governance votes." data-note="primary source: Eli Ben-Sasson’s X Article “Starknet L1: Post-Quantum Money” (3 Dec 2026), read 2026-12-04; the October facts keep their own sources (StarkWare’s vote post, Starknet’s 8 Oct post); re-read at the testnet target"><p class="th-l1-body">On October 8, 2026, StarkWare CEO <a href="https://x.com/EliBenSasson/status/2108110129572741426" target="_blank" rel="noopener" data-umami-event="l1-update-source-eli">Eli Ben-Sasson</a> asked publicly whether Starknet should become an L1 for post-quantum agility, and <a href="https://x.com/Starknet/status/2108113391525204034" target="_blank" rel="noopener" data-umami-event="l1-update-source-starknet">Starknet</a> confirmed the same day that it was actively considering it. A non-binding <a href="https://starkware.co/blog/whats-next-following-the-starknet-l1-vote/" target="_blank" rel="noopener">Snapshot poll</a> of STRK stakers and delegators followed from October 15 to 22: 93.52% of voting power backed researching it, with 3,236 votes cast.</p>
-            <p class="th-l1-body">On December 3, 2026, Ben-Sasson set out the plan in a <a href="https://x.com/EliBenSasson/status/2128529650976473282" target="_blank" rel="noopener">vision paper</a>, “Starknet L1: Post-Quantum Money”. It proposes a lean base chain that only holds and moves assets, whose first signature schemes are all hash-based. STRK would be its native asset, and today’s Starknet would keep running as a layer on top of it, settling to it through ZK-STARKs.</p>
+            <p class="th-l1-body">On December 3, 2026, Ben-Sasson set out the plan in a <a href="https://x.com/EliBenSasson/status/2128529650976473282" target="_blank" rel="noopener">vision paper</a>, “Starknet L1: Post-Quantum Money”. It proposes a lean base chain that only holds and moves assets, whose first signature schemes are all hash-based. <a href="/strk">STRK</a> would be its native asset, and today’s Starknet would keep running as a layer on top of it, settling to it through ZK-STARKs.</p>
+            <!-- (2026-12-24) the code release and the consensus post: the repo's
+                 own label ("unaudited research preview"), Starknet's 9 Dec post
+                 (testnet "in 40 days", so mid-January 2027), and Starknet's
+                 22 Dec post on consensus and finality. All proposed. -->
+            <p class="th-l1-body">On December 9, 2026, the node code went public on <a href="https://github.com/starkware-libs/starknet-l1" target="_blank" rel="noopener noreferrer">GitHub</a>, described there as an unaudited research preview, and <a href="https://x.com/Starknet/status/2130656639560950204" target="_blank" rel="noopener noreferrer">Starknet said that day</a> that the public testnet would follow in about 40 days. Its <a href="https://l1.starknet.io/L1/blog/starknet-l1-consensus-and-finality" target="_blank" rel="noopener noreferrer">December 22 post on consensus and finality</a> proposes a base layer secured by proof of work through merged mining with <a href="/btcfi">Bitcoin</a>, with a finality rule that stops finalized blocks from being reorganized.</p>
             <div class="th-l1-roadmap th-claim" data-perishable="third-party" data-src="https://x.com/EliBenSasson/status/2128529650976473282" data-checked="2026-12-04" data-breaks="2027-01-17" data-says="Over the coming weeks, we will publish technical documents detailing Starknet L1’s architecture, its supply rules, and the governance votes it needs. | This paper describes proposed designs and targets, which may change and remain subject to further development, audits, and governance votes. | We are building Starknet L1, a quantum-ready, AI-safe, decentralized, and permissionless network: testnet in 45 days, mainnet in Q1 2027.">
               <p class="th-l1-rm-h" id="base-layer-roadmap">Roadmap</p>
-              <ul class="th-l1-rm" aria-labelledby="base-layer-roadmap"><li>Technical papers detailing the full design</li><li>Community discussion &amp; governance vote</li><li>Testnet within the next 45 days</li><li>Mainnet targeted for Q1 2027</li></ul>
+              <ul class="th-l1-rm" aria-labelledby="base-layer-roadmap"><li>Technical papers detailing the full design</li><li>Community discussion &amp; governance vote</li><li>Public testnet targeted for mid-January 2027</li><li>Mainnet targeted for Q1 2027</li></ul>
             </div>
             <dl class="th-l1-facts">
-            <div class="th-l1-fact"><dt>Public status</dt><dd class="th-l1-amb">Vision paper published, vote pending</dd></div>
+            <div class="th-l1-fact"><dt>Public status</dt><dd class="th-l1-amb">Vision paper and node code public, vote pending</dd></div>
             <div class="th-l1-fact"><dt>October poll (non-binding)</dt><dd>93.52% in favor</dd></div>
-            <div class="th-l1-fact"><dt>Public testnet</dt><dd>Within 45 days (target)</dd></div>
+            <div class="th-l1-fact"><dt>Public testnet</dt><dd>Targeted for mid-January 2027</dd></div>
             <div class="th-l1-fact"><dt>Mainnet target</dt><dd>Q1 2027</dd></div>
             <div class="th-l1-fact"><dt>Ethereum roadmap</dt><dd><a href="https://ethereum.org/roadmap/security/quantum-resistance/" target="_blank" rel="noopener" data-umami-event="l1-update-source-ethereum">December 2029</a></dd></div>
             </dl>
@@ -3686,7 +3696,7 @@ body.page-quantum{overflow-x:clip;}
           <div class="meta">
             <div class="vg-chips"><span class="vg-tag">Eli Ben-Sasson</span><span class="vg-date">01</span></div>
             <span class="vg-rule" aria-hidden="true"></span>
-            <h4 class="qv-title"></h4>
+            <h4 class="qv-title">Starknet could become an L1</h4>
             <span class="vg-go"><i aria-hidden="true">&rarr;</i>Watch</span>
           </div>
         </article>
@@ -3698,7 +3708,7 @@ body.page-quantum{overflow-x:clip;}
           <div class="meta">
             <div class="vg-chips"><span class="vg-tag">Eli Ben-Sasson</span><span class="vg-date">02</span></div>
             <span class="vg-rule" aria-hidden="true"></span>
-            <h4 class="qv-title"></h4>
+            <h4 class="qv-title">Where Ethereum is heading, Starknet already is. Why wait?</h4>
             <span class="vg-go"><i aria-hidden="true">&rarr;</i>Watch</span>
           </div>
         </article>
@@ -3710,7 +3720,7 @@ body.page-quantum{overflow-x:clip;}
           <div class="meta">
             <div class="vg-chips"><span class="vg-tag">Eli Ben-Sasson</span><span class="vg-date">03</span></div>
             <span class="vg-rule" aria-hidden="true"></span>
-            <h4 class="qv-title"></h4>
+            <h4 class="qv-title">We’ve known how to address the quantum threat since 2018.</h4>
             <span class="vg-go"><i aria-hidden="true">&rarr;</i>Watch</span>
           </div>
         </article>
@@ -3722,7 +3732,7 @@ body.page-quantum{overflow-x:clip;}
           <div class="meta">
             <div class="vg-chips"><span class="vg-tag">Eli Ben-Sasson</span><span class="vg-date">04</span></div>
             <span class="vg-rule" aria-hidden="true"></span>
-            <h4 class="qv-title"></h4>
+            <h4 class="qv-title">AI is accelerating the quantum threat. We must prepare now.</h4>
             <span class="vg-go"><i aria-hidden="true">&rarr;</i>Watch</span>
           </div>
         </article>
