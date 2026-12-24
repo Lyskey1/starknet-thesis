@@ -47,8 +47,12 @@ export const FRAG = `
 /* The shared vertex program. `move` is the mark's own GLSL, run before the
    drift sines with `p` (the particle position), `fadeFlow`, `pulse` and
    `alphaPulse` in scope: it may reassign any of them. A mark with static
-   geometry passes nothing and gets the twins' program verbatim. */
-export function vertexShader({ attributes = '', uniforms = '', move = '' } = {}) {
+   geometry passes nothing and gets the twins' program verbatim.
+   (2026-12-24) `tail` is the mark's own GLSL run LAST, after vC and vA are
+   written, so a mark can tint or brighten a particle from values its move
+   hook computed (the quantum funnel's AI sweep). Empty, it adds not one
+   character: every other mark's program is byte for byte what it was. */
+export function vertexShader({ attributes = '', uniforms = '', move = '', tail = '' } = {}) {
   return `
       attribute float aSize; attribute float aPhase; attribute float aAlpha; attribute float aTint;
       ${attributes}
@@ -74,7 +78,7 @@ export function vertexShader({ attributes = '', uniforms = '', move = '' } = {})
         float d = -mv.z;
         gl_Position = projectionMatrix * mv;
         gl_PointSize = max(1.0, aSize * pulse * uSz * uPix * (uH / 900.0) * (10.0 / max(d, 0.5)));
-        vA = aAlpha * uFade * fadeFlow * alphaPulse;
+        vA = aAlpha * uFade * fadeFlow * alphaPulse;${tail}
       }`;
 }
 
