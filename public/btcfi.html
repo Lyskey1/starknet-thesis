@@ -2240,7 +2240,7 @@
            and repainted by its setStat on every render. -->
       <ul class="bfh-stats">
         <li><b data-bm-hero="network">1,102.4</b><span>BTC on Starknet</span></li>
-        <li><b data-bm-hero="staked">686.8</b><span>BTC staked</span></li>
+        <li><b data-bm-hero="staked">381.7</b><span>BTC staked</span></li>
         <li><b data-bm-hero="supply">102.6</b><span>strkBTC supply</span></li>
       </ul>
       <!-- the page's claim in four words (2026-12-24: Bitcoin secures Starknet,
@@ -3489,9 +3489,9 @@
         <span class="mlk-src" aria-hidden="true">SOURCE <i class="ti ti-arrow-up-right"></i></span>
       </a>
       <a class="metric-box btcg-liquid" href="https://dashboard.endur.fi/" target="_blank" rel="noopener">
-        <span class="metric-val" data-bm="staked" data-fmt="dec1">686.8</span>
+        <span class="metric-val" data-bm="staked" data-fmt="dec1">381.7</span>
         <div class="metric-label">BTC staked</div>
-        <div class="metric-sub" data-bm-sub="staked">≈ $43.6M</div>
+        <div class="metric-sub" data-bm-sub="staked">≈ $24.2M</div>
         <!-- highest APY across Endur's BTC pools (/api/endur-btc-apy); shown
              only from a fetch made on this load, hidden on failure -->
         <div class="metric-sub" data-bm-apy style="display:none"></div>
@@ -4639,13 +4639,24 @@
   // RULE: `verified` is the date the values were read on-chain, not the
   // commit date; update it in the same commit as any value edit. The
   // fallback label derives from it.
+  // stakedTokens is a LATER reading with its own date, stakedVerified
+  // (2026-12-24): Endur's network overview at its 18:00 UTC snapshot,
+  // btc_tokens_info per token over each token's decimals (8 for strkBTC,
+  // WBTC and LBTC, 18 for tBTC and SolvBTC), the same normalisation as the
+  // live leg below. Their sum, 381.7936 BTC, matches the response's own
+  // total_stake_btc (38179358426, 381.7936 BTC), so stakedOther stays 0.
+  // The 'staked' provenance group carries stakedVerified; the block's
+  // label keeps the oldest vintage of the block (the supplies, Jul 28).
   var SEED_RAW = { verified: '2026-07-28T14:52:00Z', btcUsd: 63421,
     supplies: { strkBTC: 102.6318, WBTC: 483.6358, tBTC: 56.5315, SolvBTC: 449.9252, LBTC: 9.7699 },
-    stakedTokens: { strkBTC: 8.2802, WBTC: 242.0493, tBTC: 18.2813, SolvBTC: 416.6693, LBTC: 1.5134 },
+    stakedVerified: '2026-12-24T18:00:00Z',
+    stakedTokens: { strkBTC: 32.3487, WBTC: 170.7316, tBTC: 4.8461, SolvBTC: 173.5903, LBTC: 0.2769 },
     stakedOther: 0 }; // no encryptedStrkBtc seed (2026-09-20): that card is live or unavailable, never remembered
   var SEED_AT = Date.parse(SEED_RAW.verified);
+  var SEED_PROV = provAll('seed', SEED_AT);
+  SEED_PROV.staked = { origin: 'seed', at: Date.parse(SEED_RAW.stakedVerified) };
   var SEED = makeSnapshot({ updated: SEED_AT, btcUsd: SEED_RAW.btcUsd, supplies: SEED_RAW.supplies,
-    stakedTokens: SEED_RAW.stakedTokens, stakedOther: SEED_RAW.stakedOther, encryptedStrkBtc: null, btcApy: null, prov: provAll('seed', SEED_AT) });
+    stakedTokens: SEED_RAW.stakedTokens, stakedOther: SEED_RAW.stakedOther, encryptedStrkBtc: null, btcApy: null, prov: SEED_PROV });
   var CACHE_KEY = 'btcfiMetrics_v7'; // v7: the apy group carries per-token APYs and their maximum; v6 and older shapes are ignored and rewritten on the next good fetch
 
   var RPCS = ['https://starknet-rpc.publicnode.com', 'https://rpc.starknet.lava.build', 'https://1rpc.io/starknet'];
