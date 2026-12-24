@@ -161,6 +161,10 @@
 /* the page's own sections have to sit above it and carry no opaque ground */
 body { background: transparent; }
 body > *:not(.eco-bd) { position: relative; z-index: 1; }
+/* (2026-12-24) the same for the page content once it sits in <main id="main">:
+   main is the body child now, so its children keep the footing the rule
+   above used to give them, at the same specificity */
+main > *:not(.eco-bd) { position: relative; z-index: 1; }
 #ecoGlobe, .es-screen { background: transparent !important; }
 .es-screen { background: radial-gradient(120% 80% at 50% 0%, rgba(197,52,0,.07) 0%, transparent 62%) !important; }
 
