@@ -39,9 +39,10 @@ const END = '<!-- STATIC-ECO:END -->';
 /* The directory's own heading, an h2 (2026-09-09). It held rank 1 and the
    hero copy was emitted as a non-heading so the page carried exactly one h1;
    that put the outline's first heading below the fold, and with JS on this
-   block is clipped, so the page's only h1 was invisible. js/eco-globe.js now
-   emits the hero copy as the h1 and this is an h2, retitled so the page does
-   not print the same sentence twice.
+   block is clipped, so the page's only h1 was invisible. The hero copy is
+   the h1 (in ecosystem.html's own markup since 2026-12-24, adopted by
+   js/eco-globe.js) and this is an h2, retitled so the page does not print
+   the same sentence twice.
    THE ID IS UNCHANGED on purpose: it is a deep-link anchor and the search
    index's anchor for this block. Only the rank and the words moved. */
 const H2_ID = 'the-people-building-shaping-starknet';
@@ -118,7 +119,7 @@ if (count !== expected) die('rendered ' + count + ' accounts but the data holds 
 
 const block = START +
   '\n  <!-- Pre-rendered from data/ecosystem.json: regenerated automatically on deploy (npm run build); run node scripts/build-ecosystem.js for local preview.\n' +
-  '       js/eco-index.js appends its interactive index beside this block and marks it data-enhanced (clipped, still in the DOM). Without JS this IS the directory, and its h2 is the page\'s first heading, because the h1 is injected by js/eco-globe.js. -->\n' +
+  '       js/eco-index.js appends its interactive index beside this block and marks it data-enhanced (clipped, still in the DOM). Without JS this IS the directory; the page\'s h1 is the hero\'s, in the HTML above. -->\n' +
   '  <div class="ixs" id="eco-directory">' +
     '<div class="ix-head"><p class="es-kicker">' + KICKER + '</p>' +
     '<h2 id="' + H2_ID + '">' + H2_TEXT + '</h2></div>' +
@@ -147,6 +148,7 @@ catch (e) { die('ld+json block is not valid JSON: ' + e.message); }
 const dir = (graph['@graph'] || []).find(n => n['@id'] === 'https://starknetthesis.io/ecosystem#directory');
 if (!dir) die('#directory ItemList not found in the ld+json graph');
 let pos = 0;
+const usedIds = new Set();
 dir.itemListElement = cats.flatMap(cat => data[cat].map(acc => {
   const handle = String(acc.handle || '').replace(/^@/, '');
   pos += 1;
@@ -155,6 +157,12 @@ dir.itemListElement = cats.flatMap(cat => data[cat].map(acc => {
     name: acc.displayName || handle || String(acc.name || '').replace(/^@/, ''),
     url: acc.url || ('https://x.com/' + handle),
   };
+  /* (2026-12-24) each item gets a stable @id on this page, from its handle */
+  const slug = (handle || String(acc.name || '').replace(/^@/, '') || 'item-' + pos).toLowerCase().replace(/[^a-z0-9_-]+/g, '-');
+  let id = 'https://starknetthesis.io/ecosystem#acct-' + slug;
+  if (usedIds.has(id)) id += '-' + pos;
+  usedIds.add(id);
+  item['@id'] = id;
   if (acc.displayName && handle) item.alternateName = '@' + handle;
   if (acc.description) item.description = acc.description;
   item.sameAs = [item.url];
@@ -163,5 +171,20 @@ dir.itemListElement = cats.flatMap(cat => data[cat].map(acc => {
 dir.numberOfItems = pos;
 page = page.replace(LD_RE, ldMatch[1] + JSON.stringify(graph) + ldMatch[3]);
 
+/* ---- the title's two counts (2026-12-24) ----
+   "Starknet Ecosystem: 75 Projects and 65 Voices to Follow" in <title>,
+   og:title and twitter:title, counted from data/ecosystem.json with the
+   split the hero uses: a category's group in the page's DEFAULTS. */
+const catGroup = {};
+for (const x of page.matchAll(/"id":\s*"([^"]+)",\s*"group":\s*"([^"]*)"/g)) catGroup[x[1]] = x[2];
+const inGroup = g => cats.filter(c => catGroup[c] === g).reduce((n, c) => n + data[c].length, 0);
+const nProjects = inGroup('projects'), nVoices = inGroup('people');
+if (!nProjects || !nVoices) die('could not count projects (' + nProjects + ') and voices (' + nVoices + ') from the DEFAULTS groups');
+const title = 'Starknet Ecosystem: ' + nProjects + ' Projects and ' + nVoices + ' Voices to Follow';
+let titles = 0;
+page = page.replace(/(<title>|<meta property="og:title" content="|<meta name="twitter:title" content=")(Starknet Ecosystem: [^<"]*? to Follow)/g, (all, a) => { titles++; return a + title; });
+if (titles !== 3) die('expected the title in <title>, og:title and twitter:title, found ' + titles);
+
 fs.writeFileSync(PAGE, page);
+console.log('ecosystem.html: title "' + title + '"');
 console.log('ecosystem.html: static block rebuilt with ' + count + ' accounts across ' + cats.length + ' categories; ld+json ItemList regenerated (' + pos + ' items)');

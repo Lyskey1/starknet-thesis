@@ -6,6 +6,8 @@
  * Render the output inside a `<script type="application/ld+json">` tag.
  */
 
+import person from "@/data/schema-person.json";
+import pageDates from "@/generated/page-dates.json";
 import { siteConfig } from "@/lib/site";
 
 /**
@@ -34,25 +36,17 @@ export function getSiteStructuredData() {
           "https://starknetresearch.substack.com/",
         ],
       },
-      {
-        // The author, as the static pages in public/ already publish it
-        // (same @id, same fields), so the seven pages name one entity.
-        "@type": "Person",
-        "@id": `${siteConfig.url}/#lyskey`,
-        name: siteConfig.author,
-        url: "https://x.com/Lyskey",
-        sameAs: [
-          "https://x.com/Lyskey",
-          "https://starknetresearch.substack.com/",
-        ],
-      },
+      // The author (2026-12-24): one file, src/data/schema-person.json,
+      // which scripts/build-page-meta.js also stamps into every static page,
+      // so the node is byte-identical on all of them.
+      person,
       {
         "@type": "WebSite",
         "@id": `${siteConfig.url}/#website`,
         // The site's name, not the landing title: Google reads this node for
         // the site name it prints in results. Same string on the static pages.
         name: siteConfig.name,
-        description: siteConfig.description,
+        description: siteConfig.siteDescription,
         url: siteConfig.rootUrl,
         publisher: { "@id": `${siteConfig.url}/#organization` },
         inLanguage: "en",
@@ -63,6 +57,10 @@ export function getSiteStructuredData() {
         url: siteConfig.rootUrl,
         name: siteConfig.defaultTitle,
         description: siteConfig.description,
+        // Written at build time by scripts/build-page-meta.js from
+        // scripts/lib/page-dates.js, the date the hero's byline shows.
+        datePublished: pageDates["/"].datePublished,
+        dateModified: pageDates["/"].dateModified,
         isPartOf: { "@id": `${siteConfig.url}/#website` },
         author: { "@id": `${siteConfig.url}/#lyskey` },
         publisher: { "@id": `${siteConfig.url}/#organization` },

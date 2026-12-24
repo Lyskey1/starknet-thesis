@@ -23,6 +23,7 @@ import { postQuantumAccountFeeStrk, privateTransferFee } from "@/lib/data/derive
 import { landingFeaturedProjects, projectsTracked, voicesTracked } from "@/lib/data/ecosystem";
 import { loadLiveSnapshot } from "@/lib/data/live-sources";
 import { qdayYear } from "@/lib/data/qday";
+import { siteConfig } from "@/lib/site";
 import { getFaqStructuredData } from "@/utils/seo/faq-structured-data";
 import type { InlineClaims } from "@/utils/inline-copy";
 
@@ -35,10 +36,13 @@ import { TickerSignals } from "./home/signals/ticker-signals";
 
 import "./home/landing.css";
 
-/* The three General Sans files, preloaded: the hero title is the page's
-   largest paint and is set in this face, which the browser would otherwise
-   only discover after parsing the stylesheet. */
-const GENERAL_SANS = ["Light", "Regular", "Medium"].map((w) => `/fonts/GeneralSans-${w}.woff2`);
+/* One font preloaded (2026-12-24; it was six, about 179 KB, competing with
+   the hero's own paint): General Sans Light, the face of the hero title and
+   its paragraph, the page's largest paint, which the browser would otherwise
+   only discover after parsing the stylesheet. Regular and Medium, Archivo
+   and IBM Plex Mono still load through their @font-face rules when text
+   asks for them (font-display: swap). */
+const GENERAL_SANS = ["Light"].map((w) => `/fonts/GeneralSans-${w}.woff2`);
 
 /** The section order; the kicker number is the position, never typed. */
 const SECTIONS = ["The three problems", "The ticker", "Signals", "Frequently asked"] as const;
@@ -83,6 +87,11 @@ export const HomeView = async () => {
           discovery link the static pages carry; React hoists it into
           <head>. Written by scripts/build-agent-files.js. */}
       <link rel="alternate" type="text/markdown" href="/index.md" title="Markdown copy of this page" />
+      {/* canonical and og:url with the trailing slash (2026-12-24), the form
+          the sitemap and the JSON-LD use; Next's metadata API strips it from
+          a root URL, so React hoists these two into <head> instead */}
+      <link rel="canonical" href={siteConfig.rootUrl} />
+      <meta property="og:url" content={siteConfig.rootUrl} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(getFaqStructuredData(homeFaq, claims)) }}

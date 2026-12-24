@@ -22,6 +22,10 @@ export const metadata: Metadata = {
   title: "404, page not found",
   description: "That page does not exist on Starknet Thesis.",
   robots: { index: false, follow: true },
+  /* (2026-12-24) the layout's canonical and og:url name the homepage; a 404
+     is not a copy of the homepage, so it declares neither */
+  alternates: { canonical: null },
+  openGraph: { title: "404, page not found", siteName: "Starknet Thesis", type: "website" },
 };
 
 export default function NotFound() {

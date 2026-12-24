@@ -30,6 +30,16 @@ export async function GET() {
       `$1${COUNTS[key].toLocaleString("en-US")}$2`,
     );
   }
+  /* (2026-12-24) the meta description (and its og/twitter twins) states the
+     same three counts; scripts/build-digest.js writes the sentence, this
+     follows its shape: "<n> weekly roundups, <n> monthly recaps and <n>
+     research pieces" inside a content attribute. */
+  const n = (v: number) => v.toLocaleString("en-US");
+  html = html.replace(
+    /(content="[^"]*?)\d[\d,]*( weekly roundups, )\d[\d,]*( monthly recaps and )\d[\d,]*( research pieces)/g,
+    (_m, a: string, b: string, c: string, e: string) =>
+      `${a}${n(d.weeklyRoundups)}${b}${n(d.monthlyRecaps)}${c}${n(d.researchArticles)}${e}`,
+  );
   return new Response(html, {
     headers: {
       "content-type": "text/html; charset=utf-8",

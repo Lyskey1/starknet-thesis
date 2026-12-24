@@ -38,12 +38,20 @@
    The values are stamped into every element carrying a data-count
    attribute; the numbers committed in digest.html are only the last stamp.
 
+   3. DESCRIPTION AND BLOG POSTS (2026-12-24). The meta description (and
+   its og/twitter twins) states the same three counts, and the Blog node of
+   the ld+json lists the ten newest issues as BlogPosting items.
+
+   Each card also carries the issue's subtitle and a small WebP rendition of
+   its cover from Substack's image CDN, with width and height.
+
    Idempotent: running it twice produces the same file. On load, the page's
    JS replaces the whole static block with the full hydrated archive; without
    JS, these 10 entries stay readable. No dependencies. */
 
 const fs = require('fs');
 const path = require('path');
+const ld = require('./lib/ld-json');
 
 const ROOT = path.join(__dirname, '..', 'public');
 const DATA = path.join(ROOT, 'data', 'recap.json');
@@ -65,14 +73,46 @@ function classify(title){
   return 'research';
 }
 const fmtDate = d => MN[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
+/* (2026-12-24) the issue's own one-line summary (its Substack subtitle),
+   cut at a word near 180 characters */
+function excerpt(text, n){
+  const t = String(text || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  if (t.length <= n) return t;
+  let cut = t.slice(0, n);
+  const sp = cut.lastIndexOf(' ');
+  if (sp > 60) cut = cut.slice(0, sp);
+  return cut.replace(/[\s,.;:!?-]+$/, '') + '…';
+}
+/* (2026-12-24) covers: a small WebP rendition through Substack's own image
+   CDN instead of the original (one weekly cover was a 1.2 MB PNG). A
+   substackcdn fetch URL keeps its signature and gets width, format and
+   quality parameters; a bare S3 URL is wrapped in the same fetch path. The
+   width and height come from the size Substack writes into the file name. */
+const COVER_T = w => 'w_' + w + ',c_limit,f_webp,q_auto:good,fl_progressive:steep';
+function coverSrc(url, w){
+  if (!url) return '';
+  const m = /^(https:\/\/substackcdn\.com\/image\/fetch\/)([^/]*)\/(.+)$/.exec(url);
+  if (m) { const sig = (/^\$s_![^!]*!/.exec(m[2]) || [''])[0]; return m[1] + (sig ? sig + ',' : '') + COVER_T(w) + '/' + m[3]; }
+  if (/^https:\/\/substack-post-media\.s3\.amazonaws\.com\//.test(url)) return 'https://substackcdn.com/image/fetch/' + COVER_T(w) + '/' + encodeURIComponent(url);
+  return url;
+}
+function coverImg(url, first){
+  let dims = /_(\d+)x(\d+)\.\w+$/.exec(decodeURIComponent(url));
+  let w = 640, h = 360;
+  if (dims) { const W = +dims[1], H = +dims[2]; w = Math.min(640, W); h = Math.round(w * H / W); }
+  const small = coverSrc(url, 640);
+  const set = small === url ? '' : ' srcset="' + escA(small) + ' 640w, ' + escA(coverSrc(url, 1280)) + ' 1280w" sizes="(max-width: 820px) 100vw, (max-width: 1240px) 50vw, 33vw"';
+  return '<img src="' + escA(small) + '"' + set + ' width="' + w + '" height="' + h + '" loading="' + (first ? 'eager' : 'lazy') + '" decoding="async" alt="">';
+}
 
 let COVER_N = {};
-function cardHTML(post){
+function cardHTML(post, i){
   const d = new Date(post.post_date || post.published_at || post.date || 0);
   const title = post.title || '(untitled)';
   const link = post.canonical_url || (post.slug ? SUBSTACK_URL + 'p/' + post.slug : SUBSTACK_URL);
   const cover = post.cover_image || '';
   const cat = classify(title);
+  const desc = excerpt(post.subtitle || post.description, 180);
   /* (2026-11-20) recent weekly roundups reuse one Substack cover, so where a
      cover is shared the issue number is set over it (a cover of its own is
      left clear); keep in sync with digest.html */
@@ -80,11 +120,12 @@ function cardHTML(post){
   const dateHtml = isNaN(d.getTime()) || !d.getTime() ? '' :
     '<time class="dgw-date" datetime="' + d.toISOString().slice(0, 10) + '">' + esc(fmtDate(d)) + '</time>';
   return '<a class="recap-card dgw-card" data-umami-event="digest-entry-click" data-cat="' + cat + '" href="' + escA(link) + '" target="_blank" rel="noopener">' +
-    '<span class="recap-cover dgw-cover">' + (cover ? '<img src="' + escA(cover) + '" loading="lazy" alt="">' : '') + (issue ? '<span class="dgw-issue" aria-hidden="true"><small>No.</small>' + esc(issue) + '</span>' : '') + '</span>' +
+    '<span class="recap-cover dgw-cover">' + (cover ? coverImg(cover, i === 0) : '') + (issue ? '<span class="dgw-issue" aria-hidden="true"><small>No.</small>' + esc(issue) + '</span>' : '') + '</span>' +
     '<span class="dgw-top">' +
       '<span class="dgw-cat">' + CAT_LABELS[cat] + '</span>' +
     '</span>' +
     '<span class="dgw-title">' + esc(title) + ' <span class="dgw-ext" aria-hidden="true">↗</span></span>' +
+    (desc ? '<span class="dgw-desc">' + esc(desc) + '</span>' : '') +
     dateHtml +
   '</a>';
 }
@@ -137,7 +178,7 @@ const COUNTS = { 'weekly-roundups': weeklyRoundups, 'monthly-recaps': monthlyRec
 
 const block = START +
   '\n    <!-- Pre-rendered from data/recap.json: regenerated automatically on deploy (npm run build). Run node scripts/build-digest.js for local preview. -->\n    ' +
-  posts.map(cardHTML).join('\n    ') + '\n    ' + END;
+  posts.map((p, i) => cardHTML(p, i)).join('\n    ') + '\n    ' + END;
 
 let page = fs.readFileSync(PAGE, 'utf8');
 const si = page.indexOf(START), ei = page.indexOf(END);
@@ -156,6 +197,54 @@ for (const key of Object.keys(COUNTS)) {
   if (!hits) die('no data-count="' + key + '" element found in digest.html');
 }
 
+/* ---- the description carries the same three counts (2026-12-24) ----
+   In the meta description, og:description and twitter:description.
+   src/app/digest/route.ts re-stamps the numbers hourly from the live feed
+   by matching this sentence's shape, so keep "<n> weekly roundups, <n>
+   monthly recaps and <n> research pieces" intact if the wording changes. */
+const DESC = 'Every week of Starknet shipping: ' + weeklyRoundups + ' weekly roundups, ' + monthlyRecaps +
+  ' monthly recaps and ' + researchArticles + ' research pieces from the Starknet Research newsletter, newest first.';
+let descHits = 0;
+page = page.replace(/(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*(")/g,
+  (_, a, b) => { descHits++; return a + escA(DESC) + b; });
+if (descHits !== 3) die('expected 3 description metas in digest.html, found ' + descHits);
+
+/* ---- the Blog node lists the ten newest issues (2026-12-24) ---- */
+const BLOG_ID = 'https://starknetthesis.io/digest#newsletter';
+let blogHits = 0;
+page = ld.editBlocks(page, body => {
+  const node = ld.nodes(body).find(n => n.node['@id'] === BLOG_ID);
+  if (!node) return body;
+  blogHits++;
+  return ld.setMember(body, node.s, 'blogPost', posts.map(p => {
+    const d = new Date(p.post_date || p.published_at || p.date || 0);
+    const item = { '@type': 'BlogPosting', headline: p.title || '(untitled)', url: p.canonical_url || (p.slug ? SUBSTACK_URL + 'p/' + p.slug : SUBSTACK_URL) };
+    if (d.getTime()) item.datePublished = d.toISOString().slice(0, 10);
+    item.author = { '@id': 'https://starknetthesis.io/#lyskey' };
+    return item;
+  }));
+});
+if (!blogHits) die('the Blog node (' + BLOG_ID + ') is missing from the ld+json');
+
 fs.writeFileSync(PAGE, page);
+
+/* ---- /about states the same three counts and the archive's first date
+   (2026-12-24): every data-count element and the <time data-first-issue> */
+const ABOUT = path.join(ROOT, 'about.html');
+if (fs.existsSync(ABOUT)) {
+  let about = fs.readFileSync(ABOUT, 'utf8');
+  for (const key of Object.keys(COUNTS)) {
+    about = about.replace(new RegExp('(<[^>]*\\bdata-count="' + key + '"[^>]*>)[^<]*(</)', 'g'), (_, open, close) => open + COUNTS[key] + close);
+  }
+  const first = raw.map(p => new Date(p.post_date || p.published_at || p.date || 0)).filter(d => d.getTime()).sort((a, b) => a - b)[0];
+  if (first) {
+    const LONG = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const iso = first.toISOString().slice(0, 10);
+    const long = first.getUTCDate() + ' ' + LONG[first.getUTCMonth()] + ' ' + first.getUTCFullYear();
+    about = about.replace(/<time datetime="[^"]*" data-first-issue>[^<]*<\/time>/, '<time datetime="' + iso + '" data-first-issue>' + long + '</time>');
+  }
+  fs.writeFileSync(ABOUT, about);
+  console.log('about.html: counts and first issue stamped');
+}
 console.log('digest.html: static block rebuilt with ' + posts.length + ' entries (latest: ' + (posts[0] && posts[0].title) + ')');
 console.log('digest.html: counts stamped: weekly-roundups ' + weeklyRoundups + ', monthly-recaps ' + monthlyRecaps + ', research-articles ' + researchArticles);
