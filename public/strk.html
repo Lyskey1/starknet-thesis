@@ -415,12 +415,6 @@ h1,h2,h3{font-family:var(--display),sans-serif;font-weight:800;line-height:1.04;
 .util-panel.show .ticks a:nth-child(9){transition-delay:.26s}
 .util-panel.show .ticks a:nth-child(n+10){transition-delay:.29s}
 .ticks a:focus-visible{outline:2px solid var(--white);outline-offset:3px;filter:brightness(1.35)}
-/* the source line under the vote count (2026-12-24) */
-.gov-src{margin:14px 0 0;font-family:var(--mono),monospace;font-size:11px;line-height:1.7;letter-spacing:.04em;color:var(--muted)}
-.util-panel p.gov-src{font-size:11px;line-height:1.7;color:var(--muted);max-width:none}
-.gov-src a{color:var(--muted-2);text-decoration:underline;text-decoration-color:rgba(250,250,250,.25);text-underline-offset:3px}
-.gov-src a:hover{color:var(--white)}
-.gov-src a:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:2px}
 /* VOTE PREVIEW CARD (2026-12-24): one card, appended to <body> by the
    governance script so the stage's overflow:hidden never clips it, placed
    in page coordinates and clamped to the viewport (above the tick, below
@@ -1465,45 +1459,31 @@ footer.site-footer .foot-bottom a:hover{color:var(--accent)}
   .util-panel{padding:26px 20px}
   .pmotif{display:none}
 }
-/* STRK ON STARKNET L1 (2026-12-04, rebuilt 2026-12-24): the block that
-   closes section 02, below the four tabs and NOT a fifth tab. Since the
-   owner's review it is the section "One asset to secure first: STRK." of
-   his L1 site, same layout: no card, a large light headline in the
-   page's white-to-grey display gradient, then full-width rows on the
-   page's hairline, label left, sentence and source link right, stacked on
-   phones. The source link is that site's underlined link with an arrow,
-   in this page's accent orange instead of its violet gradient. The
-   "In development" chip style (.l1-next-chip) stays here because the L1
-   notes of the Fees and Staking panels reuse it. */
-.l1-next{margin-top:clamp(72px,9vw,120px);scroll-margin-top:90px}
+/* STARKNET L1 AND NEW TOKENOMICS (2026-12-04, rebuilt 2026-12-24, then cut
+   down at the owner's second review the same night): the sub-block that
+   closes section 02, below the four tabs and NOT a fifth tab. Titled like
+   the util panels (mono eyebrow, 30px display h3, 16px muted paragraph), on
+   the same .wrap width and left edge as the tab rail and stage above it,
+   then hairline rows: the page's mono label left, the panel body size
+   right, stacked on phones. The "In development" chip style (.l1-next-chip)
+   stays here because the L1 notes of the Fees and Staking panels use it. */
+.l1-next{margin-top:56px;scroll-margin-top:90px}
 .l1-next-chip{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono),monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);border:1px solid var(--line);border-radius:999px;padding:4px 10px;line-height:1.3}
 .l1-next-chip .d{width:6px;height:6px;border-radius:50%;background:var(--muted-2)}
-.l1-next .l1-big{margin:0;font-family:var(--display);font-weight:300;font-size:clamp(40px,6.2vw,88px);line-height:.98;
-  letter-spacing:-.035em;text-transform:none;padding-bottom:.06em;
-  background:linear-gradient(180deg,#fafafa 0%,#cfcfd2 45%,#56565c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.l1-rows{margin:clamp(32px,4vw,48px) 0 0;border-bottom:1px solid var(--line)}
-.l1-rows>div{display:grid;grid-template-columns:minmax(220px,30%) 1fr;gap:32px;align-items:baseline;padding:26px 0;border-top:1px solid var(--line)}
-.l1-rows dt{margin:0;font-family:var(--sans);font-weight:400;font-size:clamp(18px,1.6vw,22px);line-height:1.3;letter-spacing:-.005em;color:var(--white)}
-.l1-rows dd{margin:0;font-family:var(--sans);font-weight:400;font-size:clamp(16px,1.35vw,19px);line-height:1.55;color:var(--muted-2)}
-.l1-src{margin-left:.35em;font-size:.82em;font-weight:500;color:var(--white);text-decoration:none;white-space:nowrap;
-  background-image:linear-gradient(var(--acc),var(--acc));background-size:100% 2px;background-repeat:no-repeat;background-position:0 100%;
-  padding-bottom:2px;border-radius:2px;transition:background-size .3s ease,color .3s}
-.l1-src::after{content:" \2197";font-weight:400;font-size:.7em;opacity:.75}
-.l1-src-in::after{content:" \2191"}
-.l1-src:hover,.l1-src:focus-visible{background-image:linear-gradient(rgba(197,52,0,.38),rgba(197,52,0,.38));background-size:100% 100%;border-radius:4px}
-.l1-src:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.l1-fine{margin:20px 0 0;font-family:var(--sans);font-size:13px;line-height:1.5;color:var(--muted)}
-.l1-more{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px 22px}
-.l1-more a{font-family:var(--sans);font-size:13px;color:var(--muted-2);text-decoration:underline;text-decoration-color:rgba(250,250,250,.3);
-  text-decoration-thickness:1px;text-underline-offset:3px;transition:color .2s,text-decoration-color .2s}
-.l1-more a:hover{color:var(--white);text-decoration-color:currentColor}
-.l1-more a:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:2px}
+.l1-next .eyebrow{font-family:var(--mono),monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc-2)}
+.l1-next h3{font-family:var(--display);font-weight:400;font-size:30px;line-height:1.15;letter-spacing:-.015em;margin:12px 0 10px;text-transform:none}
+.l1-next-sub{margin:0;color:var(--muted-2);font-size:16px;line-height:1.6;max-width:60ch}
+.l1-rows{margin:24px 0 0;border-bottom:1px solid var(--line)}
+.l1-rows>div{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line)}
+.l1-rows dt{margin:0;font-family:var(--mono),monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;line-height:1.6;color:var(--muted)}
+.l1-rows dd{margin:0;font-family:var(--sans);font-size:16px;line-height:1.6;color:var(--muted-2)}
 #numbers .note-l1 a{color:var(--muted);text-decoration:none;border-bottom:1px solid rgba(250,250,250,.2)}
 #numbers .note-l1 a:hover{color:var(--white)}
 @media(max-width:880px){
-  .l1-rows>div{grid-template-columns:1fr;gap:8px;padding:22px 0}
+  .l1-next{margin-top:40px}
+  .l1-next h3{font-size:24px}
+  .l1-rows>div{grid-template-columns:1fr;gap:4px;padding:12px 0}
 }
-@media (prefers-reduced-motion:reduce){.l1-src,.l1-more a{transition:none}}
 @media (prefers-reduced-motion:reduce){
   .barfill{transition:none}
   .ticks a{transition:transform .15s ease,filter .15s ease}
@@ -1659,9 +1639,10 @@ main > .hero{position:relative;display:flex;flex-direction:column;
 section{max-width:none;margin:0;padding:0}
 .hero::before{display:none}
 
-/* ===== 2026-12-24 SEO pass: byline, cross-links, as-of lines, key
-   figures (the hero "What is STRK?" block and the Sources list that this
-   pass also added were removed by the owner the same evening) ===== */
+/* ===== 2026-12-24 SEO pass: byline, cross-links, as-of lines (the hero
+   "What is STRK?" block, the Sources list and the key-figures row of
+   #numbers that this pass also added were removed by the owner the same
+   evening) ===== */
 /* byline under the h1 (the shared .pg-meta look is defined elsewhere; this
    only spaces it inside the hero column) */
 .skh-col .pg-meta{margin:calc(.9 * var(--skh-u)) 0 0}
@@ -1669,22 +1650,13 @@ section{max-width:none;margin:0;padding:0}
 .sk-xlink{color:inherit;text-decoration:underline;text-decoration-color:rgba(250,250,250,.3);
   text-decoration-thickness:1px;text-underline-offset:3px}
 .sk-xlink:hover{text-decoration-color:currentColor}
-.sk-xlink:focus-visible,
-#numbers .nkey .cs a:focus-visible{outline:2px solid var(--accent-text,#e8501a);outline-offset:2px;border-radius:2px}
+.sk-xlink:focus-visible{outline:2px solid var(--accent-text,#e8501a);outline-offset:2px;border-radius:2px}
 @media (max-width:980px){
   .skh-col .pg-meta{margin-top:.75rem}
 }
 /* the strip's as-of line: above the hairline, out of the fixed geometry */
 .skh-asof{position:absolute;left:0;top:-24px;margin:0;font-family:var(--mono),monospace;
   font-size:11px;line-height:1.4;letter-spacing:.12em;text-transform:uppercase;color:rgba(250,250,250,.6);white-space:nowrap}
-/* key figures at the top of #numbers: two of the page's own cells */
-#numbers .cells.nkey{grid-template-columns:repeat(2,1fr);margin-top:20px}
-#numbers .nkey .cell{min-height:0;padding-bottom:15px}
-#numbers .nkey .cell .cv{font-size:28px}
-#numbers .nkey .cs{line-height:1.6;color:rgba(250,250,250,.64)}
-#numbers .nkey .cs a{color:inherit;text-decoration:underline;text-decoration-color:rgba(250,250,250,.3);text-underline-offset:3px}
-#numbers .nkey .cs a:hover{text-decoration-color:currentColor}
-@media(max-width:520px){#numbers .cells.nkey{grid-template-columns:1fr}}
 
 </style>
 <script>
@@ -2025,7 +1997,6 @@ window.ADMIN_GATE=on;})();
             </div>
           </div>
           <div class="vrow"><div><div class="bignum" data-metric="gov_votes">17</div><div class="subt">Votes to date</div></div></div>
-          <p class="gov-src">Onchain votes (<a href="https://governance.starknet.io/#/sn:0x009fedaf0d7a480d21a27683b0965c0f8ded35b3f1cac39827a25a06a8a682a4" target="_blank" rel="noopener noreferrer">Snapshot X</a>) and votes in the Snapshot space <a href="https://governance.starknet.io/#/s:starknet.eth" target="_blank" rel="noopener noreferrer">starknet.eth</a>, both on governance.starknet.io · <span id="govAsof">counted <time datetime="2026-12-24">Dec 24, 2026</time></span></p>
         </div>
       </div>
 
@@ -2050,30 +2021,29 @@ window.ADMIN_GATE=on;})();
     </div>
   </div>
 
-  <!-- STRK ON STARKNET L1 (2026-12-04; rebuilt 2026-12-24 at the owner's
-       review): the section "One asset to secure first: STRK." from his own
-       L1 site (starknet-l1-history.vercel.app), same text, same rows, same
-       source links, in this page's palette: a large light headline, then
-       full-width hairline rows, label left, sentence plus an underlined
-       source link right (the accent orange where that site has its violet
-       gradient). Rows stack on phones, as there. Still below the four tabs
-       and not a fifth tab. The id is kept (the tokenomics Distribution panel
-       and the search index link here). The th-claim data-* attributes are
-       the audit trail of the vision paper only: re-read it and the promised
-       supply documents at the testnet target, 2027-01-17. -->
+  <!-- STARKNET L1 AND NEW TOKENOMICS (2026-12-04; rebuilt 2026-12-24; cut
+       down at the owner's second review the same night): the upcoming base
+       layer and the utilities its tokenomics add to STRK, titled like the
+       util panels and sized like the rest of the page. Rows end with their
+       sentence (no source links, no closing lines, at his request). Still
+       below the four tabs and not a fifth tab. The id is kept (the
+       tokenomics Distribution panel and the search index link here). The
+       th-claim data-* attributes are the audit trail of the vision paper
+       only: re-read it and the promised supply documents at the testnet
+       target, 2027-01-17. -->
   <div class="l1-next th-claim" id="strk-on-starknet-l1" data-perishable="third-party" data-src="https://x.com/EliBenSasson/status/2128529650976473282" data-checked="2026-12-04" data-breaks="2027-01-17" data-says="STRK will be its native token and first supported asset. | Starknet L1 will be the source of truth for STRK, which will have a capped supply. | New issuance of STRK will secure the base layer and L2s on top of it. The issuance rate will decrease over time with total supply converging to a hard cap. | testnet in 45 days, mainnet in Q1 2027.">
-    <h3 class="l1-big">One asset to secure first: STRK.</h3>
+    <div class="eyebrow">Upcoming</div>
+    <h3>Starknet L1 and new tokenomics</h3>
+    <p class="l1-next-sub">New utilities for STRK on the base layer now in development.</p>
     <dl class="l1-rows">
-      <div><dt>Native asset</dt><dd>STRK is the native token of Starknet L1 and the first asset it will hold and move. Starknet L1 becomes its source of truth. <a class="l1-src" href="https://x.com/EliBenSasson/status/2128529650976473282" target="_blank" rel="noopener noreferrer">The vision</a></dd></div>
-      <div><dt>Capped supply</dt><dd>New STRK issuance secures the base layer and the L2s on top of it. The rate decreases over time, and total supply converges to a hard cap. <a class="l1-src" href="https://x.com/EliBenSasson/status/2128529650976473282" target="_blank" rel="noopener noreferrer">The vision</a></dd></div>
-      <div data-src="https://l1.starknet.io/L1/blog/starknet-l1-consensus-and-finality" data-checked="2026-12-24"><dt>Paid to those who secure it</dt><dd>Bitcoin miners who merge-mine Starknet L1 earn their block rewards in STRK, on top of their Bitcoin rewards. <a class="l1-src" href="https://x.com/Starknet/status/2135371788347650428" target="_blank" rel="noopener noreferrer">The consensus</a></dd></div>
-      <div><dt>Fees are burned</dt><dd>On Starknet L1, the base fee of every transaction is burned. The priority fee and a fixed block reward go to the block producer. <a class="l1-src" href="https://github.com/starkware-libs/starknet-l1#readme" target="_blank" rel="noopener noreferrer">The code</a></dd></div>
-      <div><dt>Protected by design</dt><dd>Hash-based signatures, transfer delays you set and watchtowers you opt into, built to keep it safe for a hundred years. <a class="l1-src" href="https://x.com/Starknet/status/2132875684133384560" target="_blank" rel="noopener noreferrer">The design</a></dd></div>
-      <div><dt>Nothing to migrate</dt><dd>Your STRK stays STRK, and Starknet L2 keeps running. <a class="l1-src" href="https://x.com/Starknet/status/2132875684133384560" target="_blank" rel="noopener noreferrer">The design</a></dd></div>
-      <div><dt>Still powers Starknet L2</dt><dd>Gas fees, staking, the main DeFi collateral and STRK20 fees: STRK keeps doing all of it on Starknet L2. <a class="l1-src l1-src-in" href="#the-utilities">The utilities</a></dd></div>
+      <div><dt>Native asset</dt><dd>STRK is the native token of Starknet L1 and the first asset it will hold and move. Starknet L1 becomes its source of truth.</dd></div>
+      <div><dt>Capped supply</dt><dd>New STRK issuance secures the base layer and the L2s on top of it. The rate decreases over time, and total supply converges to a hard cap.</dd></div>
+      <div data-src="https://l1.starknet.io/L1/blog/starknet-l1-consensus-and-finality" data-checked="2026-12-24"><dt>Paid to those who secure it</dt><dd>Bitcoin miners who merge-mine Starknet L1 earn their block rewards in STRK, on top of their Bitcoin rewards.</dd></div>
+      <div><dt>Fees are burned</dt><dd>On Starknet L1, the base fee of every transaction is burned. The priority fee and a fixed block reward go to the block producer.</dd></div>
+      <div><dt>Protected by design</dt><dd>Hash-based signatures, transfer delays you set and watchtowers you opt into, built to keep it safe for a hundred years.</dd></div>
+      <div><dt>Nothing to migrate</dt><dd>Your STRK stays STRK, and Starknet L2 keeps running.</dd></div>
+      <div><dt>Still powers Starknet L2</dt><dd>Gas fees, staking, the main DeFi collateral and STRK20 fees: STRK keeps doing all of it on Starknet L2.</dd></div>
     </dl>
-    <p class="l1-fine">Proposed design, subject to audits and governance votes. Not investment advice.</p>
-    <p class="l1-more"><a href="/l1">Starknet L1, explained</a><a href="https://starknet-l1-history.vercel.app" target="_blank" rel="noopener noreferrer">The L1 story so far</a></p>
   </div>
 </div></section>
 
@@ -2182,20 +2152,6 @@ window.ADMIN_GATE=on;})();
   <div class="nhead">
     <div class="th-pm-head" style="margin-bottom:0"><span class="th-pm-marker"></span><span class="th-pm-num">04</span><h2 id="the-numbers" class="th-pm-title">The numbers</h2></div>
     <span class="pill"><span class="d"></span><span id="upd">Reference data, Jul 31, 2026</span></span>
-  </div>
-
-  <!-- KEY FIGURES (2026-12-24): the two numbers a STRK search most often
-       asks for, ahead of the chart and outside the closed accordions.
-       STAKING APY is Endur's network figure (current_network_apy), read from
-       the SAME network-overview response the staking stats already use: the
-       markup ships the reading of 2026-12-24 10:00 UTC and the engine
-       replaces it, with its own time, on every refresh. NEXT UNLOCK is the
-       published vesting cadence the Unlock schedule panel charts (Investors
-       and Early Contributors, monthly on the 15th, ending March 15, 2027);
-       the supply script below rewrites it from the same schedule on load. -->
-  <div class="cells nkey" id="keyFigures">
-    <div class="cell"><div class="cell-top"><span class="cl">STRK staking APY</span></div><div class="cv"><span data-stat="stakeapy">7.2</span><span class="cu">%</span></div><div class="cs">Network rate reported by <a href="https://dashboard.endur.fi/" data-stake-link="dashboard" target="_blank" rel="noopener noreferrer">Endur</a> · <span id="apyAsof">read <time datetime="2026-12-24">Dec 24, 2026</time></span></div></div>
-    <div class="cell"><div class="cell-top"><span class="cl">Next unlock</span></div><div class="cv" id="nextUnlockV">~127M<span class="cu"> STRK</span></div><div class="cs"><span id="nextUnlockD">Jan 15, 2027</span> · Investors and Early Contributors · unlocks end March 2027 · <a href="https://docs.starknet.io/learn/protocol/strk" target="_blank" rel="noopener noreferrer">official schedule</a></div></div>
   </div>
 
   <!-- B. PRICE CHART (existing component) -->
@@ -2325,9 +2281,9 @@ window.ADMIN_GATE=on;})();
     <div class="nacc-item" id="staking">
       <button class="nacc-head" aria-expanded="false" aria-controls="staking-body"><span class="nacc-title">Staking</span><span class="nacc-count"></span><i class="ti ti-chevron-down nacc-chev"></i></button>
       <div class="nacc-body" id="staking-body"><div class="nacc-inner"><div class="cells">
-        <div class="cell" data-umami-event="metric-card-click" data-umami-event-metric="STRK staked" data-chart-series="strkstaked"><div class="cell-top"><span class="cl">STRK staked</span></div><div class="cv"><span data-stat="strkstaked">1.76B</span><span class="cu"> STRK</span></div><div class="cs"><span data-stat="strkstakedusd">≈ $44.5M</span></div></div>
-        <div class="cell" data-umami-event="metric-card-click" data-umami-event-metric="% circulating staked" data-chart-series="circstaked"><div class="cell-top"><span class="cl">% circulating staked</span></div><div class="cv"><span data-stat="circstaked">21.8</span><span class="cu">%</span></div><div class="cs">Staked ÷ circulating · computed</div></div>
-        <div class="cell" data-umami-event="metric-card-click" data-umami-event-metric="BTC staked" data-chart-series="btcstaked"><div class="cell-top"><span class="cl">BTC staked</span></div><div class="cv"><span data-stat="btcstaked">382</span><span class="cu"> BTC</span></div><div class="cs"><span data-stat="btcstakedusd">≈ $24.4M</span></div></div>
+        <div class="cell" data-umami-event="metric-card-click" data-umami-event-metric="STRK staked" data-chart-series="strkstaked"><div class="cell-top"><span class="cl">STRK staked</span></div><div class="cv"><span data-stat="strkstaked">1.76B</span><span class="cu"> STRK</span></div><div class="cs"><span data-stat="strkstakedusd">≈ $44.5M</span></div><div class="cs">APY <span data-stat="stakeapy">7.2</span>%</div></div>
+        <div class="cell" data-umami-event="metric-card-click" data-umami-event-metric="% circulating staked" data-chart-series="circstaked"><div class="cell-top"><span class="cl">% circulating staked</span></div><div class="cv"><span data-stat="circstaked">21.8</span><span class="cu">%</span></div><div class="cs">Staked ÷ circulating · computed</div><div class="cs">APY <span data-stat="stakeapy">7.2</span>%</div></div>
+        <div class="cell" data-umami-event="metric-card-click" data-umami-event-metric="BTC staked" data-chart-series="btcstaked"><div class="cell-top"><span class="cl">BTC staked</span></div><div class="cv"><span data-stat="btcstaked">382</span><span class="cu"> BTC</span></div><div class="cs"><span data-stat="btcstakedusd">≈ $24.4M</span></div><div class="cs">APY <span data-stat="stakeapybtc">14.8</span>%</div></div>
         <div class="cell" data-umami-event="metric-card-click" data-umami-event-metric="Total value staked" data-chart-series="valuestaked"><div class="cell-top"><span class="cl">Total value staked</span></div><div class="cv" data-stat="valuestaked">$68.9M</div><div class="cs">STRK + BTC at spot · computed</div></div>
       </div></div></div>
     </div>
@@ -2616,19 +2572,25 @@ window.ADMIN_GATE=on;})();
        the toggle reads the class and writes the attribute, so setting
        only one leaves the first click a no-op that closes nothing. -->
   <div class="buy-acc">
+    <!-- Wallets lead since the owner's second review (2026-12-24), with
+         Bramble, the Starknet Foundation's wallet, first: the first option
+         of the whole section. Its logo is the avatar the BTCFi page already
+         ships (Google's favicon for bramble.fi is a black mark on a clear
+         ground and disappears on this dark tile). -->
+    <div id="wallets" class="buy-cat">
+      <button class="buy-head" aria-expanded="false"><span class="bh-l"><i class="ti ti-wallet"></i><span class="bh-title">Wallets</span><span class="bh-count">4</span></span><i class="ti ti-chevron-down bh-chev"></i></button>
+      <div class="buy-body"><div class="buy-list">
+        <a class="buy-item" href="https://bramble.fi" target="_blank" rel="noopener noreferrer"><span class="bi-name"><span class="bi-logo"><img src="/assets/avatars/Bramble_fi.jpg" alt="" width="64" height="64" loading="lazy" decoding="async" onerror="this.remove()"><i>B</i></span>Bramble<span class="bi-ext" aria-hidden="true">↗</span></span> <span class="badge">Starknet</span></a>
+        <a class="buy-item" href="https://www.ready.co" target="_blank" rel="noopener noreferrer"><span class="bi-name"><span class="bi-logo"><img src="https://www.google.com/s2/favicons?domain=ready.co&sz=64" alt="" width="64" height="64" loading="lazy" decoding="async" onerror="this.remove()"><i>R</i></span>Ready<span class="bi-ext" aria-hidden="true">↗</span></span> <span class="badge">Starknet</span></a>
+        <a class="buy-item" href="https://www.xverse.app" target="_blank" rel="noopener noreferrer"><span class="bi-name"><span class="bi-logo"><img src="https://www.google.com/s2/favicons?domain=xverse.app&sz=64" alt="" width="64" height="64" loading="lazy" decoding="async" onerror="this.remove()"><i>X</i></span>Xverse<span class="bi-ext" aria-hidden="true">↗</span></span> <span class="badge">Bitcoin + STARKNET</span></a>
+        <a class="buy-item" href="https://braavos.app" target="_blank" rel="noopener noreferrer"><span class="bi-name"><span class="bi-logo"><img src="https://www.google.com/s2/favicons?domain=braavos.app&sz=64" alt="" width="64" height="64" loading="lazy" decoding="async" onerror="this.remove()"><i>B</i></span>Braavos<span class="bi-ext" aria-hidden="true">↗</span></span> <span class="badge">Starknet</span></a>
+      </div></div>
+    </div>
     <div id="on-starknet" class="buy-cat">
       <button class="buy-head" aria-expanded="false"><span class="bh-l"><svg class="bh-mark" viewBox="0.041 0.813 40 40" aria-hidden="true" fill="currentColor"><path d="M11.071 16.113C11.151 16.053 11.211 15.903 11.331 15.523C11.371 15.353 11.441 15.153 11.471 15.083C11.501 15.013 11.551 14.843 11.591 14.713C11.751 14.153 11.961 13.953 12.531 13.793C12.681 13.743 12.861 13.693 12.931 13.663C13.001 13.633 13.221 13.573 13.411 13.513C13.831 13.393 13.901 13.363 13.951 13.263C14.051 13.073 13.951 12.993 13.431 12.823C13.191 12.753 12.851 12.633 12.651 12.573C11.931 12.333 11.771 12.173 11.591 11.533C11.551 11.393 11.481 11.153 11.431 11.013C11.381 10.873 11.311 10.643 11.281 10.513C11.201 10.233 11.131 10.143 10.991 10.133C10.831 10.133 10.811 10.163 10.391 11.473C10.151 12.213 10.061 12.303 9.281 12.553C7.981 12.963 7.991 12.953 7.951 13.083C7.911 13.233 8.031 13.323 8.401 13.443C8.541 13.483 8.751 13.553 8.881 13.593C9.001 13.633 9.241 13.713 9.401 13.763C10.111 13.983 10.101 13.973 10.591 15.543C10.791 16.173 10.871 16.273 11.071 16.113Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M15.831 31.333C16.351 31.293 17.001 31.213 17.251 31.163C18.111 30.973 18.991 30.703 19.531 30.473C19.671 30.413 19.791 30.363 19.801 30.363C19.841 30.363 20.541 30.023 20.661 29.943C20.731 29.903 20.901 29.813 21.021 29.753C21.581 29.483 22.761 28.693 23.371 28.183C25.281 26.573 26.801 24.803 28.231 22.503C28.491 22.083 28.801 21.593 28.931 21.403C29.001 21.293 29.141 21.073 29.231 20.923C31.241 17.833 32.801 16.233 34.581 15.423C35.291 15.103 35.311 14.993 34.821 14.213C33.501 12.103 31.701 10.673 29.641 10.093C29.471 10.053 29.251 9.983 29.161 9.963C28.921 9.893 28.701 9.843 28.271 9.793C25.371 9.403 23.061 9.963 20.941 11.573C20.141 12.183 19.341 12.993 18.371 14.173C18.181 14.413 17.901 14.773 17.621 15.163C17.161 15.773 17.091 15.883 16.881 16.173C16.771 16.323 16.641 16.503 16.591 16.573C16.541 16.643 16.331 16.933 16.131 17.213C15.921 17.493 15.681 17.823 15.591 17.933C15.501 18.053 15.391 18.203 15.351 18.263C15.231 18.413 14.621 19.163 14.421 19.403C13.821 20.123 12.711 21.123 11.971 21.633C10.251 22.793 8.041 23.303 5.881 23.053C5.201 22.973 4.601 22.883 4.461 22.853C3.971 22.723 3.721 22.963 3.881 23.413C4.251 24.513 5.541 26.433 6.701 27.633C7.351 28.303 7.881 28.753 8.711 29.353C9.141 29.653 10.131 30.213 10.521 30.373C10.611 30.403 10.761 30.473 10.871 30.523C10.971 30.573 11.131 30.633 11.221 30.663C11.301 30.693 11.481 30.753 11.611 30.803C12.721 31.213 14.501 31.433 15.831 31.333ZM14.251 30.593C13.181 30.443 12.781 30.363 12.131 30.173C11.831 30.083 11.541 29.983 11.491 29.963C11.441 29.943 11.301 29.873 11.171 29.833C10.701 29.643 10.611 29.503 10.751 29.203C10.881 28.923 10.951 28.903 11.641 28.923C14.541 29.013 17.221 28.033 19.411 26.063C20.751 24.863 21.471 24.033 23.621 21.163C24.151 20.473 24.611 19.853 24.651 19.803C27.061 16.763 28.481 15.643 30.651 15.073C31.101 14.963 31.401 14.933 32.111 14.923L32.761 14.923L32.831 14.993C33.101 15.243 33.021 15.443 32.431 15.893C31.961 16.273 31.301 16.913 30.791 17.513C29.941 18.503 29.211 19.543 28.051 21.373C27.281 22.593 27.291 22.563 26.941 23.103C26.751 23.393 26.681 23.493 26.291 24.013C25.571 24.973 24.821 25.823 24.021 26.583C23.481 27.103 23.211 27.333 22.491 27.913C21.661 28.583 20.101 29.463 19.111 29.823C19.011 29.863 18.871 29.923 18.791 29.953C18.661 30.003 17.931 30.233 17.641 30.303C17.461 30.343 16.801 30.473 16.351 30.543C15.971 30.603 14.581 30.633 14.251 30.593Z"/><path d="M27.841 29.363A2.25 2.25 0 1 0 32.341 29.363A2.25 2.25 0 1 0 27.841 29.363Z"/></svg><span class="bh-title">On Starknet</span><span class="bh-count">2</span></span><i class="ti ti-chevron-down bh-chev"></i></button>
       <div class="buy-body"><div class="buy-list">
         <a class="buy-item" href="https://app.avnu.fi" target="_blank" rel="noopener noreferrer"><span class="bi-name"><span class="bi-logo"><img src="https://www.google.com/s2/favicons?domain=app.avnu.fi&sz=64" alt="" width="64" height="64" loading="lazy" decoding="async" onerror="this.remove()"><i>A</i></span>avnu<span class="bi-ext" aria-hidden="true">↗</span></span> <span class="badge">DEX aggregator</span></a>
         <a class="buy-item" href="https://app.ekubo.org" target="_blank" rel="noopener noreferrer"><span class="bi-name"><span class="bi-logo"><img src="https://www.google.com/s2/favicons?domain=ekubo.org&sz=64" alt="" width="64" height="64" loading="lazy" decoding="async" onerror="this.remove()"><i>E</i></span>Ekubo<span class="bi-ext" aria-hidden="true">↗</span></span> <span class="badge">DEX</span></a>
-      </div></div>
-    </div>
-    <div id="wallets" class="buy-cat">
-      <button class="buy-head" aria-expanded="false"><span class="bh-l"><i class="ti ti-wallet"></i><span class="bh-title">Wallets</span><span class="bh-count">3</span></span><i class="ti ti-chevron-down bh-chev"></i></button>
-      <div class="buy-body"><div class="buy-list">
-        <a class="buy-item" href="https://www.ready.co" target="_blank" rel="noopener noreferrer"><span class="bi-name"><span class="bi-logo"><img src="https://www.google.com/s2/favicons?domain=ready.co&sz=64" alt="" width="64" height="64" loading="lazy" decoding="async" onerror="this.remove()"><i>R</i></span>Ready<span class="bi-ext" aria-hidden="true">↗</span></span> <span class="badge">Starknet</span></a>
-        <a class="buy-item" href="https://www.xverse.app" target="_blank" rel="noopener noreferrer"><span class="bi-name"><span class="bi-logo"><img src="https://www.google.com/s2/favicons?domain=xverse.app&sz=64" alt="" width="64" height="64" loading="lazy" decoding="async" onerror="this.remove()"><i>X</i></span>Xverse<span class="bi-ext" aria-hidden="true">↗</span></span> <span class="badge">Bitcoin + STARKNET</span></a>
-        <a class="buy-item" href="https://braavos.app" target="_blank" rel="noopener noreferrer"><span class="bi-name"><span class="bi-logo"><img src="https://www.google.com/s2/favicons?domain=braavos.app&sz=64" alt="" width="64" height="64" loading="lazy" decoding="async" onerror="this.remove()"><i>B</i></span>Braavos<span class="bi-ext" aria-hidden="true">↗</span></span> <span class="badge">Starknet</span></a>
       </div></div>
     </div>
     <div id="on-solana" class="buy-cat">
@@ -2640,7 +2602,7 @@ window.ADMIN_GATE=on;})();
       </div></div>
     </div>
     <div id="centralized-exchanges" class="buy-cat">
-      <button class="buy-head" aria-expanded="false"><span class="bh-l"><i class="ti ti-building-bank"></i><span class="bh-title">Centralized exchanges</span><span class="bh-count">11</span></span><i class="ti ti-chevron-down bh-chev"></i></button>
+      <button class="buy-head" aria-expanded="false"><span class="bh-l"><i class="ti ti-building-bank"></i><span class="bh-title">Centralized exchanges</span><span class="bh-count">13</span></span><i class="ti ti-chevron-down bh-chev"></i></button>
       <div class="buy-body"><div class="buy-list" data-list="cex"></div></div>
     </div>
   </div>
@@ -2788,7 +2750,15 @@ window.ADMIN_GATE=on;})();
    render pass the section 04 accordion reads). */
 const CEX=[{name:"Binance",url:"https://www.binance.com/en/trade/STRK_USDT"},
      {name:"Coinbase",url:"https://www.coinbase.com/price/starknet"},
+     /* Robinhood and Upbit (2026-12-24, the owner's second review): their
+        STRK pages, read that day in Chrome. Robinhood's is the EU English
+        page ("Buy Starknet Token (STRK)"; robinhood.com/crypto/STRK sends a
+        European visitor there); Upbit's is the KRW-STRK market (its API
+        also lists USDT-STRK and BTC-STRK). CompareSTRK quotes neither, so
+        they are in this list only, not in the live comparison below. */
+     {name:"Robinhood",url:"https://robinhood.com/eu/en/crypto/STRK/"},
      {name:"OKX",url:"https://www.okx.com"},{name:"Bybit",url:"https://www.bybit.com"},
+     {name:"Upbit",url:"https://upbit.com/exchange?code=CRIX.UPBIT.KRW-STRK"},
      {name:"Kraken",url:"https://www.kraken.com"},{name:"KuCoin",url:"https://www.kucoin.com"},
      {name:"Gate",url:"https://www.gate.io"},{name:"MEXC",url:"https://www.mexc.com"},
      {name:"Bitget",url:"https://www.bitget.com"},{name:"Bithumb",url:"https://www.bithumb.com"},
@@ -4467,12 +4437,6 @@ document.querySelectorAll('#udonut .seg,#udonut .lab').forEach(s=>{
   const nuI=(nu.getFullYear()-2024)*12+nu.getMonth();
   const nuAmt=Math.max(0,vAt(nuI)-vAt(nuI-1))/100*SUPPLY;
   window.__nextUnlock={amount:nuAmt,date:nu.getFullYear()+'-'+String(nu.getMonth()+1).padStart(2,'0')+'-'+String(nu.getDate()).padStart(2,'0')};
-  /* the key-figures row at the top of #numbers (2026-12-24) reads the same
-     two values, so the row and this panel's KPI can never disagree. Once the
-     contractual schedule has ended there is no next unlock to name. */
-  (function(){const v=document.getElementById('nextUnlockV'),d=document.getElementById('nextUnlockD');if(!v||!d)return;
-    if(nuAmt>0){v.innerHTML='~'+Math.round(nuAmt/1e6)+'M<span class="cu"> STRK</span>';d.textContent=nu.toLocaleString('en',{month:'short',day:'numeric',year:'numeric'});}
-    else{v.textContent='None scheduled';d.textContent='Contractual unlocks ended Mar 15, 2027';}})();
   document.getElementById('mukpis').innerHTML=
     /* both KPIs come off the PUBLISHED cadence, not the model, and say so on
        their own source line. The figures are unchanged. */
@@ -4630,7 +4594,8 @@ document.querySelectorAll('#udonut .seg,#udonut .lab').forEach(s=>{
     p_tx_total: function(v){ return Math.round(v).toLocaleString('en-US'); },
     p_users:    function(v){ return Math.round(v).toLocaleString('en-US'); },
     p_vol:      function(v){ return '$' + abbr(v); },
-    stakeapy:   function(v){ return v.toFixed(1); }
+    stakeapy:   function(v){ return v.toFixed(1); },
+    stakeapybtc: function(v){ return v.toFixed(1); }
   };
   // which state field feeds each [data-stat] hook
   var BIND = {
@@ -4640,7 +4605,7 @@ document.querySelectorAll('#udonut .seg,#udonut .lab').forEach(s=>{
     dau: 'dau', wau: 'wau', totaltx: 'totaltx', tps: 'tps', downloads: 'downloads', blocktime: 'blocktime', totalblocks: 'totalblocks', accounts: 'accounts',
     tvl: 'tvl', tvs: 'tvs', stables: 'stables', netflow: 'netflow', apprev: 'apprev', chainrev: 'chainrev',
     p_tvl: 'p_tvl', p_rev: 'p_rev', p_tx: 'p_tx', p_tx_total: 'p_tx_total', p_users: 'p_users', p_vol: 'p_vol',
-    stakeapy: 'stakeApy'
+    stakeapy: 'stakeApy', stakeapybtc: 'stakeApyBtc'
   };
   // chart-registry keys for window.__numbersLive (price chart chips)
   // note: p_rev and p_vol are deliberately absent: their chart registry
@@ -4688,14 +4653,17 @@ document.querySelectorAll('#udonut .seg,#udonut .lab').forEach(s=>{
   // a previous session's fetch is not live data on this load.
   var SEED_AT = Date.parse(SEED.verified);
   var SEED_STAKE_AT = Date.parse(SEED.stakeVerified); // the staking cluster's own, later reading
-  /* STAKING APY (2026-12-24): Endur's current_network_apy, the network-wide
-     STRK staking rate from the same network-overview response as STRK
-     staked. Its committed reading is newer than SEED, so it carries its OWN
-     read time and provenance and stays out of PROV_KEYS: the key-figures
-     cell labels it, and the page-wide pill keeps describing SEED's clusters. */
-  var APY_SEED = { v: 7.22, at: Date.parse('2026-12-24T10:00:00Z') };
-  if (!isFinite(state.stakeApy)) { state.stakeApy = APY_SEED.v; state.stakeApyAt = APY_SEED.at; state.stakeApyO = 'seed'; }
-  else if (state.stakeApyO === 'live') state.stakeApyO = 'cache';
+  /* STAKING YIELDS (2026-12-24, the owner's second review): Endur's
+     current_network_apy and current_network_apy_btc, the network-wide STRK
+     and BTC staking rates, from the same network-overview response as STRK
+     and BTC staked. They print as the quiet "APY" line of the Staking
+     group's STRK staked, % circulating staked and BTC staked cards (Endur's
+     dashboard labels both rates APY). Fallback: Endur's 18:00 UTC reading
+     of 2026-12-24 (7.22 and 14.83). They stay out of PROV_KEYS, so the
+     page-wide pill keeps describing SEED's clusters. */
+  var APY_SEED = { strk: 7.22, btc: 14.83 };
+  if (!isFinite(state.stakeApy)) state.stakeApy = APY_SEED.strk;
+  if (!isFinite(state.stakeApyBtc)) state.stakeApyBtc = APY_SEED.btc;
   var PROV_KEYS = ['cg', 'stakeStrk', 'stakeBtc', 'tvl', 'tvs', 'stables', 'apprev', 'chainrev', 'gtp', 'act', 'npm', 'rpcbt', 'voy', 's20tx', 's20tvl'];
   if (!state.prov) state.prov = {};
   PROV_KEYS.forEach(function(pk){
@@ -4725,7 +4693,6 @@ document.querySelectorAll('#udonut .seg,#udonut .lab').forEach(s=>{
   var spUp = document.getElementById('stakingUpdated');
   var updPill = document.getElementById('upd');
   var heroAsof = document.getElementById('skhAsof'); // the hero strip's as-of line, same text as the pill
-  var apyAsof = document.getElementById('apyAsof');
   var tkBar = document.getElementById('tkBar');
 
   function ageLabel(at){
@@ -4754,10 +4721,6 @@ document.querySelectorAll('#udonut .seg,#udonut .lab').forEach(s=>{
         : (pAll.o === 'live' ? 'Updated ' : 'Cached, fetched ') + ageLabel(pAll.at).toLowerCase();
     if (updPill) updPill.textContent = pillTxt;
     if (heroAsof) heroAsof.textContent = pillTxt;
-    if (apyAsof && isFinite(state.stakeApyAt)) {
-      apyAsof.textContent = state.stakeApyO === 'seed' ? 'read ' + seedDate(state.stakeApyAt, false)
-        : (state.stakeApyO === 'live' ? 'updated ' : 'fetched ') + ageLabel(state.stakeApyAt).toLowerCase();
-    }
     if (spUp) {
       var pS = provOf(['stakeStrk']); // the staking panel shows the STRK leg only
       spUp.textContent = pS.o === 'seed' ? 'REFERENCE DATA, LAST VERIFIED ' + seedDate(pS.at, true)
@@ -4940,13 +4903,8 @@ document.querySelectorAll('#udonut .seg,#udonut .lab').forEach(s=>{
     }
     if (window.__govCardSync) window.__govCardSync();
   }
-  var govLive = { sn: false, s: false };
-  function govAsofTick(){
-    var el = document.getElementById('govAsof');
-    if (el && govLive.sn && govLive.s) el.textContent = 'read live';
-  }
   [['sn', fetchGovOnchain], ['s', fetchGovSnapshot]].forEach(function(g){
-    g[1]().then(function(list){ govLists[g[0]] = list; govLive[g[0]] = true; renderGov(); govAsofTick(); })
+    g[1]().then(function(list){ govLists[g[0]] = list; renderGov(); })
       .catch(function(){}); // that source's baked ticks stay
   });
 
@@ -5050,8 +5008,8 @@ document.querySelectorAll('#udonut .seg,#udonut .lab').forEach(s=>{
       .then(function(d){
         var strk = parseFloat(d.total_stake) / 1e18, btc = parseFloat(d.total_stake_btc) / 1e8;
         if (!ok(strk)) throw new Error('bad endur');
-        var apy = parseFloat(d.current_network_apy); // percent, Endur's network figure for STRK staking
-        return { strk: strk, btc: ok(btc) ? btc : null, apy: (ok(apy) && apy < 100) ? apy : null };
+        var apy = parseFloat(d.current_network_apy), apyBtc = parseFloat(d.current_network_apy_btc); // percent, Endur's network rates for STRK and BTC staking
+        return { strk: strk, btc: ok(btc) ? btc : null, apy: (ok(apy) && apy < 100) ? apy : null, apyBtc: (ok(apyBtc) && apyBtc < 100) ? apyBtc : null };
       })
       .catch(function(){ return rpcTotalStake().then(function(v){ return { strk: v, btc: null }; }); }));
     var pTvl = wrap(getJson('https://api.llama.fi/v2/historicalChainTvl/Starknet')
@@ -5231,7 +5189,8 @@ document.querySelectorAll('#udonut .seg,#udonut .lab').forEach(s=>{
         stamp('stakeBtc');
       }
       if (strkFresh && btcFresh) state.valueStaked = state.strkStakedUsd + state.btcStakedUsd;
-      if (endur && ok(endur.apy)) { state.stakeApy = endur.apy; state.stakeApyAt = Date.now(); state.stakeApyO = 'live'; stamped = true; }
+      if (endur && ok(endur.apy)) { state.stakeApy = endur.apy; stamped = true; }
+      if (endur && ok(endur.apyBtc)) { state.stakeApyBtc = endur.apyBtc; stamped = true; }
       // independent single-source clusters
       if (tvl) { state.tvl = tvl; stamp('tvl'); }
       if (tvs) { state.tvs = tvs.tvs; state.netflow = tvs.netflow; stamp('tvs'); }
@@ -5544,7 +5503,7 @@ html header.vc-header nav.vc-nav a.active{color:var(--accent-text)}
 html .hero .hero-eyebrow{color:var(--accent-text)}
 html .th-pm-num{color:var(--accent-text)}
 html .util-tab.on .tx .te{color:var(--accent-text)}
-html .util-panel .eyebrow{color:var(--accent-text)}
+html .util-panel .eyebrow,html .l1-next .eyebrow{color:var(--accent-text)}
 html #numbers .eyebrow{color:var(--accent-text)}
 html #numbers .center .cs{color:var(--accent-text)}
 html #numbers .cview{color:var(--accent-text)}
