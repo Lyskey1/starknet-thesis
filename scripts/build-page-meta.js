@@ -43,12 +43,26 @@ const DATED_TYPES = ['Article', 'WebPage', 'CollectionPage', 'AboutPage', 'WebAp
 
 const today = new Date().toISOString().slice(0, 10);
 const line = (iso) => `<p class="pg-meta">By <a href="/about">Lyskey</a> <span aria-hidden="true">·</span> Updated <time datetime="${iso}">${longDay(iso)}</time></p>`;
+/* (2026-12-24, owner's call) The byline under the h1 read as boilerplate on
+   the designed heroes, so it shows only on the three plain text pages, where
+   it is an article byline. Every page carries the date in its footer bar
+   instead, after "Made by Lyskey", between the FOOT-META markers. The hero
+   markers stay in the other pages, stamped empty. */
+const HERO_LINE_FILES = ['about.html', 'l1.html', 'answers.html'];
+const FOOT_START = '<!-- FOOT-META:START -->';
+const FOOT_END = '<!-- FOOT-META:END -->';
+const footLine = (iso) => ` · Updated <time datetime="${iso}">${longDay(iso)}</time>`;
+
+function stampBetween(src, start, end, html, file, warnings, what) {
+  const si = src.indexOf(start), ei = src.indexOf(end);
+  if (si < 0 || ei < 0 || ei < si) { warnings.push(`${file}: no ${what} markers, line skipped`); return src; }
+  if (src.indexOf(start, si + 1) !== -1) { warnings.push(`${file}: ${what} markers appear twice, line skipped`); return src; }
+  return src.slice(0, si + start.length) + html + src.slice(ei);
+}
 
 function stampLine(src, iso, file, warnings) {
-  const si = src.indexOf(START), ei = src.indexOf(END);
-  if (si < 0 || ei < 0 || ei < si) { warnings.push(`${file}: no PAGE-META markers, line skipped`); return src; }
-  if (src.indexOf(START, si + 1) !== -1) { warnings.push(`${file}: PAGE-META markers appear twice, line skipped`); return src; }
-  return src.slice(0, si + START.length) + line(iso) + src.slice(ei);
+  src = stampBetween(src, START, END, HERO_LINE_FILES.includes(file) ? line(iso) : '', file, warnings, 'PAGE-META');
+  return stampBetween(src, FOOT_START, FOOT_END, footLine(iso), file, warnings, 'FOOT-META');
 }
 
 function stampLd(src, pageUrl, dates, file, warnings) {

@@ -2,6 +2,19 @@
 
 import type { FooterCopy } from "@/data/home";
 import { LINKS } from "@/lib/links";
+import pageDates from "@/generated/page-dates.json";
+
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+/** "2026-12-24" -> "24 December 2026", the static pages' date format */
+const longDay = (iso: string) => {
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${d} ${MONTHS[m - 1]} ${y}`;
+};
+/* The page date (2026-12-24): written into src/generated/page-dates.json by
+   scripts/build-page-meta.js before `next build`, so it is fixed at build
+   time and matches the WebPage JSON-LD and the sitemap. It sits in the
+   footer bar after "Made by Lyskey", as on the static pages. */
+const updated = pageDates["/"].dateModified;
 
 export interface SiteFooterProps {
   copy: FooterCopy;
@@ -182,7 +195,8 @@ export const SiteFooter = ({ copy }: SiteFooterProps) => {
               className="text-[rgba(250,250,250,0.72)] no-underline transition-colors duration-250 hover:text-signal"
             >
               Lyskey
-            </a>
+            </a>{" "}
+            · Updated <time dateTime={updated}>{longDay(updated)}</time>
           </span>
         </div>
       </div>
