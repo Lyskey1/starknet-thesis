@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Starknet Thesis: Author, Sources and Corrections</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="canonical" href="https://starknetthesis.io/about">
+  <link rel="alternate" type="text/markdown" href="/about.md" title="Markdown copy of this page">
+  <meta property="og:title" content="About Starknet Thesis: Author, Sources and Corrections">
+  <meta property="og:description" content="Who writes Starknet Thesis, the disclosure, where every number on the site comes from, how claims are checked, and how to report an error.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://starknetthesis.io/about">
+  <meta property="og:site_name" content="Starknet Thesis">
+  <meta property="og:image" content="https://starknetthesis.io/assets/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="About Starknet Thesis: Author, Sources and Corrections">
+  <meta name="twitter:description" content="Who writes Starknet Thesis, the disclosure, where every number on the site comes from, how claims are checked, and how to report an error.">
+  <meta name="twitter:image" content="https://starknetthesis.io/assets/og-default.png">
+<meta name="description" content="Who writes Starknet Thesis, the disclosure, where every number on the site comes from, how claims are checked, and how to report an error.">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="45f11859-9fc2-49ae-a59e-4826e0f1e174"></script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.31.0/dist/tabler-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/vesper-chrome.css">
+<link rel="stylesheet" href="css/eco-stage.css">
+<link rel="stylesheet" href="css/privacy-fx.css">
+<link rel="stylesheet" href="css/stride.css">
+<link rel="stylesheet" href="css/styles.css?v=20260817a">
+<link rel="stylesheet" href="css/glass-cards.css">
+<link rel="stylesheet" href="css/glass-chips.css">
+<script defer src="js/search.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+  /* ===== /about (2026-12-24): a calm text page in the site's shell. Same
+     header, footer, fonts and shared sheets as digest.html; no WebGL scene,
+     no backdrop. One reading column at the width of a long paragraph. ===== */
+  body.page-about { --accent: #c53400; --accent-rgb: 197, 52, 0; --accent-dim: #a02a00; --bg-glow: rgba(197, 52, 0, 0.10);
+    --accent-text: #e8501a; }
+  .abt-wrap { width: calc(100% - 48px); max-width: 760px; margin: 0 auto; padding: clamp(72px, 9vw, 136px) 0 clamp(88px, 9vw, 144px); }
+  .abt-kicker { margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .2em;
+    text-transform: uppercase; color: var(--accent-text); }
+  .abt-wrap h1.abt-title { margin: 14px 0 0; font-family: 'General Sans', sans-serif; font-weight: 300;
+    font-size: clamp(2.375rem, 4.6vw, 66px); line-height: .95; letter-spacing: normal; color: #fafafa; }
+  .abt-title em { font-style: normal; color: var(--accent); }
+  .abt-lead { margin: 28px 0 0; font-family: 'General Sans', sans-serif; font-weight: 300; font-size: clamp(17px, 1.35vw, 19px);
+    line-height: 1.65; color: rgba(250, 250, 250, .78); }
+  section.abt-sec { max-width: none; margin: 64px 0 0; padding: 32px 0 0; border-top: 1px solid var(--border, #262626); }
+  .abt-sec h2 { margin: 0 0 18px; font-family: 'General Sans', sans-serif; font-weight: 400; font-size: clamp(24px, 2.2vw, 30px);
+    line-height: 1.15; letter-spacing: -.01em; color: #fafafa; }
+  .abt-sec p, .abt-sec li { font-family: 'General Sans', sans-serif; font-weight: 400; font-size: 16px; line-height: 1.7;
+    color: rgba(250, 250, 250, .76); }
+  .abt-sec p { margin: 0 0 14px; }
+  .abt-sec p:last-child { margin-bottom: 0; }
+  .abt-sec b { font-weight: 500; color: #fafafa; font-variant-numeric: tabular-nums; }
+  .abt-wrap a { color: #fafafa; text-decoration: underline; text-decoration-color: rgba(var(--accent-rgb), .7);
+    text-underline-offset: 3px; text-decoration-thickness: 1px; transition: color .18s, text-decoration-color .18s; }
+  .abt-wrap a:hover { color: var(--accent-text); text-decoration-color: currentColor; }
+  .abt-wrap a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  .abt-list { list-style: none; margin: 6px 0 16px; padding: 0; border-top: 1px solid var(--border, #262626); }
+  .abt-list li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 4px 20px; padding: 14px 0;
+    border-bottom: 1px solid var(--border, #262626); }
+  .abt-list .abt-k { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+    color: rgba(250, 250, 250, .56); padding-top: 4px; }
+  /* the colon is for the Markdown copy and screen readers; the grid column already separates */
+  .abt-colon { font-size: 0; }
+  .abt-quote { margin: 0; padding: 4px 0 4px 20px; border-left: 2px solid var(--accent); }
+  .abt-quote p { color: rgba(250, 250, 250, .86); }
+  .abt-wrap code { font-family: 'IBM Plex Mono', monospace; font-size: .9em; color: rgba(250, 250, 250, .86); }
+  @media (max-width: 700px) {
+    .abt-wrap { width: calc(100% - 32px); }
+    .abt-list li { grid-template-columns: minmax(0, 1fr); }
+    .abt-list .abt-k { padding-top: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .abt-wrap a { transition: none; } }
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://starknetthesis.io/#organization","name":"Starknet Thesis","url":"https://starknetthesis.io/","logo":{"@type":"ImageObject","url":"https://starknetthesis.io/apple-icon-180x180.png","width":180,"height":180},"sameAs":["https://x.com/Lyskey","https://starknetresearch.substack.com/"]},{"@type":"Person","@id":"https://starknetthesis.io/#lyskey","name":"Lyskey","url":"https://x.com/Lyskey","description":"Pseudonymous author of Starknet Thesis and of the Starknet Research Hub newsletter.","knowsAbout":["Starknet","STRK","Onchain privacy","Post-quantum cryptography","STARK proofs","Bitcoin staking"],"sameAs":["https://x.com/Lyskey","https://starknetresearch.substack.com/"]},{"@type":"WebSite","@id":"https://starknetthesis.io/#website","name":"Starknet Thesis","description":"An independent thesis on Starknet’s three differentiators: private transfers via STRK20, a post-quantum proving system, and Bitcoin staking and DeFi (BTCFi).","url":"https://starknetthesis.io/","publisher":{"@id":"https://starknetthesis.io/#organization"},"inLanguage":"en"},{"@type":"AboutPage","@id":"https://starknetthesis.io/about#webpage","url":"https://starknetthesis.io/about","name":"About Starknet Thesis: Author, Sources and Corrections","description":"Who writes Starknet Thesis, the disclosure, where every number on the site comes from, how claims are checked, and how to report an error.","isPartOf":{"@id":"https://starknetthesis.io/#website"},"about":{"@id":"https://starknetthesis.io/#organization"},"mainEntity":{"@id":"https://starknetthesis.io/#lyskey"},"author":{"@id":"https://starknetthesis.io/#lyskey"},"publisher":{"@id":"https://starknetthesis.io/#organization"},"breadcrumb":{"@id":"https://starknetthesis.io/about#breadcrumb"},"inLanguage":"en","dateModified":"2026-12-24"},{"@type":"BreadcrumbList","@id":"https://starknetthesis.io/about#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://starknetthesis.io/"},{"@type":"ListItem","position":2,"name":"About","item":"https://starknetthesis.io/about"}]},{"@type":"Dataset","@id":"https://starknetthesis.io/strk#dataset-staking-history","name":"STRK and BTC staking on Starknet, monthly","description":"Monthly STRK and BTC staked on Starknet, read from the staking contracts at past blocks, with monthly STRK and BTC prices from Binance and the STRK circulating supply. The staking history on the STRK dashboard.","url":"https://starknetthesis.io/strk","creator":{"@id":"https://starknetthesis.io/#lyskey"},"publisher":{"@id":"https://starknetthesis.io/#organization"},"isAccessibleForFree":true,"temporalCoverage":"2024-11-01/2026-07-01","dateModified":"2026-07-20","distribution":{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://starknetthesis.io/assets/data/strk-staking-history.json"}},{"@type":"Dataset","@id":"https://starknetthesis.io/strk#dataset-strk20-pool-users","name":"STRK20 privacy pool depositors, daily","description":"Cumulative unique depositors to the STRK20 privacy pool by UTC day, counted from the pool contract’s onchain Deposit events. The pool users series on the STRK dashboard.","url":"https://starknetthesis.io/strk","creator":{"@id":"https://starknetthesis.io/#lyskey"},"publisher":{"@id":"https://starknetthesis.io/#organization"},"isAccessibleForFree":true,"temporalCoverage":"2026-04-21/2026-08-10","dateModified":"2026-08-10","distribution":{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://starknetthesis.io/assets/data/strk20-pool-users.json"}},{"@type":"Dataset","@id":"https://starknetthesis.io/strk#dataset-block-time","name":"Starknet block time, daily average","description":"Daily average Starknet block time: blocks per UTC day from onchain block timestamps, 86,400 seconds divided by that count. The block time history on the STRK dashboard.","url":"https://starknetthesis.io/strk","creator":{"@id":"https://starknetthesis.io/#lyskey"},"publisher":{"@id":"https://starknetthesis.io/#organization"},"isAccessibleForFree":true,"temporalCoverage":"2021-11-17/2026-08-09","dateModified":"2026-08-10","distribution":{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://starknetthesis.io/assets/data/block-time-history.json"}}]}</script>
+</head>
+<body class="page-about">
+<a href="#content" class="skip-link">Skip to content</a>
+
+<!-- NAV -->
+<header class="vc-header" id="vc-header">
+  <div class="vc-in">
+    <a href="/" class="vc-logo" aria-label="Starknet Thesis, home"><svg class="vc-mark" viewBox="2.4 5.4 21.2 15.2" aria-hidden="true" focusable="false"><path d="M4 7 H22" stroke="#8b7bff" stroke-width="3.2" stroke-linecap="round"/><path d="M4 13 H17" stroke="#8b7bff" stroke-opacity="0.55" stroke-width="3.2" stroke-linecap="round"/><path d="M4 19 H12" stroke="#8b7bff" stroke-opacity="0.3" stroke-width="3.2" stroke-linecap="round"/></svg><span class="vc-word">Starknet Thesis</span></a>
+    <nav class="vc-nav" aria-label="Main"><a href="/privacy">Privacy</a><a href="/quantum">Quantum</a><a href="/btcfi">BTCFi</a><a href="/strk">STRK</a><a href="/ecosystem">Ecosystem</a><a href="/digest">Digest</a></nav>
+    <div class="vc-right">
+      <div class="vc-social">
+      <a href="https://discord.gg/starknet-community" target="_blank" rel="noopener" aria-label="Starknet Discord"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.51 13.8 13.8 0 0 0-.64 1.28 18.3 18.3 0 0 0-5.5 0 12.6 12.6 0 0 0-.64-1.28c-1.71.29-3.37.8-4.93 1.51A20.3 20.3 0 0 0 .1 18.06a19.9 19.9 0 0 0 6.07 3.06c.49-.66.93-1.37 1.3-2.11a12.9 12.9 0 0 1-2.05-.98c.17-.12.34-.25.5-.38a14.2 14.2 0 0 0 12.16 0c.16.13.33.26.5.38-.65.39-1.34.72-2.05.98.37.74.81 1.45 1.3 2.11a19.8 19.8 0 0 0 6.07-3.06A20.2 20.2 0 0 0 20.32 4.37ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42 2.19 1.09 2.16 2.42c0 1.34-.95 2.42-2.16 2.42Zm7.96 0c-1.18 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42 2.19 1.09 2.16 2.42c0 1.34-.95 2.42-2.16 2.42Z"/></svg></a>
+      <a href="https://x.com/Lyskey" target="_blank" rel="noopener" aria-label="Lyskey on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/></svg></a>
+      <a href="https://t.me/starknet_ecosystem" target="_blank" rel="noopener" aria-label="Starknet ecosystem Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 3.6a1.5 1.5 0 0 0-1.53-.26L2.7 10.34c-.9.35-.88 1.63.03 1.95l4.63 1.63 1.79 5.63c.27.86 1.37 1.1 1.98.44l2.58-2.83 4.66 3.42c.72.53 1.75.13 1.93-.75l2.16-14.6a1.5 1.5 0 0 0-.52-1.63ZM9.16 13.94l9.28-6.86c.31-.23.66.19.39.46l-7.5 7.42c-.24.24-.4.55-.45.89l-.35 2.42-1.37-4.33Z"/></svg></a>
+      </div>
+      <a href="https://starknetresearch.substack.com" target="_blank" rel="noopener" class="vc-cta dg-glass dg-glass--primary" data-umami-event="cta-subscribe">Subscribe</a>
+      <button type="button" class="vc-burger" aria-label="Open menu" aria-expanded="false" aria-controls="vc-mobile" onclick="var h=this.closest('header');var o=h.classList.toggle('open');this.setAttribute('aria-expanded',o);this.setAttribute('aria-label',o?'Close menu':'Open menu')"><span></span><span></span></button>
+    </div>
+    <nav class="vc-mobile" id="vc-mobile" aria-label="Main"><a href="/privacy">Privacy</a><a href="/quantum">Quantum</a><a href="/btcfi">BTCFi</a><a href="/strk">STRK</a><a href="/ecosystem">Ecosystem</a><a href="/digest">Digest</a><div class="vc-social">
+      <a href="https://discord.gg/starknet-community" target="_blank" rel="noopener" aria-label="Starknet Discord"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.51 13.8 13.8 0 0 0-.64 1.28 18.3 18.3 0 0 0-5.5 0 12.6 12.6 0 0 0-.64-1.28c-1.71.29-3.37.8-4.93 1.51A20.3 20.3 0 0 0 .1 18.06a19.9 19.9 0 0 0 6.07 3.06c.49-.66.93-1.37 1.3-2.11a12.9 12.9 0 0 1-2.05-.98c.17-.12.34-.25.5-.38a14.2 14.2 0 0 0 12.16 0c.16.13.33.26.5.38-.65.39-1.34.72-2.05.98.37.74.81 1.45 1.3 2.11a19.8 19.8 0 0 0 6.07-3.06A20.2 20.2 0 0 0 20.32 4.37ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42 2.19 1.09 2.16 2.42c0 1.34-.95 2.42-2.16 2.42Zm7.96 0c-1.18 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42 2.19 1.09 2.16 2.42c0 1.34-.95 2.42-2.16 2.42Z"/></svg></a>
+      <a href="https://x.com/Lyskey" target="_blank" rel="noopener" aria-label="Lyskey on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/></svg></a>
+      <a href="https://t.me/starknet_ecosystem" target="_blank" rel="noopener" aria-label="Starknet ecosystem Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 3.6a1.5 1.5 0 0 0-1.53-.26L2.7 10.34c-.9.35-.88 1.63.03 1.95l4.63 1.63 1.79 5.63c.27.86 1.37 1.1 1.98.44l2.58-2.83 4.66 3.42c.72.53 1.75.13 1.93-.75l2.16-14.6a1.5 1.5 0 0 0-.52-1.63ZM9.16 13.94l9.28-6.86c.31-.23.66.19.39.46l-7.5 7.42c-.24.24-.4.55-.45.89l-.35 2.42-1.37-4.33Z"/></svg></a>
+    </div><a href="https://starknetresearch.substack.com" target="_blank" rel="noopener" class="vc-cta">Subscribe</a></nav>
+  </div>
+  <script>(function(){var p=location.pathname.replace(/\.html$/,'').replace(/\/$/,'')||'/';document.querySelectorAll('#vc-header .vc-nav a, #vc-header .vc-mobile a:not(.vc-cta)').forEach(function(a){if(a.getAttribute('href')===p){a.classList.add('active');a.setAttribute('aria-current','page');}});})();</script>
+</header>
+
+<!-- /about (2026-12-24). The facts on this page come from the repository
+     only: the counts and the archive's first date are stamped from
+     data/recap.json by scripts/build-digest.js (data-count, data-first-issue),
+     the disclosure is the footer's legal line word for word, and the source
+     list follows the pages' own source lines, llms.txt and thesis.json. -->
+<main id="main">
+<div class="abt-wrap" id="content" tabindex="-1">
+  <p class="abt-kicker">About</p>
+  <h1 id="about-starknet-thesis" class="abt-title">About <em>Starknet Thesis</em></h1>
+  <!-- PAGE-META:START --><p class="pg-meta">By <a href="/about">Lyskey</a> <span aria-hidden="true">·</span> Updated <time datetime="2026-12-24">24 December 2026</time></p><!-- PAGE-META:END -->
+  <p class="abt-lead">Starknet Thesis is an independent research thesis on one question: why privacy, quantum security and BTCFi converge on Starknet, and what STRK represents. Four pages make the case, one per pillar and one for STRK, and two more track the ecosystem and its news.</p>
+
+  <section class="abt-sec" aria-labelledby="who-writes-it">
+    <h2 id="who-writes-it">Who writes it</h2>
+    <p>I write as Lyskey, a pseudonym. I also write the <a href="https://starknetresearch.substack.com" target="_blank" rel="noopener">Starknet Research Hub newsletter</a>: <b data-count="weekly-roundups">249</b> weekly roundups, <b data-count="monthly-recaps">39</b> monthly recaps and <b data-count="research-articles">35</b> research pieces so far. Its archive on Substack starts on <time datetime="2023-02-07" data-first-issue>7 February 2023</time>, and the <a href="/digest">Digest</a> page lists every issue.</p>
+    <p>On X I am <a href="https://x.com/Lyskey" target="_blank" rel="noopener">@Lyskey</a>.</p>
+  </section>
+
+  <section class="abt-sec" aria-labelledby="disclosure">
+    <h2 id="disclosure">Disclosure</h2>
+    <blockquote class="abt-quote"><p>Website made for educational purposes only. This is not financial advice. Always DYOR. A personal project, not affiliated with or endorsed by StarkWare. All views expressed here are my own.</p></blockquote>
+  </section>
+
+  <section class="abt-sec" aria-labelledby="how-the-numbers-are-sourced">
+    <h2 id="how-the-numbers-are-sourced">How the numbers are sourced</h2>
+    <p>Every number on the site comes from a public source, named next to the figure.</p>
+    <ul class="abt-list">
+      <li><span class="abt-k">Overview<span class="abt-colon">: </span></span><span>Value shielded in the STRK20 privacy pool (STRK20 backend), STRK staked (the Endur API, with the Starknet staking contract as fallback) and app revenue over 365 days (growthepie).</span></li>
+      <li><span class="abt-k">Privacy<span class="abt-colon">: </span></span><span>Shielded-pool figures from the STRK20 backend and the STRK20 dashboard.</span></li>
+      <li><span class="abt-k">Quantum<span class="abt-colon">: </span></span><span>Each row of the migration register names its own source.</span></li>
+      <li><span class="abt-k">BTCFi<span class="abt-colon">: </span></span><span>BTC staked from the Endur API, the BTC price from CoinGecko, and onchain reads over Starknet RPC.</span></li>
+      <li><span class="abt-k">STRK<span class="abt-colon">: </span></span><span>CoinGecko, DefiLlama, L2Beat, growthepie, Voyager, Binance, the npm registry, the STRK20 dashboard and Starknet RPC, each credited on its metric.</span></li>
+      <li><span class="abt-k">Ecosystem<span class="abt-colon">: </span></span><span>The site&rsquo;s own directory file, <a href="/data/ecosystem.json"><code>data/ecosystem.json</code></a>, curated by hand.</span></li>
+      <li><span class="abt-k">Digest<span class="abt-colon">: </span></span><span>The newsletter&rsquo;s archive, read from Substack into <a href="/data/recap.json"><code>data/recap.json</code></a>.</span></li>
+    </ul>
+    <p>Figures marked live are fetched in your browser from those sources when a page loads. Each page also ships with the last values committed to the site, so it still reads when a source is down, and the Markdown copies carry those committed values.</p>
+    <p>Three series on the STRK dashboard are rebuilt from onchain data and committed as files: <a href="/assets/data/strk-staking-history.json">monthly STRK and BTC staking</a>, <a href="/assets/data/strk20-pool-users.json">STRK20 pool depositors by day</a> and <a href="/assets/data/block-time-history.json">daily block time</a>. Every data file is listed in <a href="/thesis.json">thesis.json</a>.</p>
+  </section>
+
+  <section class="abt-sec" aria-labelledby="how-claims-are-checked">
+    <h2 id="how-claims-are-checked">How claims are checked</h2>
+    <p>Each sourced claim links its source and states the date I last checked it, on the page and in its Markdown copy. Claims that can go stale, like a count or a roadmap date, carry a re-check date and get checked again. Anything proposed or not live yet is written as a proposal, never as done.</p>
+  </section>
+
+  <section class="abt-sec" aria-labelledby="corrections">
+    <h2 id="corrections">Corrections</h2>
+    <p>Found an error? Reply to any of my posts or send a DM to <a href="https://x.com/Lyskey" target="_blank" rel="noopener">@Lyskey on X</a>. The fix goes into the page, and the Updated date under its title moves with it.</p>
+  </section>
+
+  <section class="abt-sec" aria-labelledby="for-ai-agents">
+    <h2 id="for-ai-agents">For AI agents</h2>
+    <p>Read the site through <a href="/llms.txt">llms.txt</a>, the index for agents. Every page has a Markdown copy with every tab and source included: <a href="/index.md">index.md</a>, <a href="/privacy.md">privacy.md</a>, <a href="/quantum.md">quantum.md</a>, <a href="/btcfi.md">btcfi.md</a>, <a href="/strk.md">strk.md</a>, <a href="/ecosystem.md">ecosystem.md</a>, <a href="/digest.md">digest.md</a> and <a href="/about.md">about.md</a>. The whole site as data is in <a href="/thesis.json">thesis.json</a>.</p>
+  </section>
+</div>
+</main>
+
+<footer class="vc-footer">
+<div class="vc-cta-band">
+  <div class="vc-cta-in">
+    <div class="vc-cta-say">
+      <p class="vc-kicker">Starknet Thesis</p>
+      <h2 class="vc-title">Three forces,<br>one chain,<br>one ticker.</h2>
+    </div>
+    <form class="vc-sub" action="https://starknetresearch.substack.com/subscribe" method="get" target="_blank" rel="noopener" data-umami-event="footer-subscribe">
+      <label class="vc-sub-field">
+        <span class="vc-sub-label">Get the thesis in your inbox</span>
+        <input type="email" name="email" placeholder="you@domain.com" aria-label="Email" required>
+      </label>
+      <div class="vc-acts">
+        <button type="submit" class="vc-btn vc-btn-dark dg-glass dg-glass--primary">Subscribe <i aria-hidden="true"></i></button>
+        <a class="vc-btn vc-btn-light" href="/">Read the thesis <i aria-hidden="true"></i></a>
+      </div>
+    </form>
+  </div>
+</div>
+  <div class="vc-cols">
+    <nav class="vc-links dgf-grid" aria-label="Footer">
+      <div class="vc-col"><h3>Thesis</h3><ul><li><a href="/privacy">Privacy</a></li><li><a href="/quantum">Quantum</a></li><li><a href="/btcfi">BTCFi</a></li><li><a href="/strk">STRK</a></li><li><a href="/about">About</a></li></ul></div>
+      <div class="vc-col"><h3>Signals</h3><ul><li><a href="/ecosystem">Ecosystem</a></li><li><a href="/digest">Digest</a></li></ul></div>
+      <!-- CONNECT went 2026-09-04: /llms.txt keeps being served, only its
+           footer link goes, and network status stays reachable through the
+           baseline bar's status pill. The grid keeps its four tracks; the
+           three groups sit on the left three and the fourth breathes. -->
+      <div class="vc-col"><h3>Follow</h3><ul><li><a href="https://starknetresearch.substack.com" target="_blank" rel="noopener">Newsletter</a></li><li><a href="https://x.com/Lyskey" target="_blank" rel="noopener">X / Twitter</a></li></ul></div>
+    </nav>
+  </div>
+  <div class="vc-rule"></div>
+  <!-- The identity / legal row (2026-09-04): one row on the container under
+       the hairline above. Left, the mark plus the one-line tagline (the
+       banner owns "Three forces, one chain, one ticker.", said once per
+       viewport); right, the disclaimer in its demoted legal style, a
+       right-aligned block. Same words in both, zero copy change. -->
+  <div class="vc-base dgf-grid">
+    <div class="vc-brand">
+      <img src="/assets/hero/logo.svg" alt="Starknet Thesis" width="200" height="26">
+      <p>The independent thesis on how Starknet makes crypto private, quantum-resistant and productive.</p>
+    </div>
+    <p class="vc-legal">Website made for educational purposes only. This is not financial advice. Always DYOR. A personal project, not affiliated with or endorsed by StarkWare. All views expressed here are my own.</p>
+  </div>
+  <div class="dgf-foot">
+    <!-- the classic baseline bar, on the shared .status/.dot component from
+         css/styles.css (pulse and its reduced-motion guard included) -->
+    <div class="dgf-bar dgf-grid">
+      <span>© 2026 · Made by <a href="https://x.com/Lyskey" target="_blank" rel="noopener">Lyskey</a></span>
+      <a class="dgf-status" href="https://status.starknet.io/" target="_blank" rel="noopener noreferrer"><span class="status"><span class="dot" aria-hidden="true"></span> All systems operational</span></a>
+    </div>
+  </div>
+  <!-- For AI agents (2026-12-04): the machine-readable copies of the site,
+       written on every build by scripts/build-agent-files.js. The last line
+       of the footer, styled in css/vesper-chrome.css (.vc-agents). -->
+  <nav class="vc-agents" aria-label="For AI agents">
+    <span class="vc-agents-k">For AI agents</span>
+    <a href="/llms.txt">llms.txt</a>
+    <a href="/about.md" type="text/markdown">Markdown copy of this page</a>
+    <a href="/thesis.json" type="application/json">Site as JSON</a>
+  </nav>
+</footer>
+
+<style id="accent-text">
+/* small orange text at the lighter text orange, as on every page (2026-11-20) */
+html header.vc-header nav.vc-nav a.active{color:var(--accent-text)}
+html .status{color:var(--accent-text)}
+</style>
+<script id="menu-escape">
+/* (2026-11-20) Escape closes the phone menu and hands focus back to its button */
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Escape')return;
+  var h=document.querySelector('header.vc-header.open');if(!h)return;
+  var b=h.querySelector('.vc-burger');h.classList.remove('open');
+  if(b){b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open menu');b.focus();}
+});
+</script>
+</body>
+</html>

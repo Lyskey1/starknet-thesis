@@ -40,6 +40,7 @@ const PAGES = [
   { file: 'strk.html', page: 'strk', label: 'STRK' },
   { file: 'ecosystem.html', page: 'ecosystem', label: 'Ecosystem' },
   { file: 'digest.html', page: 'digest', label: 'Digest' },
+  { file: 'about.html', page: 'about', label: 'About' },
 ];
 
 /* Admin/editor strings that must NEVER appear in the public index. The
