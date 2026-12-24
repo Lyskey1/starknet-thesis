@@ -43,12 +43,12 @@ const DATED_TYPES = ['Article', 'WebPage', 'CollectionPage', 'AboutPage', 'WebAp
 
 const today = new Date().toISOString().slice(0, 10);
 const line = (iso) => `<p class="pg-meta">By <a href="/about">Lyskey</a> <span aria-hidden="true">·</span> Updated <time datetime="${iso}">${longDay(iso)}</time></p>`;
-/* (2026-12-24, owner's call) The byline under the h1 read as boilerplate on
-   the designed heroes, so it shows only on the three plain text pages, where
-   it is an article byline. Every page carries the date in its footer bar
-   instead, after "Made by Lyskey", between the FOOT-META markers. The hero
-   markers stay in the other pages, stamped empty. */
-const HERO_LINE_FILES = ['about.html', 'l1.html', 'answers.html'];
+/* (2026-12-24, owner's call) The byline under the h1 read as boilerplate, so
+   no page shows it under its headline any more. Every page carries the date
+   in its footer bar instead, after "Made by Lyskey", between the FOOT-META
+   markers. The hero markers stay in the pages, stamped empty; to bring the
+   line back on a page, add its file name here. */
+const HERO_LINE_FILES = [];
 const FOOT_START = '<!-- FOOT-META:START -->';
 const FOOT_END = '<!-- FOOT-META:END -->';
 const footLine = (iso) => ` · Updated <time datetime="${iso}">${longDay(iso)}</time>`;
