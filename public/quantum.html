@@ -3030,9 +3030,23 @@ body.page-quantum{overflow-x:clip;}
 .th-fl-chev{grid-area:chev;align-self:center;}
 .th-fl-detail{padding:0 14px 14px;}
 @media (prefers-reduced-motion: reduce){.th-fl-node.th-open .th-fl-detail{animation:none;}}
-/* two tags in one rail headrow (Phase 3, Destination): the wrapper takes the
-   grid area the single tag used to own */
-.th-fl-times{grid-area:time;display:flex;flex-wrap:wrap;gap:6px;justify-self:start;}
+/* (2026-12-24) the two-tag wrapper (.th-fl-times) went with the two routes:
+   Phase 3 and Destination each carry one tag again. The Destination's two
+   countdowns sit in their own row under the headrow (.th-fl-cds): the tag
+   look, amber, a muted mono caption under each, side by side and wrapping
+   to a stack on narrow screens. The ticking text is tabular so the chip
+   does not jitter as the minutes change. */
+.th-fl-cds{display:flex;flex-wrap:wrap;gap:10px 18px;padding:0 14px 13px;}
+.th-fl-cd{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;}
+.th-fl-cd-chip{font-variant-numeric:tabular-nums;}
+.th-fl-cd-cap{margin:0;max-width:none;opacity:1;font-family:'IBM Plex Mono',monospace;font-size:11px;line-height:1.4;color:var(--th-muted);}
+/* the link pill under the Destination paragraph: the tag's own look, a real
+   link with the page's focus ring */
+.th-fl-detail .th-fl-pill{display:inline-block;margin-top:12px;text-decoration:none;cursor:pointer;}
+.th-fl-detail .th-fl-pill:hover{background:color-mix(in srgb,var(--ac) 18%,transparent);}
+.th-fl-detail .th-fl-pill:focus-visible{outline:2px solid var(--ac);outline-offset:3px;}
+/* the Base layer row's last line, the L1 story link */
+.th-detail-inner .th-l1-story{margin-top:14px;}
 /* THE OCT 8 L1 UPDATE (see the markup note). Row grammar: 1px hairline,
    3px left rule in the Research/amber token, panel ground, mono labels,
    the table's own .th-pq-badge for the chip, .th-open/.th-show for state.
@@ -3080,10 +3094,10 @@ body.page-quantum{overflow-x:clip;}
    paragraph the owner removed): the fact's own type, a quiet underline */
 .th-l1-facts .th-l1-fact dd a{color:inherit;text-decoration:underline;text-decoration-color:rgba(250,250,250,.3);text-underline-offset:3px;}
 .th-l1-facts .th-l1-fact dd a:hover{text-decoration-color:currentColor;}
-/* the Route B chip grew ("Starknet L1, mainnet target Q1 2027") and, as a
-   nowrap chip, ran past its node at 360px: on phones the two route chips
-   may wrap inside themselves */
-@media(max-width:480px){.th-fl-times .th-fl-time{white-space:normal;}}
+/* the Phase 3 chip ("Starknet L1, mainnet target Q1 2027") is long and, as
+   a nowrap chip, ran past its node at 360px: on phones it may wrap inside
+   itself, and so may the countdown chips and the link pill */
+@media(max-width:480px){.th-fl-time-wrap,.th-fl-cd-chip,.th-fl-pill{white-space:normal;}}
 /* (2026-12-03) five facts since the L1 re-read (the October poll joined), five across */
 .th-l1-facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:18px 0 0;border-top:1px solid var(--th-hair);border-bottom:1px solid var(--th-hair);}
 /* each cell is a column with the value pushed to the bottom: the second
@@ -3212,12 +3226,15 @@ body.page-quantum{overflow-x:clip;}
          Base layer row. Counts are hand-set: keep them equal to the rows.
          (2026-12-03, second update) the Base layer pill reads "L1 proposal"
          since StarkWare's vision paper; data-filter/data-status stay
-         "l1-research" on purpose (only the labels changed). -->
+         "l1-research" on purpose (only the labels changed).
+         (2026-12-24) "L1 proposal" became "L1 in development", with the
+         Base layer badge: the node code is public since 9 Dec 2026; testnet
+         and mainnet are still targets. Same amber, same data-filter. -->
     <span class="th-pq-chip" data-filter="planned" style="--ac:var(--th-q)"><span class="th-pq-dot"></span>Planned<span class="th-pq-ct">2</span></span>
     <span class="th-pq-chip" data-filter="demonstrated" style="--ac:var(--th-q)"><span class="th-pq-dot"></span>Demonstrated<span class="th-pq-ct">1</span></span>
     <span class="th-pq-chip" data-filter="research" style="--ac:var(--th-dev)"><span class="th-pq-dot"></span>Research<span class="th-pq-ct">1</span></span>
     <span class="th-pq-chip" data-filter="external" style="--ac:var(--th-ext)"><span class="th-pq-dot"></span>External dependency<span class="th-pq-ct">2</span></span>
-    <span class="th-pq-chip" data-filter="l1-research" style="--ac:var(--th-dev)"><span class="th-pq-dot"></span>L1 proposal<span class="th-pq-ct">1</span></span>
+    <span class="th-pq-chip" data-filter="l1-research" style="--ac:var(--th-dev)"><span class="th-pq-dot"></span>L1 in development<span class="th-pq-ct">1</span></span>
   </div>
   <!-- BANDS (2026-11-02): the table and "The path to end-to-end" are one
        structure now. Each band is a full-width grid row: the group's rows on
@@ -3393,9 +3410,21 @@ body.page-quantum{overflow-x:clip;}
                the original's ("only holds and moves assets", first signature
                schemes "all hash-based", settling "via ZK-STARKs"). The break
                date moved to 2027-01-17, the article's testnet target. The
-               Nikita Bier block keeps its own Cointelegraph second source. -->
-          <tr class="th-or"><td colspan="5"><span>OR</span></td></tr>
-          <tr id="base-layer" class="th-mainrow" data-status="l1-research" style="--rowac:var(--th-dev)"><td class="th-surface"><span class="th-chev">&#9656;</span>Base layer</td><td class="th-mono">Ethereum L2 (inherits the two surfaces above)</td><td class="th-mono">Starknet L1 (hash-based)</td><td><span class="th-pq-badge" style="--bc:var(--th-dev)"><span class="th-bdot"></span>L1 proposed</span></td><td class="th-owner">Starknet</td></tr>
+               Nikita Bier block keeps its own Cointelegraph second source.
+               (2026-12-24) NO MORE FORK, ON THE OWNER'S INSTRUCTION: Starknet
+               is going to its own L1, so the OR divider is gone and the page
+               no longer offers two routes. The badge reads "L1 in
+               development", still amber (data-status unchanged so the filter
+               keeps working): the node code is public since 9 Dec 2026
+               (github.com/starkware-libs/starknet-l1, Starknet's post
+               x.com/Starknet/status/2130656639560950204, checked 2026-12-24),
+               while testnet and mainnet are still targets and the design is
+               still subject to audits and governance votes. The facts strip
+               says "code open-sourced" in place of "vote pending"; the
+               Roadmap list stays as quoted from the vision paper, governance
+               vote included. The last line links the author's animated
+               recap of the L1 story (starknet-l1-history.vercel.app). -->
+          <tr id="base-layer" class="th-mainrow" data-status="l1-research" style="--rowac:var(--th-dev)"><td class="th-surface"><span class="th-chev">&#9656;</span>Base layer</td><td class="th-mono">Ethereum L2 (inherits the two surfaces above)</td><td class="th-mono">Starknet L1 (hash-based)</td><td><span class="th-pq-badge" style="--bc:var(--th-dev)"><span class="th-bdot"></span>L1 in development</span></td><td class="th-owner">Starknet</td></tr>
           <tr class="th-detailrow" style="--rowac:var(--th-dev)"><td colspan="5"><div class="th-detail-inner" data-perish="l1-update" data-perishable="third-party" data-src="https://x.com/EliBenSasson/status/2128529650976473282" data-src-also="https://starkware.co/blog/whats-next-following-the-starknet-l1-vote/ https://x.com/Starknet/status/2108113391525204034" data-checked="2026-12-04" data-breaks="2027-01-17" data-says="The L1 only holds and moves assets. | The initial signature schemes will all be hash-based because they are currently the safest against AI math breakthroughs. | STRK will be its native token and first supported asset. | Starknet’s programmable privacy, which lives on Starknet L2, will settle to Starknet L1 via ZK-STARKs in the months to come | We are building Starknet L1, a quantum-ready, AI-safe, decentralized, and permissionless network: testnet in 45 days, mainnet in Q1 2027. | This paper describes proposed designs and targets, which may change and remain subject to further development, audits, and governance votes." data-note="primary source: Eli Ben-Sasson’s X Article “Starknet L1: Post-Quantum Money” (3 Dec 2026), read 2026-12-04; the October facts keep their own sources (StarkWare’s vote post, Starknet’s 8 Oct post); re-read at the testnet target"><p class="th-l1-body">On October 8, 2026, StarkWare CEO <a href="https://x.com/EliBenSasson/status/2108110129572741426" target="_blank" rel="noopener" data-umami-event="l1-update-source-eli">Eli Ben-Sasson</a> asked publicly whether Starknet should become an L1 for post-quantum agility, and <a href="https://x.com/Starknet/status/2108113391525204034" target="_blank" rel="noopener" data-umami-event="l1-update-source-starknet">Starknet</a> confirmed the same day that it was actively considering it. A non-binding <a href="https://starkware.co/blog/whats-next-following-the-starknet-l1-vote/" target="_blank" rel="noopener">Snapshot poll</a> of STRK stakers and delegators followed from October 15 to 22: 93.52% of voting power backed researching it, with 3,236 votes cast.</p>
             <p class="th-l1-body">On December 3, 2026, Ben-Sasson set out the plan in a <a href="https://x.com/EliBenSasson/status/2128529650976473282" target="_blank" rel="noopener">vision paper</a>, “Starknet L1: Post-Quantum Money”. It proposes a lean base chain that only holds and moves assets, whose first signature schemes are all hash-based. STRK would be its native asset, and today’s Starknet would keep running as a layer on top of it, settling to it through ZK-STARKs.</p>
             <div class="th-l1-roadmap th-claim" data-perishable="third-party" data-src="https://x.com/EliBenSasson/status/2128529650976473282" data-checked="2026-12-04" data-breaks="2027-01-17" data-says="Over the coming weeks, we will publish technical documents detailing Starknet L1’s architecture, its supply rules, and the governance votes it needs. | This paper describes proposed designs and targets, which may change and remain subject to further development, audits, and governance votes. | We are building Starknet L1, a quantum-ready, AI-safe, decentralized, and permissionless network: testnet in 45 days, mainnet in Q1 2027.">
@@ -3403,27 +3432,28 @@ body.page-quantum{overflow-x:clip;}
               <ul class="th-l1-rm" aria-labelledby="base-layer-roadmap"><li>Technical papers detailing the full design</li><li>Community discussion &amp; governance vote</li><li>Testnet within the next 45 days</li><li>Mainnet targeted for Q1 2027</li></ul>
             </div>
             <dl class="th-l1-facts">
-            <div class="th-l1-fact"><dt>Public status</dt><dd class="th-l1-amb">Vision paper published, vote pending</dd></div>
+            <div class="th-l1-fact"><dt>Public status</dt><dd class="th-l1-amb">Vision paper published, <a href="https://github.com/starkware-libs/starknet-l1" target="_blank" rel="noopener" data-umami-event="l1-update-source-github">code open-sourced</a> (9 Dec 2026)</dd></div>
             <div class="th-l1-fact"><dt>October poll (non-binding)</dt><dd>93.52% in favor</dd></div>
             <div class="th-l1-fact"><dt>Public testnet</dt><dd>Within 45 days (target)</dd></div>
             <div class="th-l1-fact"><dt>Mainnet target</dt><dd>Q1 2027</dd></div>
             <div class="th-l1-fact"><dt>Ethereum roadmap</dt><dd><a href="https://ethereum.org/roadmap/security/quantum-resistance/" target="_blank" rel="noopener" data-umami-event="l1-update-source-ethereum">December 2029</a></dd></div>
             </dl>
+            <p class="th-l1-body th-l1-story"><a href="https://starknet-l1-history.vercel.app" target="_blank" rel="noopener" data-umami-event="l1-story-row">How Starknet got here: the L1 story so far&nbsp;&#8599;</a></p>
           </div></td></tr>
           </tbody>
         </table>
       </div>
       <div class="th-fl th-band-blk">
       <div class="th-fl-node" style="--ac:var(--th-ext)">
-        <div class="th-fl-headrow"><div class="th-fl-txt"><div class="th-fl-phase">Phase 3</div><div class="th-fl-title">Ethereum dependencies, or a new base layer</div></div><span class="th-fl-times"><span class="th-fl-time">Route A: &asymp; 1 month after Ethereum migrates</span><span class="th-fl-time" style="--ac:var(--th-dev)" data-perish="l1-tag-phase3">Route B: Starknet L1, mainnet target Q1 2027</span></span><span class="th-fl-chev">&#9656;</span></div>
-        <div class="th-fl-detail"><p>Two surfaces sit outside Starknet’s direct control while it settles on Ethereum: the bridge’s secp syscalls and blob data availability. As an L2 they follow Ethereum’s schedule. As an L1 they would become Starknet’s to decide. On December 3, 2026 StarkWare proposed that base layer, Starknet L1, pending a holder vote.</p><div class="th-fl-sfcs"><span class="th-fl-sfc">secp syscalls (bridge)</span><span class="th-fl-sfc">Blob data availability (KZG)</span></div><span class="th-fl-fallback">Fallback: state diffs can be posted as calldata instead of blobs</span></div>
+        <div class="th-fl-headrow"><div class="th-fl-txt"><div class="th-fl-phase">Phase 3</div><div class="th-fl-title">A new base layer: Starknet L1</div></div><span class="th-fl-time th-fl-time-wrap" style="--ac:var(--th-dev)" data-perish="l1-tag-phase3">Starknet L1, mainnet target Q1 2027</span><span class="th-fl-chev">&#9656;</span></div>
+        <div class="th-fl-detail"><p>Two surfaces sit outside Starknet’s direct control while it settles on Ethereum: the bridge’s secp syscalls and blob data availability. As an Ethereum L2 they would have followed Ethereum’s schedule, which targets December 2029. Starknet is building its own base layer instead: Starknet L1, proposed on December 3, 2026, with its node code public since December 9. On it, both become Starknet’s to decide.</p><div class="th-fl-sfcs"><span class="th-fl-sfc">secp syscalls (bridge)</span><span class="th-fl-sfc">Blob data availability (KZG)</span></div><span class="th-fl-fallback">Fallback: state diffs can be posted as calldata instead of blobs</span></div>
       </div>
       </div>
     </div>
     <div class="th-band th-band-dest">
       <div class="th-fl th-band-blk">
       <div class="th-fl-node th-dest" style="--ac:var(--th-done)">
-        <div class="th-fl-headrow"><div class="th-fl-txt"><div class="th-fl-phase">Destination</div><div class="th-fl-title">Full post-quantum security</div></div><span class="th-fl-times"><span class="th-fl-time" data-perish="l1-tag-destination">2027 target</span><span class="th-fl-time" style="--ac:var(--th-ext)">Bridge and DA as an L2: Ethereum’s schedule</span></span><span class="th-fl-chev">&#9656;</span></div>
+        <div class="th-fl-headrow"><div class="th-fl-txt"><div class="th-fl-phase">Destination</div><div class="th-fl-title">Full post-quantum security</div></div><span class="th-fl-time" data-perish="l1-tag-destination">2027 target</span><span class="th-fl-chev">&#9656;</span></div>
         <!-- THE CALENDAR DESTINATION IS GONE, deliberately (2026-09-09). This read
        "Target ~2027" with "ahead of the industry's 2029 horizon". Neither is
        supportable: the published roadmap gives RELATIVE phase estimates from
@@ -3451,15 +3481,38 @@ body.page-quantum{overflow-x:clip;}
        Starknet L1, with a Q1 2027 mainnet TARGET pending a holder vote,
        from two news reports of StarkWare's release (see the Base layer
        row's note). The sentence says "proposed" and "pending", never
-       "will". -->
-        <div class="th-fl-detail"><p>StarkWare’s goal for 2027 is post-quantum security across every component Starknet relies on. Four of the six remaining components can move on any path. The bridge and data availability can meet 2027 only on Starknet’s own base layer, which StarkWare proposed on December 3, 2026 with a mainnet target of the first quarter of 2027, pending a holder vote; as an Ethereum L2 they depend on Ethereum’s December 2029 target. Protocol activation is subject to Starknet governance, and no timeline is guaranteed.</p></div>
+       "will".
+       (2026-12-24) ONE ROUTE, ON THE OWNER'S INSTRUCTION: Starknet is going
+       to its own L1, so the grey "Bridge and DA as an L2: Ethereum's
+       schedule" tag is gone and the paragraph names Starknet L1 as the path
+       for the bridge and DA. Every date stays a target, and the vision
+       paper's caveat (audits, governance votes) is kept in plain words.
+       THE COUNTDOWNS sit between the headrow and the detail, so they show
+       while the box is closed (the detail opens on click). Two chips in the
+       tag style, amber because both dates are targets. The static text is
+       the fallback (no JS, the Markdown copy, screen readers); the ticking
+       numbers are aria-hidden and fill in from the script after the TH-FL
+       script, once a minute, days, hours and minutes only. Once a target
+       passes the chip shows its fallback date again, never a negative
+       count. Testnet: 45 days from the 3 December paper lands on 17
+       January, so the count runs to 18 January 00:00 UTC, the end of that
+       day ("about 45 days"). Mainnet: the last second of Q1 2027.
+       The pill under the paragraph links the author's animated recap of the
+       L1 story (starknet-l1-history.vercel.app). -->
+        <div class="th-fl-cds">
+          <div class="th-fl-cd"><span class="th-fl-time th-fl-cd-chip" style="--ac:var(--th-dev)"><span class="th-fl-cd-txt">Testnet: estimated 18 January 2027</span><span class="th-fl-cd-live" aria-hidden="true" data-cd-to="2027-01-18T00:00:00Z" data-cd-k="Testnet" hidden></span></span><p class="th-fl-cd-cap">estimate: about 45 days from the December 3 announcement</p></div>
+          <div class="th-fl-cd"><span class="th-fl-time th-fl-cd-chip" style="--ac:var(--th-dev)"><span class="th-fl-cd-txt">Mainnet: by 31 March 2027 (Q1 target)</span><span class="th-fl-cd-live" aria-hidden="true" data-cd-to="2027-03-31T23:59:59Z" data-cd-k="Mainnet" hidden></span></span><p class="th-fl-cd-cap">Q1 2027 target; counts to the quarter’s last day</p></div>
+        </div>
+        <div class="th-fl-detail"><p>StarkWare’s goal for 2027 is post-quantum security across every component Starknet relies on. Four of the six remaining components can move on any path. The bridge and data availability reach it on Starknet’s own base layer, Starknet L1: testnet targeted within 45 days of the December 3, 2026 announcement, mainnet targeted for the first quarter of 2027. The design is subject to audits and governance votes, and no timeline is guaranteed.</p><a class="th-fl-time th-fl-pill" href="https://starknet-l1-history.vercel.app" target="_blank" rel="noopener" data-umami-event="l1-story-destination">Watch the road to Starknet L1 · 2 min 38&nbsp;&#8599;</a></div>
       </div>
       </div>
     </div>
     <div class="th-pq-empty" id="th-pq-empty">No surfaces in this category.</div>
   </div>
 
-  <!-- ROUTE B, IN ELI BEN-SASSON'S WORDS (2026-11-02). This was "What
+  <!-- STARKNET L1, IN ELI BEN-SASSON'S WORDS (named "Route B, in Eli
+       Ben-Sasson's words" from 2026-11-02 to 2026-12-24, when the page
+       dropped the two-route framing). This was "What
        changed on Oct 8, 2026": a paragraph, four facts and this video
        device. The paragraph and the facts now live in the Base layer row of
        the Phase 3 band, word for word, with the perishable claim; only the
@@ -3472,7 +3525,7 @@ body.page-quantum{overflow-x:clip;}
   <div class="th-l1" id="l1-update" role="region" aria-labelledby="th-l1-title">
     <div class="th-l1-sum">
       <button type="button" class="th-l1-btn" aria-expanded="false" aria-controls="th-l1-panel">
-        <span class="th-l1-hint" id="th-l1-title"><span class="th-l1-chev" aria-hidden="true">&#9656;</span>Route B, in Eli Ben-Sasson’s words</span>
+        <span class="th-l1-hint" id="th-l1-title"><span class="th-l1-chev" aria-hidden="true">&#9656;</span>Starknet L1, in Eli Ben-Sasson’s words</span>
       </button>
     </div>
     <!-- THE PANEL IS THE VIDEO DEVICE ONLY, in the site's video format
@@ -5043,13 +5096,20 @@ var Q_PERISHABLE = {
      (2026-12-04) PRIMARY SOURCE READ: l1-update and l1-tag-phase3 now cite
      Eli Ben-Sasson's X Article "Starknet L1: Post-Quantum Money" (3 Dec
      2026) instead of the two press reports, break 2027-01-17 (the
-     article's testnet target, 45 days from 3 December). */
+     article's testnet target, 45 days from 3 December).
+     (2026-12-24) ONE ROUTE: the page no longer offers a choice between
+     staying an Ethereum L2 and Starknet L1; Starknet is building its own
+     L1. Status "L1 in development": node code public since 9 Dec 2026
+     (github.com/starkware-libs/starknet-l1, Starknet's post
+     x.com/Starknet/status/2130656639560950204), checked 2026-12-24; testnet
+     and mainnet remain targets and the design remains subject to audits and
+     governance votes. Breaks unchanged: re-read at the testnet target. */
   'l1-update': { src: 'https://x.com/EliBenSasson/status/2128529650976473282', checked: '2026-12-04', breaks: '2027-01-17',
-    note: 'Starknet L1 proposed (vision paper, Eli Ben-Sasson\'s X Article "Starknet L1: Post-Quantum Money", 3 Dec 2026), governance votes pending; primary source, re-read at the testnet target' },
+    note: 'Starknet L1 in development: proposed in a vision paper (Eli Ben-Sasson\'s X Article "Starknet L1: Post-Quantum Money", 3 Dec 2026, read 2026-12-04), node code open-sourced 9 Dec 2026 (github.com/starkware-libs/starknet-l1, checked 2026-12-24); testnet and mainnet are targets, design subject to audits and governance votes; re-read at the testnet target' },
   'l1-tag-phase3': { src: 'https://x.com/EliBenSasson/status/2128529650976473282', checked: '2026-12-04', breaks: '2027-01-17',
-    note: 'Route B: Starknet L1, mainnet TARGET Q1 2027 ("testnet in 45 days, mainnet in Q1 2027"), pending governance votes; primary source' },
+    note: 'Starknet L1, mainnet TARGET Q1 2027 ("testnet in 45 days, mainnet in Q1 2027"), subject to audits and governance votes; primary source' },
   'l1-tag-destination': { src: 'https://starkware.co/blog/is-starknet-post-quantum-secure/', checked: '2026-12-03', breaks: '2026-12-17',
-    note: 'StarkWare 2027 target; bridge and DA meet it only on Starknet L1, proposed 3 Dec 2026 pending a holder vote' }
+    note: 'StarkWare 2027 target; bridge and DA reach it on Starknet L1 (proposed 3 Dec 2026, node code public 9 Dec 2026), whose dates are targets subject to audits and governance votes' }
   /* 'roadmap-destination' removed 2026-09-09 with the ~2027 destination it
      dated; a registry key whose element is gone matches nothing. */
 };
@@ -5781,12 +5841,37 @@ var VIDEOS = [
 (function(){
   if(window.__thFlInit) return; window.__thFlInit = true;
   document.querySelectorAll('.th-fl-node:not(.th-fl-static)').forEach(function(n){
-    n.addEventListener('click', function(){
+    n.addEventListener('click', function(e){
+      /* a link inside a node opens its page; it never toggles the node */
+      if(e.target.closest && e.target.closest('a')) return;
       var wasOpen = n.classList.contains('th-open');
       document.querySelectorAll('.th-fl-node').forEach(function(x){ x.classList.remove('th-open'); });
       if(!wasOpen) n.classList.add('th-open');
     });
   });
+})();
+/* TH-FL COUNTDOWNS (2026-12-24), the Destination's two target dates: days,
+   hours, minutes, once a minute. The static date stays for screen readers
+   (visually hidden while counting); once a target passes it shows again
+   and the count hides, never a negative number. */
+(function(){
+  var cds = document.querySelectorAll('.th-fl-cd-live[data-cd-to]');
+  if(!cds.length) return;
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function tick(){
+    var now = Date.now();
+    cds.forEach(function(el){
+      var txt = el.parentNode.querySelector('.th-fl-cd-txt');
+      var left = Date.parse(el.getAttribute('data-cd-to')) - now;
+      if(!(left > 0)){ el.hidden = true; if(txt) txt.classList.remove('qi-sr'); return; }
+      var m = Math.floor(left / 60000), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60);
+      el.textContent = el.getAttribute('data-cd-k') + ' \u00b7 ' + d + 'd ' + pad(h) + 'h ' + pad(m % 60) + 'm';
+      el.hidden = false;
+      if(txt) txt.classList.add('qi-sr');
+    });
+  }
+  tick();
+  setInterval(tick, 60000);
 })();
 </script>
 
