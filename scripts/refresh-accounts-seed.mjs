@@ -13,7 +13,7 @@
 
    Validation before any write (a failed run must never commit):
    - JSON parses and normalizes to >= 1000 daily rows
-   - cumulative: non-decreasing (tolerance 0 — account contracts never
+   - cumulative: non-decreasing (tolerance 0: account contracts never
      un-deploy)
    - head equals the last row's value
    - vs the existing seed when present: head never shrinks, grows by
@@ -95,7 +95,11 @@ function fail(msg, extra){
                  commulative_value: <running total>, <per-wallet splits> }] }
    We take ONLY the total cumulative ('commulative_value' is their spelling;
    'cumulative_value' accepted in case they fix it). 'value' is per-day new
-   accounts and the per-wallet splits stay Voyager's — never take those. */
+   accounts and the per-wallet splits stay Voyager's, never take those.
+   Since the run of 2026-11-23 the payload is camelCase: the total is
+   'cumulativeValue' (per-wallet 'argentxCumulativeValue' and the like stay
+   out), which every daily run rejected as "unrecognized payload shape"
+   until 2026-12-24, when it was added below. */
 function normalize(payload){
   const rows = payload && Array.isArray(payload.items) ? payload.items : null;
   if (!rows || !rows.length) return null;
@@ -104,7 +108,8 @@ function normalize(payload){
     if (!r || typeof r !== 'object') return null;
     const ms = Date.parse(r.date);
     const v = isFinite(r.commulative_value) ? Number(r.commulative_value)
-      : isFinite(r.cumulative_value) ? Number(r.cumulative_value) : null;
+      : isFinite(r.cumulative_value) ? Number(r.cumulative_value)
+      : isFinite(r.cumulativeValue) ? Number(r.cumulativeValue) : null;
     if (!isFinite(ms) || v == null) return null;
     out.push([ms, v]);
   }
