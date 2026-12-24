@@ -415,12 +415,6 @@ h1,h2,h3{font-family:var(--display),sans-serif;font-weight:800;line-height:1.04;
 .util-panel.show .ticks a:nth-child(9){transition-delay:.26s}
 .util-panel.show .ticks a:nth-child(n+10){transition-delay:.29s}
 .ticks a:focus-visible{outline:2px solid var(--white);outline-offset:3px;filter:brightness(1.35)}
-/* the source line under the vote count (2026-12-24) */
-.gov-src{margin:14px 0 0;font-family:var(--mono),monospace;font-size:11px;line-height:1.7;letter-spacing:.04em;color:var(--muted)}
-.util-panel p.gov-src{font-size:11px;line-height:1.7;color:var(--muted);max-width:none}
-.gov-src a{color:var(--muted-2);text-decoration:underline;text-decoration-color:rgba(250,250,250,.25);text-underline-offset:3px}
-.gov-src a:hover{color:var(--white)}
-.gov-src a:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:2px}
 /* VOTE PREVIEW CARD (2026-12-24): one card, appended to <body> by the
    governance script so the stage's overflow:hidden never clips it, placed
    in page coordinates and clamped to the viewport (above the tick, below
@@ -1465,45 +1459,31 @@ footer.site-footer .foot-bottom a:hover{color:var(--accent)}
   .util-panel{padding:26px 20px}
   .pmotif{display:none}
 }
-/* STRK ON STARKNET L1 (2026-12-04, rebuilt 2026-12-24): the block that
-   closes section 02, below the four tabs and NOT a fifth tab. Since the
-   owner's review it is the section "One asset to secure first: STRK." of
-   his L1 site, same layout: no card, a large light headline in the
-   page's white-to-grey display gradient, then full-width rows on the
-   page's hairline, label left, sentence and source link right, stacked on
-   phones. The source link is that site's underlined link with an arrow,
-   in this page's accent orange instead of its violet gradient. The
-   "In development" chip style (.l1-next-chip) stays here because the L1
-   notes of the Fees and Staking panels reuse it. */
-.l1-next{margin-top:clamp(72px,9vw,120px);scroll-margin-top:90px}
+/* STARKNET L1 AND NEW TOKENOMICS (2026-12-04, rebuilt 2026-12-24, then cut
+   down at the owner's second review the same night): the sub-block that
+   closes section 02, below the four tabs and NOT a fifth tab. Titled like
+   the util panels (mono eyebrow, 30px display h3, 16px muted paragraph), on
+   the same .wrap width and left edge as the tab rail and stage above it,
+   then hairline rows: the page's mono label left, the panel body size
+   right, stacked on phones. The "In development" chip style (.l1-next-chip)
+   stays here because the L1 notes of the Fees and Staking panels use it. */
+.l1-next{margin-top:56px;scroll-margin-top:90px}
 .l1-next-chip{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono),monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);border:1px solid var(--line);border-radius:999px;padding:4px 10px;line-height:1.3}
 .l1-next-chip .d{width:6px;height:6px;border-radius:50%;background:var(--muted-2)}
-.l1-next .l1-big{margin:0;font-family:var(--display);font-weight:300;font-size:clamp(40px,6.2vw,88px);line-height:.98;
-  letter-spacing:-.035em;text-transform:none;padding-bottom:.06em;
-  background:linear-gradient(180deg,#fafafa 0%,#cfcfd2 45%,#56565c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.l1-rows{margin:clamp(32px,4vw,48px) 0 0;border-bottom:1px solid var(--line)}
-.l1-rows>div{display:grid;grid-template-columns:minmax(220px,30%) 1fr;gap:32px;align-items:baseline;padding:26px 0;border-top:1px solid var(--line)}
-.l1-rows dt{margin:0;font-family:var(--sans);font-weight:400;font-size:clamp(18px,1.6vw,22px);line-height:1.3;letter-spacing:-.005em;color:var(--white)}
-.l1-rows dd{margin:0;font-family:var(--sans);font-weight:400;font-size:clamp(16px,1.35vw,19px);line-height:1.55;color:var(--muted-2)}
-.l1-src{margin-left:.35em;font-size:.82em;font-weight:500;color:var(--white);text-decoration:none;white-space:nowrap;
-  background-image:linear-gradient(var(--acc),var(--acc));background-size:100% 2px;background-repeat:no-repeat;background-position:0 100%;
-  padding-bottom:2px;border-radius:2px;transition:background-size .3s ease,color .3s}
-.l1-src::after{content:" \2197";font-weight:400;font-size:.7em;opacity:.75}
-.l1-src-in::after{content:" \2191"}
-.l1-src:hover,.l1-src:focus-visible{background-image:linear-gradient(rgba(197,52,0,.38),rgba(197,52,0,.38));background-size:100% 100%;border-radius:4px}
-.l1-src:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.l1-fine{margin:20px 0 0;font-family:var(--sans);font-size:13px;line-height:1.5;color:var(--muted)}
-.l1-more{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px 22px}
-.l1-more a{font-family:var(--sans);font-size:13px;color:var(--muted-2);text-decoration:underline;text-decoration-color:rgba(250,250,250,.3);
-  text-decoration-thickness:1px;text-underline-offset:3px;transition:color .2s,text-decoration-color .2s}
-.l1-more a:hover{color:var(--white);text-decoration-color:currentColor}
-.l1-more a:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:2px}
+.l1-next .eyebrow{font-family:var(--mono),monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc-2)}
+.l1-next h3{font-family:var(--display);font-weight:400;font-size:30px;line-height:1.15;letter-spacing:-.015em;margin:12px 0 10px;text-transform:none}
+.l1-next-sub{margin:0;color:var(--muted-2);font-size:16px;line-height:1.6;max-width:60ch}
+.l1-rows{margin:24px 0 0;border-bottom:1px solid var(--line)}
+.l1-rows>div{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line)}
+.l1-rows dt{margin:0;font-family:var(--mono),monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;line-height:1.6;color:var(--muted)}
+.l1-rows dd{margin:0;font-family:var(--sans);font-size:16px;line-height:1.6;color:var(--muted-2)}
 #numbers .note-l1 a{color:var(--muted);text-decoration:none;border-bottom:1px solid rgba(250,250,250,.2)}
 #numbers .note-l1 a:hover{color:var(--white)}
 @media(max-width:880px){
-  .l1-rows>div{grid-template-columns:1fr;gap:8px;padding:22px 0}
+  .l1-next{margin-top:40px}
+  .l1-next h3{font-size:24px}
+  .l1-rows>div{grid-template-columns:1fr;gap:4px;padding:12px 0}
 }
-@media (prefers-reduced-motion:reduce){.l1-src,.l1-more a{transition:none}}
 @media (prefers-reduced-motion:reduce){
   .barfill{transition:none}
   .ticks a{transition:transform .15s ease,filter .15s ease}
@@ -2025,7 +2005,6 @@ window.ADMIN_GATE=on;})();
             </div>
           </div>
           <div class="vrow"><div><div class="bignum" data-metric="gov_votes">17</div><div class="subt">Votes to date</div></div></div>
-          <p class="gov-src">Onchain votes (<a href="https://governance.starknet.io/#/sn:0x009fedaf0d7a480d21a27683b0965c0f8ded35b3f1cac39827a25a06a8a682a4" target="_blank" rel="noopener noreferrer">Snapshot X</a>) and votes in the Snapshot space <a href="https://governance.starknet.io/#/s:starknet.eth" target="_blank" rel="noopener noreferrer">starknet.eth</a>, both on governance.starknet.io · <span id="govAsof">counted <time datetime="2026-12-24">Dec 24, 2026</time></span></p>
         </div>
       </div>
 
@@ -2050,30 +2029,29 @@ window.ADMIN_GATE=on;})();
     </div>
   </div>
 
-  <!-- STRK ON STARKNET L1 (2026-12-04; rebuilt 2026-12-24 at the owner's
-       review): the section "One asset to secure first: STRK." from his own
-       L1 site (starknet-l1-history.vercel.app), same text, same rows, same
-       source links, in this page's palette: a large light headline, then
-       full-width hairline rows, label left, sentence plus an underlined
-       source link right (the accent orange where that site has its violet
-       gradient). Rows stack on phones, as there. Still below the four tabs
-       and not a fifth tab. The id is kept (the tokenomics Distribution panel
-       and the search index link here). The th-claim data-* attributes are
-       the audit trail of the vision paper only: re-read it and the promised
-       supply documents at the testnet target, 2027-01-17. -->
+  <!-- STARKNET L1 AND NEW TOKENOMICS (2026-12-04; rebuilt 2026-12-24; cut
+       down at the owner's second review the same night): the upcoming base
+       layer and the utilities its tokenomics add to STRK, titled like the
+       util panels and sized like the rest of the page. Rows end with their
+       sentence (no source links, no closing lines, at his request). Still
+       below the four tabs and not a fifth tab. The id is kept (the
+       tokenomics Distribution panel and the search index link here). The
+       th-claim data-* attributes are the audit trail of the vision paper
+       only: re-read it and the promised supply documents at the testnet
+       target, 2027-01-17. -->
   <div class="l1-next th-claim" id="strk-on-starknet-l1" data-perishable="third-party" data-src="https://x.com/EliBenSasson/status/2128529650976473282" data-checked="2026-12-04" data-breaks="2027-01-17" data-says="STRK will be its native token and first supported asset. | Starknet L1 will be the source of truth for STRK, which will have a capped supply. | New issuance of STRK will secure the base layer and L2s on top of it. The issuance rate will decrease over time with total supply converging to a hard cap. | testnet in 45 days, mainnet in Q1 2027.">
-    <h3 class="l1-big">One asset to secure first: STRK.</h3>
+    <div class="eyebrow">Upcoming</div>
+    <h3 id="starknet-l1-and-new-tokenomics">Starknet L1 and new tokenomics</h3>
+    <p class="l1-next-sub">New utilities for STRK on the base layer now in development.</p>
     <dl class="l1-rows">
-      <div><dt>Native asset</dt><dd>STRK is the native token of Starknet L1 and the first asset it will hold and move. Starknet L1 becomes its source of truth. <a class="l1-src" href="https://x.com/EliBenSasson/status/2128529650976473282" target="_blank" rel="noopener noreferrer">The vision</a></dd></div>
-      <div><dt>Capped supply</dt><dd>New STRK issuance secures the base layer and the L2s on top of it. The rate decreases over time, and total supply converges to a hard cap. <a class="l1-src" href="https://x.com/EliBenSasson/status/2128529650976473282" target="_blank" rel="noopener noreferrer">The vision</a></dd></div>
-      <div data-src="https://l1.starknet.io/L1/blog/starknet-l1-consensus-and-finality" data-checked="2026-12-24"><dt>Paid to those who secure it</dt><dd>Bitcoin miners who merge-mine Starknet L1 earn their block rewards in STRK, on top of their Bitcoin rewards. <a class="l1-src" href="https://x.com/Starknet/status/2135371788347650428" target="_blank" rel="noopener noreferrer">The consensus</a></dd></div>
-      <div><dt>Fees are burned</dt><dd>On Starknet L1, the base fee of every transaction is burned. The priority fee and a fixed block reward go to the block producer. <a class="l1-src" href="https://github.com/starkware-libs/starknet-l1#readme" target="_blank" rel="noopener noreferrer">The code</a></dd></div>
-      <div><dt>Protected by design</dt><dd>Hash-based signatures, transfer delays you set and watchtowers you opt into, built to keep it safe for a hundred years. <a class="l1-src" href="https://x.com/Starknet/status/2132875684133384560" target="_blank" rel="noopener noreferrer">The design</a></dd></div>
-      <div><dt>Nothing to migrate</dt><dd>Your STRK stays STRK, and Starknet L2 keeps running. <a class="l1-src" href="https://x.com/Starknet/status/2132875684133384560" target="_blank" rel="noopener noreferrer">The design</a></dd></div>
-      <div><dt>Still powers Starknet L2</dt><dd>Gas fees, staking, the main DeFi collateral and STRK20 fees: STRK keeps doing all of it on Starknet L2. <a class="l1-src l1-src-in" href="#the-utilities">The utilities</a></dd></div>
+      <div><dt>Native asset</dt><dd>STRK is the native token of Starknet L1 and the first asset it will hold and move. Starknet L1 becomes its source of truth.</dd></div>
+      <div><dt>Capped supply</dt><dd>New STRK issuance secures the base layer and the L2s on top of it. The rate decreases over time, and total supply converges to a hard cap.</dd></div>
+      <div data-src="https://l1.starknet.io/L1/blog/starknet-l1-consensus-and-finality" data-checked="2026-12-24"><dt>Paid to those who secure it</dt><dd>Bitcoin miners who merge-mine Starknet L1 earn their block rewards in STRK, on top of their Bitcoin rewards.</dd></div>
+      <div><dt>Fees are burned</dt><dd>On Starknet L1, the base fee of every transaction is burned. The priority fee and a fixed block reward go to the block producer.</dd></div>
+      <div><dt>Protected by design</dt><dd>Hash-based signatures, transfer delays you set and watchtowers you opt into, built to keep it safe for a hundred years.</dd></div>
+      <div><dt>Nothing to migrate</dt><dd>Your STRK stays STRK, and Starknet L2 keeps running.</dd></div>
+      <div><dt>Still powers Starknet L2</dt><dd>Gas fees, staking, the main DeFi collateral and STRK20 fees: STRK keeps doing all of it on Starknet L2.</dd></div>
     </dl>
-    <p class="l1-fine">Proposed design, subject to audits and governance votes. Not investment advice.</p>
-    <p class="l1-more"><a href="/l1">Starknet L1, explained</a><a href="https://starknet-l1-history.vercel.app" target="_blank" rel="noopener noreferrer">The L1 story so far</a></p>
   </div>
 </div></section>
 
@@ -4940,13 +4918,8 @@ document.querySelectorAll('#udonut .seg,#udonut .lab').forEach(s=>{
     }
     if (window.__govCardSync) window.__govCardSync();
   }
-  var govLive = { sn: false, s: false };
-  function govAsofTick(){
-    var el = document.getElementById('govAsof');
-    if (el && govLive.sn && govLive.s) el.textContent = 'read live';
-  }
   [['sn', fetchGovOnchain], ['s', fetchGovSnapshot]].forEach(function(g){
-    g[1]().then(function(list){ govLists[g[0]] = list; govLive[g[0]] = true; renderGov(); govAsofTick(); })
+    g[1]().then(function(list){ govLists[g[0]] = list; renderGov(); })
       .catch(function(){}); // that source's baked ticks stay
   });
 
@@ -5544,7 +5517,7 @@ html header.vc-header nav.vc-nav a.active{color:var(--accent-text)}
 html .hero .hero-eyebrow{color:var(--accent-text)}
 html .th-pm-num{color:var(--accent-text)}
 html .util-tab.on .tx .te{color:var(--accent-text)}
-html .util-panel .eyebrow{color:var(--accent-text)}
+html .util-panel .eyebrow,html .l1-next .eyebrow{color:var(--accent-text)}
 html #numbers .eyebrow{color:var(--accent-text)}
 html #numbers .center .cs{color:var(--accent-text)}
 html #numbers .cview{color:var(--accent-text)}
