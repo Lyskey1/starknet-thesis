@@ -41,7 +41,7 @@ export { STRK20_API, POOL_SUMMARY_URL, formatShieldedValue };
 export const ENDUR_OVERVIEW = "https://api.dashboard.endur.fi/api/query/network/overview";
 export const STARKNET_RPCS = [
   "https://rpc.starknet.lava.build",
-  "https://api.cartridge.gg/x/starknet/mainnet",
+  "https://starknet-rpc.publicnode.com",
   "https://1rpc.io/starknet",
 ];
 export const STAKING_CONTRACT = "0x00ca1702e64c81d9a07b86bd2c540188d92a2c73cf5cc0e508d949015e7e84a7";
