@@ -336,3 +336,25 @@ html body a.skip-link { position: fixed; left: 12px; top: 12px; z-index: 10000; 
   transform: translateY(-200%); }
 html body a.skip-link:focus, html body a.skip-link:focus-visible { transform: none; outline: 2px solid #e8501a; outline-offset: 2px; }
 [id="content"]:focus, [data-skip-target]:focus { outline: none; }
+
+/* ============================================================
+   THE BYLINE (2026-12-24): "By Lyskey · Updated <date>", one line under
+   each page's h1, written between the PAGE-META markers by
+   scripts/build-page-meta.js (the landing renders the same line from
+   src/generated/page-dates.json and carries a twin of this rule in
+   src/views/home/landing.css). Quiet on purpose: the mono label grammar
+   at 11px, chalk at 56% (about 6.6:1 on the page's #0d0d0d). The link
+   keeps the line's colour and shows its underline on hover; a 24px tap
+   height without moving the line. `html body` lifts the rules over the
+   heroes' own paragraph rules (.eg-copy p, .hero p) without !important. */
+html body .pg-meta { margin: calc(1.2 * var(--vch-u, 14.4px)) 0 0; font-family: "IBM Plex Mono", monospace; font-size: 11px;
+  font-weight: 400; line-height: 1.6; letter-spacing: .1em; text-transform: uppercase;
+  color: rgba(250, 250, 250, .56); }
+html body .pg-meta a { display: inline-block; padding: 4px 0; margin: -4px 0; color: inherit;
+  text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px;
+  transition: text-decoration-color .18s; }
+html body .pg-meta a:hover { text-decoration-color: currentColor; }
+html body .pg-meta a:focus-visible { outline: 2px solid var(--accent, #c53400); outline-offset: 3px; border-radius: 2px; }
+html body .pg-meta time { font-variant-numeric: tabular-nums; }
+@media (max-width: 980px) { html body .pg-meta { margin-top: .875rem; } }
+@media (prefers-reduced-motion: reduce) { html body .pg-meta a { transition: none; } }

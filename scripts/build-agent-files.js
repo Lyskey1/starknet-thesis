@@ -14,8 +14,9 @@
    Runs in `npm run build` after build-search-index.js and before
    `next build`, so the files exist before Next copies public/. It reads
    the static pages AFTER build-digest.js, build-ecosystem.js,
-   build-privacy-matrix.js and build-videos.js have stamped them, and the
-   <lastmod> dates build-sitemap.js has just derived.
+   build-privacy-matrix.js, build-videos.js and build-page-meta.js have
+   stamped them. Every "Last modified" comes from scripts/lib/page-dates.js,
+   the one date source the pages, their JSON-LD and the sitemap share.
 
    The landing is a React route, so its copy cannot be read from HTML
    before `next build`. It is composed instead from the modules the route
@@ -32,6 +33,7 @@
 const fs = require('fs');
 const path = require('path');
 const { Converter, finish, decode, norm, hasClass, findAll, walk } = require('./lib/html-to-md');
+const { pageDates } = require('./lib/page-dates');
 
 const ROOT = path.join(__dirname, '..');
 const PUB = path.join(ROOT, 'public');
@@ -47,6 +49,7 @@ const PAGES = [
   { slug: 'strk', file: 'strk.html', md: 'strk.md', route: '/strk', label: 'STRK', live: true },
   { slug: 'ecosystem', file: 'ecosystem.html', md: 'ecosystem.md', route: '/ecosystem', label: 'Ecosystem' },
   { slug: 'digest', file: 'digest.html', md: 'digest.md', route: '/digest', label: 'Digest', live: true },
+  { slug: 'about', file: 'about.html', md: 'about.md', route: '/about', label: 'About' },
 ];
 const pageUrl = (p) => ORIGIN + (p.route === '/' ? '/' : p.route);
 const mdUrl = (p) => ORIGIN + '/' + p.md;
@@ -57,15 +60,9 @@ const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(PUB, rel), 'utf8'
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 
 /* ---------------- shared page facts ---------------- */
-function sitemapDates() {
-  const xml = fs.readFileSync(path.join(PUB, 'sitemap.xml'), 'utf8');
-  const out = {};
-  for (const m of xml.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)) {
-    out[m[1].replace(ORIGIN, '').replace(/\/$/, '') || '/'] = m[2].slice(0, 10);
-  }
-  return out;
-}
-const LASTMOD = sitemapDates();
+/* one date per page, the same the page prints under its h1 (2026-12-24) */
+const DATES = pageDates();
+const LASTMOD = Object.fromEntries(Object.entries(DATES).map(([route, d]) => [route, d.dateModified]));
 
 function headFacts(src) {
   const title = decode((src.match(/<title>([^<]*)<\/title>/) || [])[1] || '').trim();
@@ -220,16 +217,19 @@ function ecosystemDirectory(src) {
   return out;
 }
 
-/* ecosystem: the hero is written by js/eco-globe.js into #ecoGlobe; its
-   copy is read from that script, its two counts from the same split the
+/* ecosystem: the hero's h1 and sub line ship in the page's own markup
+   inside #ecoGlobe (2026-12-24; js/eco-globe.js adopts them into its
+   scene); the scene's second card is still written by the script, so its
+   copy is read from there. The two counts come from the same split the
    globe makes (a category's group in the page's DEFAULTS) */
 function ecosystemHero(src) {
   const js = read('public/js/eco-globe.js');
   const strip = (h) => norm(decode(h.replace(/<[^>]+>/g, '')));
-  const h1 = js.match(/<h1 class="eg-h[^"]*">(.*?)<\/h1>/);
-  const sub = js.match(/<p class="vch-sub">(.*?)<\/p>/);
+  const mount = (src.match(/<section id="ecoGlobe"[^>]*>([\s\S]*?)<\/section>/) || [])[1] || '';
+  const h1 = mount.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/);
+  const sub = mount.match(/<p class="vch-sub">([\s\S]*?)<\/p>/);
   const b = js.match(/eg-copy-b"><h2>(.*?)<\/h2>'\s*\+\s*'<p>(.*?)<\/p>/);
-  if (!h1) throw new Error('build-agent-files: the ecosystem h1 is gone from js/eco-globe.js');
+  if (!h1) throw new Error('build-agent-files: the ecosystem h1 is gone from #ecoGlobe in ecosystem.html');
   const eco = readJson('data/ecosystem.json');
   const groups = {};
   for (const x of src.matchAll(/"id":\s*"([^"]+)",\s*"group":\s*"([^"]*)"/g)) groups[x[1]] = x[2];
@@ -259,13 +259,16 @@ const PAGE_OPTS = {
   strk: { exclude: ['#ranges', '#chips', '#upd', '#cHint', '#sv-newtab', '.sv-status', '.sv-msg', '.bi-logo', '.pda-heads'] },
   ecosystem: { exclude: ['#ecoSubnav', '#ecoModal', '.eco-modal-backdrop', '.eco-admin'] },
   digest: { exclude: ['#recapEmpty', '#recapMore'] },
+  about: { exclude: [] },
 };
-const COMMON_EXCLUDE = ['.eco-mono', '.qv-ph', '.vg-go', '.vg-rule', '.vctl', '.news-admin-bar', '.news-editor', '.nav-overlay', '#ecoModal', '.eco-modal-backdrop', '.eco-admin', '.cat-mode'];
+/* .pg-meta: the byline and date under each h1; the copy's header already
+   carries both (Author, Last modified) */
+const COMMON_EXCLUDE = ['.pg-meta', '.eco-mono', '.qv-ph', '.vg-go', '.vg-rule', '.vctl', '.news-admin-bar', '.news-editor', '.nav-overlay', '#ecoModal', '.eco-modal-backdrop', '.eco-admin', '.cat-mode'];
 
 function convertStatic(p) {
   const src = fs.readFileSync(path.join(PUB, p.file), 'utf8');
   const facts = headFacts(src);
-  facts.dateModified = facts.dateModified || LASTMOD[p.route];
+  facts.dateModified = LASTMOD[p.route] || facts.dateModified;
   const opts = {
     origin: ORIGIN,
     pageUrl: pageUrl(p),
@@ -284,6 +287,21 @@ function convertStatic(p) {
         const set = slot && slot.parent && slot.parent.attrs.id === 'l1-panel-v' ? readJson('data/videos.json').quantumL1 || [] : null;
         const v = set && set[+slot.attrs['data-qv']];
         return v ? [{ type: 'h', level: 4, text: norm(v.title), id: '' }, { type: 'p', text: `Video: ${v.src}` }] : [];
+      }
+      /* quantum's dated signal list (2026-12-24): each item's <time> chip
+         runs straight into its sentence on screen; the copy puts a colon
+         between them so "SEP 2026" does not read as the sentence's start */
+      if (hasClass(n, 'qh-sig-list')) {
+        const lines = findAll(n, (x) => x.tag === 'li').map((li, i) => {
+          const a = findAll(li, (x) => x.tag === 'a' && x.attrs.href)[0];
+          const t = findAll(li, (x) => x.tag === 'time')[0];
+          const when = t ? norm(conv.textRaw(t)) : '';
+          let text = norm(conv.textRaw(a || li));
+          if (when && text.startsWith(when)) text = text.slice(when.length).trim();
+          const href = a ? (a.attrs.href.startsWith('#') ? pageUrl(p) + a.attrs.href : a.attrs.href) : '';
+          return `${i + 1}. ${when ? when + ': ' : ''}${href ? `[${text}](${href})` : text}`;
+        });
+        return lines.length ? [{ type: 'raw', text: lines.join('\n') }] : null;
       }
       if (p.slug === 'strk' && hasClass(n, 'feat')) return strkMetrics(src);
       if (p.slug === 'btcfi' && hasClass(n, 'tl-scroll')) return btcfiMilestones(src);
@@ -573,7 +591,7 @@ function main() {
     ['/assets/data/strk-staking-history.json', 'Monthly STRK and BTC staking history, reconstructed from Starknet contract state at past blocks.'],
     ['/assets/data/strk20-pool-users.json', 'Cumulative unique depositors to the STRK20 privacy pool, by day, from onchain Deposit events.'],
     ['/assets/data/block-time-history.json', 'Daily average Starknet block time, from onchain block timestamps.'],
-    ['/data/search-index.json', 'The site search index: every addressable section of the seven pages with its anchor.'],
+    ['/data/search-index.json', `The site search index: every addressable section of the ${PAGES.length} pages with its anchor.`],
   ].filter(([u]) => fs.existsSync(path.join(PUB, u)));
 
   const thesis = {
@@ -622,6 +640,7 @@ function llms(results, DATA) {
     strk: 'live STRK metrics: price, market cap, staking (STRK and BTC, with monthly history reconstructed from onchain state at historical blocks), TVL, TVS, stablecoins, users, transactions, revenue, and STRK20 privacy figures, plus tokenomics: circulating supply, the unlock schedule and the official allocation.',
     ecosystem: 'a directory of who to follow across the Starknet ecosystem: official accounts, StarkWare and Foundation voices, builders and community figures.',
     digest: 'weekly roundups, monthly recaps and research notes on the Starknet ecosystem, from the Starknet Research newsletter.',
+    about: 'who writes the site, the disclosure, where every number comes from, how claims are checked and how to report an error.',
   };
   const lines = [];
   lines.push('# Starknet Thesis', '');
@@ -638,7 +657,7 @@ function llms(results, DATA) {
   lines.push('', '## Data', '');
   lines.push(`- [thesis.json](${JSON_URL}): the site as data: pages, their Markdown copies, section anchors, data files.`);
   DATA.forEach(([u, d]) => lines.push(`- [${u.replace(/^\//, '')}](${ORIGIN + u}): ${d}`));
-  lines.push(`- [sitemap.xml](${ORIGIN}/sitemap.xml): the seven pages with their last-modified dates.`);
+  lines.push(`- [sitemap.xml](${ORIGIN}/sitemap.xml): the ${results.length} pages with their last-modified dates.`);
   lines.push('', '## Notes', '');
   lines.push('- Metric values on the dashboard and the thesis pages are fetched client-side from free public sources (CoinGecko, DefiLlama, L2Beat, growthepie, Binance, npm, the Endur API, Starknet RPC and the STRK20 backend); the pages ship with real seeded values as static fallbacks, and the Markdown copies carry those seeded values.');
   lines.push('- Historical staking series are reconstructed from Starknet contract state at past blocks and committed as JSON in the repository.');
