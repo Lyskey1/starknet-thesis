@@ -17,8 +17,9 @@ import { siteConfig } from "@/lib/site";
 interface MetadataProps {
   title?: string;
   description?: string;
-  /** Canonical path (e.g. `/about`) or absolute URL for this page. */
-  url?: string;
+  /** Canonical path (e.g. `/about`) or absolute URL for this page. `null`
+   * leaves canonical and og:url out, for a page that writes its own. */
+  url?: string | null;
   /** Open Graph / Twitter image — path under `public/` or absolute URL. */
   ogImage?: string;
   twitterHandle?: string;
@@ -43,13 +44,11 @@ export function generateMetadata({
     authors: [{ name: author }],
     creator: author,
     publisher: author,
-    alternates: {
-      canonical: url,
-    },
+    ...(url === null ? {} : { alternates: { canonical: url } }),
     openGraph: {
       title,
       description,
-      url,
+      ...(url === null ? {} : { url }),
       siteName,
       // Dimensions must match the real asset. assets/og-default.png is
       // 1200x630, which is also the ideal size.

@@ -243,6 +243,7 @@ export const homeFooter: FooterCopy = {
         { label: "Quantum", href: "/quantum" },
         { label: "BTCFi", href: "/btcfi" },
         { label: "STRK", href: "/strk" },
+        { label: "About", href: "/about" },
       ],
     },
     {
