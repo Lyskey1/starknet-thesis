@@ -422,7 +422,7 @@ Simply put, quantum-safe accounts can be deployed on Starknet Mainnet today, and
 
 The head start does not cover everything. Here is every remaining cryptographic surface on Starknet: what it runs on today, what it moves to, who owns the change, and whether it is live, demonstrated, planned, research or somebody else’s to migrate. Filter by status, and click any row for the details and its source.
 
-Rows by status: All 9 · Live 2 · Planned 2 · Demonstrated 1 · Research 1 · External dependency 2 · L1 proposal 1
+Rows by status: All 9 · Live 2 · Planned 2 · Demonstrated 1 · Research 1 · External dependency 2 · L1 in development 1
 
 The path to end-to-end
 
@@ -518,7 +518,7 @@ Legacy storage
 | --- | --- | --- | --- | --- |
 | secp syscalls | secp256k1/r1 (ECDSA) | TBD | External | Ethereum |
 | Blob data availability | KZG commitment | TBD | External | Ethereum |
-| Base layer | Ethereum L2 (inherits the two surfaces above) | Starknet L1 (hash-based) | L1 proposed | Starknet |
+| Base layer | Ethereum L2 (inherits the two surfaces above) | Starknet L1 (hash-based) | L1 in development | Starknet |
 
 **secp syscalls** {#secp-syscalls}: The Cairo VM’s secp256k1/r1 syscalls support L1 to L2 messaging and the Ethereum bridge. They are quantum-vulnerable, and removing them depends on Ethereum migrating first, otherwise the bridge breaks.
 
@@ -541,19 +541,21 @@ Roadmap
 
 (source: https://x.com/EliBenSasson/status/2128529650976473282, checked 2026-12-04)
 
-- Public status: Vision paper published, vote pending
+- Public status: Vision paper published, [code open-sourced](https://github.com/starkware-libs/starknet-l1) (9 Dec 2026)
 - October poll (non-binding): 93.52% in favor
 - Public testnet: Within 45 days (target)
 - Mainnet target: Q1 2027
 - Ethereum roadmap: [December 2029](https://ethereum.org/roadmap/security/quantum-resistance/)
 
+[How Starknet got here: the L1 story so far](https://starknet-l1-history.vercel.app)
+
 Phase 3
 
-Ethereum dependencies, or a new base layer
+A new base layer: Starknet L1
 
-Route A: ≈ 1 month after Ethereum migrates Route B: Starknet L1, mainnet target Q1 2027
+Starknet L1, mainnet target Q1 2027
 
-Two surfaces sit outside Starknet’s direct control while it settles on Ethereum: the bridge’s secp syscalls and blob data availability. As an L2 they follow Ethereum’s schedule. As an L1 they would become Starknet’s to decide. On December 3, 2026 StarkWare proposed that base layer, Starknet L1, pending a holder vote.
+Two surfaces sit outside Starknet’s direct control while it settles on Ethereum: the bridge’s secp syscalls and blob data availability. As an Ethereum L2 they would have followed Ethereum’s schedule, which targets December 2029. Starknet is building its own base layer instead: Starknet L1, proposed on December 3, 2026, with its node code public since December 9. On it, both become Starknet’s to decide.
 
 secp syscalls (bridge) Blob data availability (KZG)
 
@@ -563,11 +565,21 @@ Destination
 
 Full post-quantum security
 
-2027 target Bridge and DA as an L2: Ethereum’s schedule
+2027 target
 
-StarkWare’s goal for 2027 is post-quantum security across every component Starknet relies on. Four of the six remaining components can move on any path. The bridge and data availability can meet 2027 only on Starknet’s own base layer, which StarkWare proposed on December 3, 2026 with a mainnet target of the first quarter of 2027, pending a holder vote; as an Ethereum L2 they depend on Ethereum’s December 2029 target. Protocol activation is subject to Starknet governance, and no timeline is guaranteed.
+Testnet: estimated 18 January 2027
 
-**Route B, in Eli Ben-Sasson’s words**
+estimate: about 45 days from the December 3 announcement
+
+Mainnet: by 31 March 2027 (Q1 target)
+
+Q1 2027 target; counts to the quarter’s last day
+
+StarkWare’s goal for 2027 is post-quantum security across every component Starknet relies on. Four of the six remaining components do not depend on the base layer. The bridge and data availability reach it on Starknet’s own base layer, Starknet L1: testnet targeted within 45 days of the December 3, 2026 announcement, mainnet targeted for the first quarter of 2027. The design is subject to audits and governance votes, and no timeline is guaranteed.
+
+[Watch the road to Starknet L1 · 2 min 38](https://starknet-l1-history.vercel.app)
+
+**Starknet L1, in Eli Ben-Sasson’s words**
 
 **Tab: Eli Ben-Sasson 01**
 
