@@ -1,6 +1,8 @@
-# Starknet Thesis — Website
+# Starknet Thesis
 
-A multi-page site presenting the Starknet × Bitcoin thesis (quantum resistance, privacy, BTCFi, STRK, recaps, ecosystem).
+Live site: **https://starknetthesis.io**
+
+An independent research thesis by Lyskey on why privacy, quantum security and BTCFi converge on Starknet, and what STRK represents. Pages: [Privacy](https://starknetthesis.io/privacy), [Quantum](https://starknetthesis.io/quantum), [BTCFi](https://starknetthesis.io/btcfi), [STRK](https://starknetthesis.io/strk), [Ecosystem](https://starknetthesis.io/ecosystem), [Digest](https://starknetthesis.io/digest), [About](https://starknetthesis.io/about). For AI agents: [llms.txt](https://starknetthesis.io/llms.txt) and [thesis.json](https://starknetthesis.io/thesis.json).
 
 Two layers, one repo:
 
@@ -17,26 +19,22 @@ npm run lint
 ```
 
 ## Pages
-- `src/views/home/` — landing (Next.js). Copy lives in `src/data/home.ts`.
-- `public/quantum.html` — Page 01, Quantum resistance ✅
-- `public/privacy.html` — Page 02, Privacy (placeholder)
-- `public/btcfi.html` — Page 03, BTCFi ✅
-- `public/strk.html` — Page 04, STRK utilities (placeholder)
-- `public/digest.html` — Page 05, Digest. Its data (`public/data/recap.json`) and static
+- `src/views/home/`: landing (Next.js). Copy lives in `src/data/home.ts`.
+- `public/privacy.html`: Privacy (STRK20)
+- `public/quantum.html`: Quantum resistance
+- `public/btcfi.html`: Bitcoin on Starknet
+- `public/strk.html`: STRK, live numbers
+- `public/ecosystem.html`: Ecosystem directory (data in `public/data/ecosystem.json`)
+- `public/digest.html`: Digest. Its data (`public/data/recap.json`) and static
   pre-render refresh automatically every day at 06:00 UTC via GitHub Actions
   (`.github/workflows/refresh-digest.yml`); a manual run is available from
-  the repo's Actions tab ("Refresh digest" → Run workflow).
-- `public/ecosystem.html` — Page 06, Ecosystem (placeholder)
+  the repo's Actions tab ("Refresh digest", then Run workflow).
+- `public/about.html`: About, sources and corrections
 
 All thesis pages share `public/css/styles.css`; the landing uses Tailwind tokens in `src/app/globals.css`.
 
-## Deploy online (later, via Claude Code)
-This is a static site, so it deploys anywhere in seconds:
-- **Vercel**: `npx vercel` (or connect the GitHub repo at vercel.com)
-- **Netlify**: drag the folder onto app.netlify.com, or `npx netlify deploy`
-- **GitHub Pages**: push to a repo, enable Pages in settings
-
-Ask Claude Code: *"deploy this folder to Vercel"* and it will handle git + config.
+## Deploy
+Vercel builds and deploys `main` automatically (`npm run build` runs the data scripts in `scripts/`, then `next build`). The build stamps each page's "Updated" date, the sitemap and the Markdown copies from git history, so the Vercel project sets `VERCEL_DEEP_CLONE=true`.
 
 ## Editing content
 - **News**: `data/news.json` is the source of truth for published news (keyed

@@ -132,6 +132,7 @@
     quantum: { label: 'Quantum', path: '/quantum', accent: '#3DA9FC' },
     btcfi: { label: 'BTCFi', path: '/btcfi', accent: '#F7931A' },
     strk: { label: 'STRK', path: '/strk', accent: '#7C3AED' },
+    about: { label: 'About', path: '/about', accent: '#A78BFA' },
     ecosystem: { label: 'Ecosystem', path: '/ecosystem', accent: '#EC7B6B' },
     digest: { label: 'Digest', path: '/digest', accent: '#F2978A' },
   };
