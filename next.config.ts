@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-const STATIC_PAGES = ["privacy", "quantum", "btcfi", "strk", "ecosystem", "digest", "about"];
+const STATIC_PAGES = ["privacy", "quantum", "btcfi", "strk", "ecosystem", "digest", "about", "l1", "answers"];
 
 /* (2026-12-24) The production alias that Vercel gives every project. It
    served a full second copy of the site; it now answers with a permanent

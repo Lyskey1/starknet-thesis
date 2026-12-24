@@ -48,6 +48,8 @@ const PAGES = [
   { route: '/ecosystem', file: 'ecosystem.html', dataGit: ['public/data/ecosystem.json'] },
   { route: '/digest', file: 'digest.html', recap: true },
   { route: '/about', file: 'about.html' },
+  { route: '/l1', file: 'l1.html' },
+  { route: '/answers', file: 'answers.html' },
 ];
 for (const p of PAGES) if (p.file && !p.sources) p.sources = ['public/' + p.file];
 

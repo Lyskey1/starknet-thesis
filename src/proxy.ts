@@ -9,14 +9,14 @@ import type { NextRequest } from "next/server";
  * case check lives here, in code.
  *
  * The matcher only lets through a single path segment that spells one of
- * the seven page names and holds at least one capital letter: static
+ * the nine page names and holds at least one capital letter: static
  * assets, /_next, the data files and every lower-case page never reach this
  * function. The check below repeats the condition, so the redirect stays
  * correct even where a platform matches the pattern without case.
  * `.html` forms are already redirected by next.config.ts, case-insensitively,
  * to the lower-case clean path.
  */
-const PAGES = new Set(["privacy", "quantum", "btcfi", "strk", "ecosystem", "digest", "about"]);
+const PAGES = new Set(["privacy", "quantum", "btcfi", "strk", "ecosystem", "digest", "about", "l1", "answers"]);
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -29,6 +29,6 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/:page((?=[^/]*[A-Z])(?:[Pp][Rr][Ii][Vv][Aa][Cc][Yy]|[Qq][Uu][Aa][Nn][Tt][Uu][Mm]|[Bb][Tt][Cc][Ff][Ii]|[Ss][Tt][Rr][Kk]|[Ee][Cc][Oo][Ss][Yy][Ss][Tt][Ee][Mm]|[Dd][Ii][Gg][Ee][Ss][Tt]|[Aa][Bb][Oo][Uu][Tt]))",
+    "/:page((?=[^/]*[A-Z])(?:[Pp][Rr][Ii][Vv][Aa][Cc][Yy]|[Qq][Uu][Aa][Nn][Tt][Uu][Mm]|[Bb][Tt][Cc][Ff][Ii]|[Ss][Tt][Rr][Kk]|[Ee][Cc][Oo][Ss][Yy][Ss][Tt][Ee][Mm]|[Dd][Ii][Gg][Ee][Ss][Tt]|[Aa][Bb][Oo][Uu][Tt]|[Ll]1|[Aa][Nn][Ss][Ww][Ee][Rr][Ss]))",
   ],
 };
