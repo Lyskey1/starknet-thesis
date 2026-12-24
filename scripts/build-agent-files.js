@@ -296,6 +296,19 @@ function convertStatic(p) {
       }
       if (p.slug === 'digest' && id === 'recapGrid') return digestIssues();
       if (p.slug === 'ecosystem' && id === 'ecoGlobe') return ecosystemHero(src);
+      /* the featured slot (#ecoFeatured in ecosystem.html): one linked
+         line read from its own markup, so a swap there carries over here */
+      if (p.slug === 'ecosystem' && id === 'ecoFeatured') {
+        const part = (cls) => { const x = findAll(n, (y) => hasClass(y, cls))[0]; return x ? norm(conv.textRaw(x)) : ''; };
+        const a = findAll(n, (y) => y.tag === 'a' && y.attrs.href)[0];
+        const title = part('eco-feat-title');
+        if (!a || !title) return [];
+        const line = part('eco-feat-line'), meta = part('eco-feat-meta'), eyebrow = part('eco-feat-eyebrow');
+        return [
+          { type: 'label', text: 'Featured' + (eyebrow ? ': ' + eyebrow : '') },
+          { type: 'p', text: `[${title}](${a.attrs.href})${line ? ': ' + line : ''}${meta ? ' (' + meta + ')' : ''}` },
+        ];
+      }
       return null;
     },
   };

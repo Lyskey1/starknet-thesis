@@ -16,6 +16,10 @@ Powered by Starknet: Every project shipping on the network, in one place.
 
 Projects: 69 · Voices: 66
 
+**Featured: New · 2026 yearly recap**
+
+[Starknet 2026, The Year of Reinvention](https://starknetresearch.substack.com/p/starknet-2026-the-year-of-reinvention): From private Bitcoin and programmable privacy to the first code for a post-quantum L1 with STRK as its native asset. (By Lyskey · 21 December 2026 · Starknet Research Hub)
+
 The projects & the voices
 
 ## The directory {#the-people-building-shaping-starknet}

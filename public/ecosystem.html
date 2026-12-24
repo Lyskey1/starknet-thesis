@@ -776,6 +776,139 @@ document.documentElement.className += ' eco-live';
      around it is a twin of digest.html's. -->
 <section id="ecoGlobe" tabindex="-1" data-skip-target></section>
 
+<!-- FEATURED:START -->
+<!-- FEATURED SLOT (2026-12-24): one promoted item between the hero flight
+     and the sticky filter bar, in normal flow (the hero's scroll maths read
+     only .eg-track, the bar only its own height, so neither sees this).
+     TO FEATURE SOMETHING ELSE, change only these lines in the <aside> below:
+       1. data-featured-id="recap-2026": the dismiss memory key. Use a NEW id
+          for a new item, so readers who closed the old one see the new one.
+       2. the <a>: href and data-umami-event (eco-featured-<item>).
+       3. the <img>: src (a WebP under /assets/featured/), width, height, alt.
+       4. the four text spans: eyebrow, title, line, meta (and the <time>
+          datetime inside the meta).
+       5. the CTA label "Read the recap".
+     The CSS and the script key off #ecoFeatured and need no change. To
+     remove the slot, delete everything between the two FEATURED markers,
+     markers included.
+     The Markdown copy (scripts/build-agent-files.js) reads this block by
+     its id, so it follows the edit on the next build. -->
+<style id="eco-featured-css">
+  /* the band carries the hero's dark floor on down to the bar: the flight's
+     last frame fades to solid #0d0d0d, so a see-through band here would cut
+     a hard edge under it where the page backdrop starts */
+  #ecoFeatured { display: block; padding: 8px var(--es-inset, clamp(24px, 4.4vw, 72px)) 36px;
+    background: linear-gradient(to bottom, #0d0d0d 0%, #0d0d0d 55%, rgba(10, 10, 12, .86) 100%); }
+  #ecoFeatured[hidden], #ecoFeatured .eco-feat-x[hidden] { display: none; }
+  #ecoFeatured .eco-feat-card { position: relative; border-radius: 14px;
+    background: var(--card-glass-fill, rgba(250,250,250,.035));
+    -webkit-backdrop-filter: blur(var(--card-glass-blur, 16px)) saturate(var(--card-glass-sat, 110%));
+    backdrop-filter: blur(var(--card-glass-blur, 16px)) saturate(var(--card-glass-sat, 110%));
+    box-shadow: inset 0 0 0 1px var(--card-glass-border, rgba(250,250,250,.075)), inset 0 1px 0 var(--card-glass-light, rgba(255,255,255,.075));
+    transition: background var(--hover-dur, .28s) var(--hover-ease, ease); }
+  /* the one accent moment: a short orange hairline on the card's top edge.
+     It draws in as the strip scrolls into view where the browser supports
+     view timelines, and simply sits there everywhere else. */
+  #ecoFeatured .eco-feat-card::before { content: ""; position: absolute; top: 0; left: 22px; width: min(240px, 32%); height: 1px;
+    background: linear-gradient(90deg, var(--accent, #c53400), rgba(var(--accent-rgb, 197, 52, 0), 0)); transform-origin: left center; pointer-events: none; }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      #ecoFeatured .eco-feat-card::before { animation: ecoFeatRule linear both; animation-timeline: view(); animation-range: entry 10% cover 30%; }
+    }
+  }
+  @keyframes ecoFeatRule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  #ecoFeatured .eco-feat-link { display: grid; grid-template-columns: 168px minmax(0, 1fr) auto; align-items: center; gap: 28px;
+    padding: 14px 72px 14px 14px; border-radius: 14px; color: var(--white, #fafafa); text-decoration: none; }
+  #ecoFeatured .eco-feat-link:focus-visible { outline: 2px solid var(--vc-orange, #c53400); outline-offset: 3px; }
+  #ecoFeatured .eco-feat-card:hover { background: rgba(250,250,250,.05); }
+  #ecoFeatured .eco-feat-cover { display: block; width: 168px; height: auto; aspect-ratio: 640 / 427; object-fit: cover; border-radius: 8px;
+    background: #141414; box-shadow: 0 0 0 1px rgba(250,250,250,.08); }
+  #ecoFeatured .eco-feat-text { display: flex; flex-direction: column; min-width: 0; }
+  #ecoFeatured .eco-feat-eyebrow { font-family: var(--mono, 'IBM Plex Mono', monospace); font-size: 11px; line-height: 1.3; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-text, #e8501a); }
+  #ecoFeatured .eco-feat-title { margin-top: 8px; font-family: 'General Sans','Helvetica Neue',Arial,sans-serif; font-weight: 400; font-size: clamp(20px, 1.75vw, 26px); line-height: 1.15; letter-spacing: -.015em; color: var(--white, #fafafa); }
+  #ecoFeatured .eco-feat-line { margin-top: 6px; font-family: 'General Sans','Helvetica Neue',Arial,sans-serif; font-size: 14.5px; line-height: 1.45; color: rgba(250,250,250,.68); max-width: 68ch; }
+  #ecoFeatured .eco-feat-meta { margin-top: 10px; font-family: var(--mono, 'IBM Plex Mono', monospace); font-size: 11px; line-height: 1.4; letter-spacing: .08em; text-transform: uppercase; color: rgba(250,250,250,.56); }
+  /* the CTA wears the site's glass control tier, minus its own blur: it sits
+     on the card, which is already glass (site rule: no nested glass) */
+  #ecoFeatured .eco-feat-cta.dg-glass { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px; white-space: nowrap;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    font-family: var(--mono, 'IBM Plex Mono', monospace); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--white, #fafafa); }
+  #ecoFeatured .eco-feat-cta svg { width: 12px; height: 12px; flex: none; transition: transform var(--hover-dur, .28s) var(--hover-ease, ease); }
+  #ecoFeatured .eco-feat-link:hover .eco-feat-cta.dg-glass, #ecoFeatured .eco-feat-link:focus-visible .eco-feat-cta.dg-glass {
+    background: rgba(48, 48, 48, .8); box-shadow: 0 0 0 .5px rgba(var(--accent-rgb, 197, 52, 0), .9), inset 0 1px 0 rgba(255, 255, 255, .28); }
+  #ecoFeatured .eco-feat-link:hover .eco-feat-cta svg, #ecoFeatured .eco-feat-link:focus-visible .eco-feat-cta svg { transform: translate(2px, -2px); }
+  #ecoFeatured .eco-feat-x { position: absolute; top: 50%; right: 18px; z-index: 2; transform: translateY(-50%);
+    display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 999px;
+    background: transparent; color: rgba(250,250,250,.6); cursor: pointer; transition: color var(--hover-dur, .28s), background var(--hover-dur, .28s); }
+  #ecoFeatured .eco-feat-x svg { width: 14px; height: 14px; }
+  #ecoFeatured .eco-feat-x:hover { color: var(--white, #fafafa); background: rgba(250,250,250,.08); }
+  #ecoFeatured .eco-feat-x:focus-visible { outline: 2px solid var(--vc-orange, #c53400); outline-offset: 2px; color: var(--white, #fafafa); }
+  /* site glass rule: solid surface below 981px */
+  @media (max-width: 980px) {
+    #ecoFeatured .eco-feat-card { -webkit-backdrop-filter: none; backdrop-filter: none; background: #141414; }
+    #ecoFeatured .eco-feat-card:hover { background: #181818; }
+    #ecoFeatured .eco-feat-link { grid-template-columns: 132px minmax(0, 1fr) auto; gap: 20px; }
+    #ecoFeatured .eco-feat-cover { width: 132px; }
+  }
+  @media (max-width: 768px) { #ecoFeatured { padding: 8px 16px 28px; } }
+  /* phones: the cover beside the eyebrow and title, then the line and meta
+     at full width, then the CTA as a full-width row (the text wrapper
+     dissolves into the link's grid so its lines can take their own rows) */
+  @media (max-width: 640px) {
+    #ecoFeatured .eco-feat-link { grid-template-columns: 88px minmax(0, 1fr); grid-template-areas: "cover eyebrow" "cover title" "line line" "meta meta" "cta cta";
+      grid-template-rows: auto 1fr; align-items: start; gap: 0 14px; padding: 12px; }
+    #ecoFeatured .eco-feat-cover { grid-area: cover; width: 88px; border-radius: 6px; }
+    #ecoFeatured .eco-feat-text { display: contents; }
+    #ecoFeatured .eco-feat-eyebrow { grid-area: eyebrow; padding-right: 32px; }
+    #ecoFeatured .eco-feat-title { grid-area: title; margin-top: 6px; padding-right: 32px; font-size: 19px; }
+    #ecoFeatured .eco-feat-line { grid-area: line; margin-top: 12px; font-size: 13.5px; }
+    #ecoFeatured .eco-feat-meta { grid-area: meta; margin-top: 8px; letter-spacing: .05em; }
+    #ecoFeatured .eco-feat-cta.dg-glass { grid-area: cta; margin-top: 14px; justify-content: center; min-height: 44px; }
+    #ecoFeatured .eco-feat-x { top: 6px; right: 6px; transform: none; width: 36px; height: 36px; }
+    #ecoFeatured .eco-feat-card::before { left: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #ecoFeatured .eco-feat-card, #ecoFeatured .eco-feat-cta svg, #ecoFeatured .eco-feat-x { transition: none; }
+  }
+</style>
+<aside class="eco-feat" id="ecoFeatured" data-featured-id="recap-2026" aria-label="Featured article">
+  <div class="eco-feat-card">
+    <a class="eco-feat-link" href="https://starknetresearch.substack.com/p/starknet-2026-the-year-of-reinvention" target="_blank" rel="noopener" data-umami-event="eco-featured-recap-2026" aria-labelledby="ecoFeatTitle ecoFeatCta" aria-describedby="ecoFeatLine ecoFeatMeta">
+      <img class="eco-feat-cover" src="/assets/featured/recap-2026-cover.webp" width="640" height="427" loading="lazy" decoding="async" alt="Illustration: a dark blue Starknet spacecraft marked 2027 hovers in a hangar while crew members look up at it">
+      <span class="eco-feat-text">
+        <span class="eco-feat-eyebrow">New · 2026 yearly recap</span>
+        <span class="eco-feat-title" id="ecoFeatTitle">Starknet 2026, The Year of Reinvention</span>
+        <span class="eco-feat-line" id="ecoFeatLine">From private Bitcoin and programmable privacy to the first code for a post-quantum L1 with STRK as its native asset.</span>
+        <span class="eco-feat-meta" id="ecoFeatMeta">By Lyskey · <time datetime="2026-12-21">21 December 2026</time> · Starknet Research Hub</span>
+      </span>
+      <span class="eco-feat-cta dg-glass dg-glass--primary" id="ecoFeatCta">Read the recap <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 9 L9 3 M4 3 H9 V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+    <button type="button" class="eco-feat-x" aria-label="Dismiss" hidden><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 3 L11 11 M11 3 L3 11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+  </div>
+</aside>
+<script>
+/* featured slot: dismissal is remembered per item id in localStorage; runs
+   synchronously right after the strip, so a dismissed item never paints.
+   Without JS (or storage) the strip simply stays, the close button hidden. */
+(function () {
+  var el = document.getElementById('ecoFeatured');
+  if (!el) return;
+  var key = 'eco-featured-dismissed:' + (el.getAttribute('data-featured-id') || '');
+  try { if (localStorage.getItem(key) === '1') { el.hidden = true; return; } } catch (e) {}
+  var x = el.querySelector('.eco-feat-x');
+  if (!x) return;
+  x.hidden = false;
+  x.addEventListener('click', function () {
+    try { localStorage.setItem(key, '1'); } catch (e) {}
+    el.hidden = true;
+    /* keep keyboard focus on the page: hand it to the first filter pill */
+    var next = document.querySelector('#ecoSubnav button, #ecoSubnav a');
+    if (next) { try { next.focus({ preventScroll: true }); } catch (e) { next.focus(); } }
+  });
+})();
+</script>
+<!-- FEATURED:END -->
+
 <!-- STICKY SECTION NAV (restored 2026-09-05): the category filter bar sticks
      under the floating main nav, so the reader can switch category from
      anywhere on the page. js/eco-index.js renders the project filter pills
