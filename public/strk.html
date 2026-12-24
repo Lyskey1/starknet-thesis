@@ -413,6 +413,51 @@ h1,h2,h3{font-family:var(--display),sans-serif;font-weight:800;line-height:1.04;
 .util-panel.show .ticks a:nth-child(7){transition-delay:.20s}
 .util-panel.show .ticks a:nth-child(8){transition-delay:.23s}
 .util-panel.show .ticks a:nth-child(9){transition-delay:.26s}
+.util-panel.show .ticks a:nth-child(n+10){transition-delay:.29s}
+.ticks a:focus-visible{outline:2px solid var(--white);outline-offset:3px;filter:brightness(1.35)}
+/* the source line under the vote count (2026-12-24) */
+.gov-src{margin:14px 0 0;font-family:var(--mono),monospace;font-size:11px;line-height:1.7;letter-spacing:.04em;color:var(--muted)}
+.util-panel p.gov-src{font-size:11px;line-height:1.7;color:var(--muted);max-width:none}
+.gov-src a{color:var(--muted-2);text-decoration:underline;text-decoration-color:rgba(250,250,250,.25);text-underline-offset:3px}
+.gov-src a:hover{color:var(--white)}
+.gov-src a:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:2px}
+/* VOTE PREVIEW CARD (2026-12-24): one card, appended to <body> by the
+   governance script so the stage's overflow:hidden never clips it, placed
+   in page coordinates and clamped to the viewport (above the tick, below
+   it when there is no room). Absolutely positioned: no layout shift. The
+   glass recipe of .sg-glass at tooltip scale. Built from the API data
+   with text nodes only. */
+body > #govCard.gov-card{position:absolute;z-index:60}
+.gov-card{left:0;top:0;width:320px;max-width:calc(100vw - 32px);box-sizing:border-box;padding:14px 16px 13px;border-radius:14px;
+  background:rgba(18,18,20,.9);border:1px solid rgba(250,250,250,.10);
+  -webkit-backdrop-filter:blur(16px) saturate(112%);backdrop-filter:blur(16px) saturate(112%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 24px rgba(255,255,255,.04),0 18px 44px rgba(0,0,0,.6);
+  color:var(--white);opacity:0;visibility:hidden;transition:opacity .14s ease,visibility 0s linear .14s;pointer-events:none}
+.gov-card.on{opacity:1;visibility:visible;transition:opacity .14s ease;pointer-events:auto}
+.gov-card .gc-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gov-card .gc-st{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono),monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted-2);border:1px solid var(--line);border-radius:999px;padding:3px 9px;line-height:1.3}
+.gov-card .gc-st i{width:6px;height:6px;border-radius:50%;background:var(--muted-2)}
+.gov-card .gc-st.act{color:var(--white);border-color:rgba(197,52,0,.55)}
+.gov-card .gc-st.act i{background:var(--acc);box-shadow:0 0 6px var(--acc)}
+.gov-card .gc-sp{font-family:var(--mono),monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.gov-card .gc-t{margin:10px 0 0;font-family:var(--sans);font-weight:500;font-size:15px;line-height:1.35;color:var(--white);
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.gov-card .gc-d{margin:6px 0 0;font-family:var(--mono),monospace;font-size:11px;letter-spacing:.04em;color:var(--muted)}
+.gov-card .gc-d span{white-space:nowrap}
+.gov-card .gc-bars{margin:12px 0 0;display:flex;flex-direction:column;gap:8px}
+.gov-card .gc-b{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-family:var(--mono),monospace;font-size:11px;color:var(--muted-2)}
+.gov-card .gc-b span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gov-card .gc-b b{font-weight:500;color:var(--white);font-variant-numeric:tabular-nums}
+.gov-card .gc-b em{grid-column:1 / -1;display:block;height:3px;border-radius:2px;background:rgba(250,250,250,.08);overflow:hidden}
+.gov-card .gc-b em i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),#f0b8a0)}
+.gov-card .gc-v{margin:9px 0 0;font-family:var(--mono),monospace;font-size:11px;letter-spacing:.04em;color:var(--muted)}
+.gov-card .gc-x{margin:10px 0 0;font-family:var(--sans);font-size:13px;line-height:1.5;color:var(--muted-2);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gov-card .gc-a{display:inline-block;margin-top:11px;font-family:var(--mono),monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--acc-2);text-decoration:none;border-bottom:1px solid rgba(197,52,0,.35);padding-bottom:1px}
+.gov-card .gc-a:hover{color:var(--white);border-color:var(--acc)}
+@media (prefers-reduced-motion:reduce){.gov-card,.gov-card.on{transition:none}}
 /* justify and margin-top pinned against css/styles.css's centred .chips */
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:0;margin-bottom:18px;justify-content:flex-start}
 .chip{font-family:var(--mono),monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;
@@ -928,8 +973,9 @@ footer.site-footer .foot-bottom a:hover{color:var(--accent)}
    refresh and the utility panels swap on selection, and a DOM write inside a
    backdrop-filtered element would repaint and recomposite the blurred region
    (same pattern as the quantum countdown). backdrop-filter appears on no
-   element that contains a tooltip, crosshair, sparkline or chart: #govTip
-   and the four intersection rows live in sibling subtrees of the glass
+   element that contains a tooltip, crosshair, sparkline or chart: the vote
+   preview card (#govCard, appended to body since 2026-12-24) and the four
+   intersection rows live outside or in sibling subtrees of the glass
    layer, untouched. No SVG refraction. Containers, not links: no hover, no
    lift, no sweep. Existing radius, padding, grid, gap, type scale kept. */
 .sg-holder{position:relative}
@@ -1944,26 +1990,42 @@ window.ADMIN_GATE=on;})();
         <span class="pmotif" aria-hidden="true"><svg viewBox="0 0 260 200"><path d="M130 36 218 78H42z"/><path d="M62 88v58M98 88v58M134 88v58M170 88v58M206 88v58"/><path d="M50 154h160M38 174h184"/><path class="uacc" d="M70 66h120"/><path class="uacc" d="M72 122h20M108 106h20M144 132h20M180 96h20"/></svg></span>
         <div class="eyebrow">Control</div>
         <h3>Governance</h3>
-        <p data-src="https://governance.starknet.io/" data-checked="2026-12-24">Governance is powered by STRK, and only staked or delegated STRK carries a vote. Stakers and delegators set the direction of the protocol, from upgrades to economic parameters and everything in between. It is already live, with <span data-metric="gov_votes">11</span> votes held to date.<sup class="src-ref"><a href="#src-strk-gov" title="Source: Starknet governance (Snapshot X), checked 2026-12-24" aria-label="Source: Starknet governance (Snapshot X), checked 2026-12-24">3</a></sup></p>
+        <p data-src="https://governance.starknet.io/" data-checked="2026-12-24">Governance is powered by STRK, and only staked or delegated STRK carries a vote. Stakers and delegators set the direction of the protocol, from upgrades to economic parameters and everything in between. It is already live, with <span data-metric="gov_votes">17</span> votes held to date.</p>
         <div class="viz">
-          <div class="bl" style="font-family:var(--mono),monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px">On-chain votes</div>
+          <div class="bl" style="font-family:var(--mono),monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px">Votes, onchain and on Snapshot</div>
+          <!-- VOTES (2026-12-24, the owner's review): ONE list in date order
+               from both places Starknet votes are held, as governance.starknet.io
+               shows them: the onchain Snapshot X space (sn:) and the Snapshot
+               space starknet.eth (s:). Counted from starknet.eth: not a test
+               and a first choice starting with For or Yes (protocol votes;
+               the community survey polls stay out). These 17 anchors are the
+               committed fallback (read 2026-12-24): the engine re-renders them
+               per source from the two APIs, and a source that fails keeps its
+               own baked ticks. Hover or focus shows the preview card
+               (#govCard, built from the API data, text nodes only). -->
           <div class="gov-votes" id="govVotes" style="position:relative">
             <div class="ticks">
-              <a href="https://governance.starknet.io/#/sn:0x009fedaf0d7a480d21a27683b0965c0f8ded35b3f1cac39827a25a06a8a682a4/proposal/5" target="_blank" rel="noopener noreferrer" data-title="Staking on Starknet" aria-label="Vote: Staking on Starknet (opens governance.starknet.io)"></a>
-              <a href="https://governance.starknet.io/#/sn:0x009fedaf0d7a480d21a27683b0965c0f8ded35b3f1cac39827a25a06a8a682a4/proposal/6" target="_blank" rel="noopener noreferrer" data-title="Termination of Transaction Versions 0, 1, 2" aria-label="Vote: Termination of Transaction Versions 0, 1, 2 (opens governance.starknet.io)"></a>
-              <a href="https://governance.starknet.io/#/sn:0x009fedaf0d7a480d21a27683b0965c0f8ded35b3f1cac39827a25a06a8a682a4/proposal/8" target="_blank" rel="noopener noreferrer" data-title="Staking on Starknet V2" aria-label="Vote: Staking on Starknet V2 (opens governance.starknet.io)"></a>
-              <a href="https://governance.starknet.io/#/sn:0x009fedaf0d7a480d21a27683b0965c0f8ded35b3f1cac39827a25a06a8a682a4/proposal/9" target="_blank" rel="noopener noreferrer" data-title="Starknet v0.14.0" aria-label="Vote: Starknet v0.14.0 (opens governance.starknet.io)"></a>
-              <a href="https://governance.starknet.io/#/sn:0x009fedaf0d7a480d21a27683b0965c0f8ded35b3f1cac39827a25a06a8a682a4/proposal/10" target="_blank" rel="noopener noreferrer" data-title="Bitcoin Staking on Starknet" aria-label="Vote: Bitcoin Staking on Starknet (opens governance.starknet.io)"></a>
-              <a href="https://governance.starknet.io/#/sn:0x009fedaf0d7a480d21a27683b0965c0f8ded35b3f1cac39827a25a06a8a682a4/proposal/11" target="_blank" rel="noopener noreferrer" data-title="Starknet v0.14.2" aria-label="Vote: Starknet v0.14.2 (opens governance.starknet.io)"></a>
-              <a href="https://governance.starknet.io/#/sn:0x009fedaf0d7a480d21a27683b0965c0f8ded35b3f1cac39827a25a06a8a682a4/proposal/12" target="_blank" rel="noopener noreferrer" data-title="strkBTC - Bitcoin on Starknet (SNIP-38)" aria-label="Vote: strkBTC - Bitcoin on Starknet (SNIP-38) (opens governance.starknet.io)"></a>
-              <a href="https://governance.starknet.io/#/sn:0x009fedaf0d7a480d21a27683b0965c0f8ded35b3f1cac39827a25a06a8a682a4/proposal/13" target="_blank" rel="noopener noreferrer" data-title="strkBTC as a Stakable Token on Starknet (SNIP-39)" aria-label="Vote: strkBTC as a Stakable Token on Starknet (SNIP-39) (opens governance.starknet.io)"></a>
-              <a href="https://governance.starknet.io/#/sn:0x009fedaf0d7a480d21a27683b0965c0f8ded35b3f1cac39827a25a06a8a682a4/proposal/14" target="_blank" rel="noopener noreferrer" data-title="Starknet v0.14.3" aria-label="Vote: Starknet v0.14.3 (opens governance.starknet.io)"></a>
-              <a href="https://governance.starknet.io/#/sn:0x009fedaf0d7a480d21a27683b0965c0f8ded35b3f1cac39827a25a06a8a682a4/proposal/15" target="_blank" rel="noopener noreferrer" data-title="Starknet v0.14.3 (Updated)" aria-label="Vote: Starknet v0.14.3 (Updated) (opens governance.starknet.io)"></a>
-              <a href="https://governance.starknet.io/#/sn:0x009fedaf0d7a480d21a27683b0965c0f8ded35b3f1cac39827a25a06a8a682a4/proposal/16" target="_blank" rel="noopener noreferrer" data-title="SNIP-45: Staked STRK Vote Delegation to Validators" aria-label="Vote: SNIP-45: Staked STRK Vote Delegation to Validators (opens governance.starknet.io)"></a>
+              <a href="https://governance.starknet.io/#/s:starknet.eth/proposal/0x00889bc468509610e516e8602f00b21ca8c32466dd4f0140eca38becb7f40bef" target="_blank" rel="noopener noreferrer" data-gsrc="s" data-gid="0x00889bc468509610e516e8602f00b21ca8c32466dd4f0140eca38becb7f40bef" data-date="2023-03-21" data-title="Starknet Alpha v0.11.0" aria-label="Vote: Starknet Alpha v0.11.0 (opens governance.starknet.io)"></a>
+              <a href="https://governance.starknet.io/#/s:starknet.eth/proposal/0xe3666dcfaecdd871bbad1c2f882861d2bb0a26eb27aeab36679c498f2a1c86c2" target="_blank" rel="noopener noreferrer" data-gsrc="s" data-gid="0xe3666dcfaecdd871bbad1c2f882861d2bb0a26eb27aeab36679c498f2a1c86c2" data-date="2023-07-05" data-title="Starknet Alpha v0.12.0" aria-label="Vote: Starknet Alpha v0.12.0 (opens governance.starknet.io)"></a>
+              <a href="https://governance.starknet.io/#/s:starknet.eth/proposal/0x8cf15c543775031ca8a8960747c00b501d0a6e4baef8ca8518701f73f98d61cb" target="_blank" rel="noopener noreferrer" data-gsrc="s" data-gid="0x8cf15c543775031ca8a8960747c00b501d0a6e4baef8ca8518701f73f98d61cb" data-date="2024-01-04" data-title="Starknet Alpha v0.13.0" aria-label="Vote: Starknet Alpha v0.13.0 (opens governance.starknet.io)"></a>
+              <a href="https://governance.starknet.io/#/sn:0x009fedaf0d7a480d21a27683b0965c0f8ded35b3f1cac39827a25a06a8a682a4/proposal/5" target="_blank" rel="noopener noreferrer" data-gsrc="sn" data-gid="5" data-date="2024-09-10" data-title="Staking on Starknet" aria-label="Vote: Staking on Starknet (opens governance.starknet.io)"></a>
+              <a href="https://governance.starknet.io/#/sn:0x009fedaf0d7a480d21a27683b0965c0f8ded35b3f1cac39827a25a06a8a682a4/proposal/6" target="_blank" rel="noopener noreferrer" data-gsrc="sn" data-gid="6" data-date="2024-11-14" data-title="Termination of Transaction Versions 0,1,2." aria-label="Vote: Termination of Transaction Versions 0,1,2. (opens governance.starknet.io)"></a>
+              <a href="https://governance.starknet.io/#/sn:0x009fedaf0d7a480d21a27683b0965c0f8ded35b3f1cac39827a25a06a8a682a4/proposal/8" target="_blank" rel="noopener noreferrer" data-gsrc="sn" data-gid="8" data-date="2025-03-20" data-title="Staking on Starknet V2" aria-label="Vote: Staking on Starknet V2 (opens governance.starknet.io)"></a>
+              <a href="https://governance.starknet.io/#/sn:0x009fedaf0d7a480d21a27683b0965c0f8ded35b3f1cac39827a25a06a8a682a4/proposal/9" target="_blank" rel="noopener noreferrer" data-gsrc="sn" data-gid="9" data-date="2025-08-10" data-title="Starknet v0.14.0" aria-label="Vote: Starknet v0.14.0 (opens governance.starknet.io)"></a>
+              <a href="https://governance.starknet.io/#/sn:0x009fedaf0d7a480d21a27683b0965c0f8ded35b3f1cac39827a25a06a8a682a4/proposal/10" target="_blank" rel="noopener noreferrer" data-gsrc="sn" data-gid="10" data-date="2025-08-11" data-title="Bitcoin Staking on Starknet Vote" aria-label="Vote: Bitcoin Staking on Starknet Vote (opens governance.starknet.io)"></a>
+              <a href="https://governance.starknet.io/#/s:starknet.eth/proposal/0x313016cc0d3b4bc7cd0ca7d881752303aeeae026acf90653f3b40d9a5175507d" target="_blank" rel="noopener noreferrer" data-gsrc="s" data-gid="0x313016cc0d3b4bc7cd0ca7d881752303aeeae026acf90653f3b40d9a5175507d" data-date="2025-09-23" data-title="Should the governance hub be deprecated and replaced by a simple Snapshot page?" aria-label="Vote: Should the governance hub be deprecated and replaced by a simple Snapshot page? (opens governance.starknet.io)"></a>
+              <a href="https://governance.starknet.io/#/sn:0x009fedaf0d7a480d21a27683b0965c0f8ded35b3f1cac39827a25a06a8a682a4/proposal/11" target="_blank" rel="noopener noreferrer" data-gsrc="sn" data-gid="11" data-date="2026-04-09" data-title="Starknet v0.14.2" aria-label="Vote: Starknet v0.14.2 (opens governance.starknet.io)"></a>
+              <a href="https://governance.starknet.io/#/sn:0x009fedaf0d7a480d21a27683b0965c0f8ded35b3f1cac39827a25a06a8a682a4/proposal/12" target="_blank" rel="noopener noreferrer" data-gsrc="sn" data-gid="12" data-date="2026-04-30" data-title="strkBTC - Bitcoin on Starknet (SNIP-38)" aria-label="Vote: strkBTC - Bitcoin on Starknet (SNIP-38) (opens governance.starknet.io)"></a>
+              <a href="https://governance.starknet.io/#/sn:0x009fedaf0d7a480d21a27683b0965c0f8ded35b3f1cac39827a25a06a8a682a4/proposal/13" target="_blank" rel="noopener noreferrer" data-gsrc="sn" data-gid="13" data-date="2026-04-30" data-title="strkBTC as a Stakable Token on Starknet (SNIP-39)" aria-label="Vote: strkBTC as a Stakable Token on Starknet (SNIP-39) (opens governance.starknet.io)"></a>
+              <a href="https://governance.starknet.io/#/sn:0x009fedaf0d7a480d21a27683b0965c0f8ded35b3f1cac39827a25a06a8a682a4/proposal/14" target="_blank" rel="noopener noreferrer" data-gsrc="sn" data-gid="14" data-date="2026-06-08" data-title="Starknet v0.14.3" aria-label="Vote: Starknet v0.14.3 (opens governance.starknet.io)"></a>
+              <a href="https://governance.starknet.io/#/sn:0x009fedaf0d7a480d21a27683b0965c0f8ded35b3f1cac39827a25a06a8a682a4/proposal/15" target="_blank" rel="noopener noreferrer" data-gsrc="sn" data-gid="15" data-date="2026-06-19" data-title="Starknet v0.14.3 (Updated)" aria-label="Vote: Starknet v0.14.3 (Updated) (opens governance.starknet.io)"></a>
+              <a href="https://governance.starknet.io/#/s:starknet.eth/proposal/0x31dffc8b6f24c580540cc967fdede3d8e9d513c105d3f699a14ae65bd0dc5d74" target="_blank" rel="noopener noreferrer" data-gsrc="s" data-gid="0x31dffc8b6f24c580540cc967fdede3d8e9d513c105d3f699a14ae65bd0dc5d74" data-date="2026-10-15" data-title="Should Starknet become an independent post-quantum L1?" aria-label="Vote: Should Starknet become an independent post-quantum L1? (opens governance.starknet.io)"></a>
+              <a href="https://governance.starknet.io/#/sn:0x009fedaf0d7a480d21a27683b0965c0f8ded35b3f1cac39827a25a06a8a682a4/proposal/16" target="_blank" rel="noopener noreferrer" data-gsrc="sn" data-gid="16" data-date="2026-12-01" data-title="SNIP-45: Staked STRK Vote Delegation to Validators" aria-label="Vote: SNIP-45: Staked STRK Vote Delegation to Validators (opens governance.starknet.io)"></a>
+              <a href="https://governance.starknet.io/#/s:starknet.eth/proposal/0xe894b5f35717a8486f0368d232af711b1dbe266de192e3b246794182217fd3e5" target="_blank" rel="noopener noreferrer" data-gsrc="s" data-gid="0xe894b5f35717a8486f0368d232af711b1dbe266de192e3b246794182217fd3e5" data-date="2026-12-22" data-title="Do you support Starknet L1's approach to consensus and finality?" aria-label="Vote: Do you support Starknet L1's approach to consensus and finality? (opens governance.starknet.io)"></a>
             </div>
-            <div class="tip" id="govTip"><div class="tt"><span id="govTipT"></span> <span style="opacity:.7">&#8599;</span></div></div>
           </div>
-          <div class="vrow"><div><div class="bignum" data-metric="gov_votes">11</div><div class="subt">Votes to date</div></div></div>
+          <div class="vrow"><div><div class="bignum" data-metric="gov_votes">17</div><div class="subt">Votes to date</div></div></div>
+          <p class="gov-src">Onchain votes (<a href="https://governance.starknet.io/#/sn:0x009fedaf0d7a480d21a27683b0965c0f8ded35b3f1cac39827a25a06a8a682a4" target="_blank" rel="noopener noreferrer">Snapshot X</a>) and votes in the Snapshot space <a href="https://governance.starknet.io/#/s:starknet.eth" target="_blank" rel="noopener noreferrer">starknet.eth</a>, both on governance.starknet.io · <span id="govAsof">counted <time datetime="2026-12-24">Dec 24, 2026</time></span></p>
         </div>
       </div>
 
@@ -2850,28 +2912,129 @@ if(fly){
   });
 }
 
-/* ---------- section 02 governance vote bars: hover tooltip. Delegated on
+/* ---------- section 02 governance votes: the preview card (2026-12-24,
+   the owner's review: "when people put their mouse on top of it, could it
+   show a snippet of the governance page with the proposal?"). Delegated on
    #govVotes, since the live gov fetch re-renders the tick anchors and a
-   per-anchor binding would die with the old nodes. ---------- */
+   per-anchor binding would die with the old nodes.
+   Data: window.__govDetail[href] = {state, start, end, choices, scores,
+   total, voters, body}, written by the numbers engine from the two APIs.
+   Until it lands, or if a source fails, the card shows the baked title and
+   date from the tick's own data-title / data-date only.
+   Mouse: hover shows, leaving the tick and the card hides (a short grace
+   so the pointer can cross the gap). Keyboard: focus shows, blur hides,
+   aria-describedby points the focused tick at the card. Escape hides.
+   Touch: the first tap on a tick shows the card instead of navigating,
+   the card's link opens the proposal, a tap elsewhere hides it.
+   Everything is text nodes: nothing from an API is parsed as HTML. ---------- */
 const govVotes=document.getElementById("govVotes");
 if(govVotes){
-  const gtip=document.getElementById("govTip"), gtipT=document.getElementById("govTipT");
-  govVotes.addEventListener("mouseover",e=>{
-    const b=e.target.closest(".ticks a");
-    if(!b) return;
-    gtipT.textContent=b.dataset.title;
-    gtip.style.display="block";
-    const fr=govVotes.getBoundingClientRect(), dr=b.getBoundingClientRect();
-    const cx=dr.left+dr.width/2-fr.left, cy=dr.top-fr.top;
-    const tw=gtip.offsetWidth, th=gtip.offsetHeight;
-    let left=Math.max(4,Math.min(cx-tw/2, fr.width-tw-4));
-    let top=cy-th-10;
-    if(dr.top-th-10<4) top=(dr.bottom-fr.top)+10; /* only place below if near top of viewport */
-    gtip.style.left=left+"px"; gtip.style.top=top+"px";
+  const card=document.createElement("div");
+  card.className="gov-card"; card.id="govCard"; card.setAttribute("role","tooltip");
+  document.body.appendChild(card);
+  let cur=null, hideT=0, touchAt=0;
+  const DFMT={month:"short",day:"numeric",year:"numeric",timeZone:"UTC"};
+  const fmtD=sec=>new Date(sec*1000).toLocaleDateString("en-US",DFMT);
+  const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;};
+  /* proposal Markdown to two lines of plain text: drop code, images, html,
+     heading-only and bold-only label lines ("**Introduction**", "## Summary"),
+     link targets and bare URLs, then the emphasis and list markers */
+  function excerpt(md){
+    if(!md) return "";
+    let t=String(md).replace(/```[\s\S]*?```/g," ").replace(/<[^>]*>/g," ");
+    t=t.split(/\n+/).map(l=>l.trim()).filter(x=>x && !/^#{1,6}\s/.test(x)
+      && !/^(\*\*|__)[^*_]{1,60}(\*\*|__):?$/.test(x) && !/^[-*_]{3,}$/.test(x))
+      .map(x=>x.replace(/^(?:[-+*>]|\d+[.)])\s+/,"")).join(" ");
+    t=t.replace(/!\[[^\]]*\]\([^)]*\)/g," ").replace(/\[([^\]]*)\]\([^)]*\)/g,"$1")
+      .replace(/https?:\/\/\S+/g," ").replace(/www\.\S+/g," ")
+      .replace(/(\*\*|__|\*|`|~~)/g,"").replace(/\s+/g," ").trim();
+    return t.length>320?t.slice(0,320).replace(/\s+\S*$/,"")+"…":t;
+  }
+  function fill(a){
+    card.textContent="";
+    const d=(window.__govDetail||{})[a.href];
+    const top=el("div","gc-top");
+    if(d){
+      const act=d.state==="active", pend=d.state==="pending";
+      const st=el("span","gc-st"+(act?" act":""));
+      st.appendChild(el("i"));st.appendChild(document.createTextNode(act?"Active":pend?"Pending":"Closed"));
+      top.appendChild(st);
+    }
+    top.appendChild(el("span","gc-sp",a.dataset.gsrc==="s"?"Snapshot · starknet.eth":"Onchain · Snapshot X"));
+    card.appendChild(top);
+    card.appendChild(el("p","gc-t",a.dataset.title||""));
+    if(d&&isFinite(d.start)){
+      const now=Date.now()/1000;
+      const dl=el("p","gc-d");dl.appendChild(el("span",null,"Opened "+fmtD(d.start)));
+      if(isFinite(d.end)){dl.appendChild(document.createTextNode(" · "));dl.appendChild(el("span",null,(d.end>now?"Closes ":"Closed ")+fmtD(d.end)));}
+      card.appendChild(dl);
+      const rows=(d.choices||[]).map((c,i)=>({c:String(c||"Choice "+(i+1)),v:+d.scores[i]||0}))
+        .sort((x,y)=>y.v-x.v).slice(0,3);
+      if(d.total>0&&rows.length){
+        const bars=el("div","gc-bars");
+        rows.forEach(r=>{const p=r.v/d.total*100;
+          const b=el("div","gc-b");b.appendChild(el("span",null,r.c));
+          b.appendChild(el("b",null,(p>0&&p<0.1?"<0.1":p.toFixed(1))+"%"));
+          const tr=el("em"),fi=el("i");fi.style.width=Math.max(0,Math.min(100,p))+"%";tr.appendChild(fi);b.appendChild(tr);
+          bars.appendChild(b);});
+        card.appendChild(bars);
+      }
+      if(isFinite(d.voters)) card.appendChild(el("p","gc-v",Math.round(d.voters).toLocaleString("en-US")+(d.voters===1?" voter":" voters")));
+      const x=excerpt(d.body);
+      if(x) card.appendChild(el("p","gc-x",x));
+    }else if(a.dataset.date){
+      card.appendChild(el("p","gc-d","Opened "+new Date(a.dataset.date+"T00:00:00Z").toLocaleDateString("en-US",DFMT)));
+    }
+    const link=el("a","gc-a","Open on governance.starknet.io ↗");
+    link.href=a.href; link.target="_blank"; link.rel="noopener noreferrer";
+    link.tabIndex=-1; /* the focused tick is already this link for keyboard users */
+    card.appendChild(link);
+  }
+  function place(a){
+    const r=a.getBoundingClientRect(), vw=document.documentElement.clientWidth, vh=window.innerHeight;
+    const w=card.offsetWidth, h=card.offsetHeight, sx=window.scrollX, sy=window.scrollY;
+    let left=r.left+r.width/2-w/2;
+    left=Math.max(8,Math.min(left,vw-w-8));
+    const above=r.top-h-10, below=r.bottom+10;
+    let top=above>=8?above:(below+h<=vh-8?below:(r.top>vh-r.bottom?Math.max(8,above):below));
+    card.style.left=(left+sx)+"px"; card.style.top=(top+sy)+"px";
+  }
+  function show(a){
+    clearTimeout(hideT);
+    if(cur&&cur!==a) cur.removeAttribute("aria-describedby");
+    cur=a; fill(a); card.classList.add("on"); place(a);
+    a.setAttribute("aria-describedby","govCard");
+  }
+  function hide(){
+    clearTimeout(hideT);
+    card.classList.remove("on");
+    if(cur) cur.removeAttribute("aria-describedby");
+    cur=null;
+  }
+  const later=()=>{clearTimeout(hideT);hideT=setTimeout(hide,180);};
+  govVotes.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse") touchAt=Date.now();});
+  govVotes.addEventListener("pointerover",e=>{
+    if(e.pointerType!=="mouse") return;
+    const a=e.target.closest(".ticks a"); if(a) show(a);
   });
-  govVotes.addEventListener("mouseout",e=>{
-    if(e.target.closest(".ticks a")) gtip.style.display="none";
+  govVotes.addEventListener("pointerout",e=>{
+    if(e.pointerType==="mouse"&&e.target.closest(".ticks a")&&document.activeElement!==cur) later();
   });
+  card.addEventListener("pointerover",e=>{if(e.pointerType==="mouse") clearTimeout(hideT);});
+  card.addEventListener("pointerout",e=>{if(e.pointerType==="mouse"&&!card.contains(e.relatedTarget)) later();});
+  govVotes.addEventListener("focusin",e=>{const a=e.target.closest(".ticks a"); if(a) show(a);});
+  govVotes.addEventListener("focusout",e=>{if(e.target.closest(".ticks a")&&!card.contains(e.relatedTarget)) hide();});
+  govVotes.addEventListener("click",e=>{
+    const a=e.target.closest(".ticks a"); if(!a) return;
+    if(Date.now()-touchAt<1500&&cur!==a){ e.preventDefault(); show(a); }
+  });
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&cur) hide();});
+  document.addEventListener("pointerdown",e=>{if(cur&&!govVotes.contains(e.target)&&!card.contains(e.target)) hide();});
+  window.addEventListener("resize",()=>{if(cur) hide();});
+  /* the engine re-renders the ticks when an API answers: a card open on a
+     replaced tick closes rather than pointing at a detached node; an open
+     card on a kept tick refills with the data that just arrived */
+  window.__govCardSync=function(){ if(!cur) return; if(!govVotes.contains(cur)) hide(); else { fill(cur); place(cur); } };
 }
 
 /* ---------- section 02 utilities explorer: tab rail + swapping panel.
@@ -4387,7 +4550,7 @@ document.querySelectorAll('#udonut .seg,#udonut .lab').forEach(s=>{
        p_tvl has NO seed (2026-09-20): the pool cell renders the unavailable
        state until the live pool summary lands (js/pool-summary.js). */
     p_tx: 761, p_tx_total: 28031, p_rev: 342, p_users: 2347, p_vol: 147128,
-    govVotes: 11 // real (non-test, uncancelled) votes, read 2026-12-24 (proposal 16, SNIP-45, opened 2026-12-01); live-refreshed from the Snapshot X API
+    govVotes: 17 // 11 onchain (Snapshot X) + 6 Snapshot (starknet.eth) votes, read 2026-12-24; the page counts the ticks it draws, live-refreshed from both APIs
   };
   /* STRK's contractual total, 10,000,000,000, fixed at genesis and the base
      of the vesting schedule this page charts.
@@ -4651,7 +4814,8 @@ document.querySelectorAll('#udonut .seg,#udonut .lab').forEach(s=>{
        forecast. */
     if (isFinite(state.unlockedPct)) spCirc.forEach(function(el){ tween(el, state.unlockedPct, function(v){ return v.toFixed(1) + '%'; }); });
     if (isFinite(state.chainrev)) spRev.forEach(function(el){ tween(el, state.chainrev * 365 / 30, function(v){ return '$' + abbr(v); }); });
-    if (isFinite(state.govVotes)) spGov.forEach(function(el){ el.textContent = String(state.govVotes); });
+    // the vote count is the number of ticks drawn (renderGov), never a cached number
+    if (isFinite(govCount)) spGov.forEach(function(el){ el.textContent = String(govCount); });
     if (spBar && isFinite(state.stakePct)) {
       spBar.dataset.w = state.stakePct.toFixed(1) + '%';
       if (stakePanel.classList.contains('show')) spBar.style.width = spBar.dataset.w;
@@ -4666,42 +4830,111 @@ document.querySelectorAll('#udonut .seg,#udonut .lab').forEach(s=>{
     }
     tickUpdated();
   }
-  /* live governance votes: proposals from the Snapshot X API (the engine
-     behind governance.starknet.io). Counted = not cancelled and not titled
-     as a test vote (\btest\b, word-bounded so a future "attestation"
-     proposal can never be excluded); today that reproduces the curated 10
-     exactly (real votes are proposals 5, 6, 8..15; 1-4 and 7 are titled
-     [Test]/[test]/[TEST]/Test Vote) and a new vote raises the count with
-     no edit. The ticks re-render from the same list, so the bar and the
-     number can never disagree; titles are rendered with ASCII hyphens
-     (source titles carry typographic dashes; our copy carries none). */
+  /* live governance votes (2026-12-24, the owner's review: votes were
+     missing). Two sources, ONE list in date order, as governance.starknet.io
+     shows them:
+       sn: the onchain Snapshot X space, api.snapshot.box. Counted = not
+           cancelled, at least one vote, not titled as a test (\btest\b,
+           word-bounded so a future "attestation" proposal is never dropped).
+       s:  the offchain Snapshot space starknet.eth, hub.snapshot.org (CORS
+           open, checked 2026-12-24). Counted = not pending, not titled as a
+           test, and a first choice that starts with For or Yes: the protocol
+           votes. The community survey polls ("How frequently do you use
+           Starknet?") stay out.
+     On 2026-12-24 that is 11 + 6 = 17, the baked ticks in the markup. Each
+     source replaces ONLY its own baked ticks when it answers, so one API
+     failing never blanks the other's votes, and the count is always the
+     number of ticks drawn. Dates: Snapshot X `start` (a BigInt string, in
+     seconds) and Snapshot `start`. Titles get ASCII hyphens (source titles
+     carry typographic dashes; our copy carries none). The details feed the
+     preview card through window.__govDetail; ticks are built with DOM
+     calls, never innerHTML. */
   var GOV_SPACE = '0x009fedaf0d7a480d21a27683b0965c0f8ded35b3f1cac39827a25a06a8a682a4';
-  function fetchGov(){
-    return fetch('https://api.snapshot.box/graphql', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ query: '{ proposals(first: 100, where: { space: "' + GOV_SPACE + '" }) { proposal_id cancelled vote_count metadata { title } } }' })
-    }).then(function(r){ if (!r.ok) throw new Error('gov'); return r.json(); }).then(function(d){
-      var ps = (d.data && d.data.proposals) || [];
-      var real = ps.filter(function(pp){
-        var t = (pp.metadata && pp.metadata.title) || '';
-        return !pp.cancelled && pp.vote_count > 0 && !/\btest\b/i.test(t);
-      }).sort(function(a, b){ return +a.proposal_id - +b.proposal_id; });
-      if (!real.length) throw new Error('gov empty');
-      return real;
-    });
+  var GOV_HUB_SPACE = 'starknet.eth';
+  var GOV_BASE = 'https://governance.starknet.io/#/';
+  var govTicksEl = document.querySelector('#govVotes .ticks');
+  // the committed list, read back from the baked anchors (one source of truth)
+  var govLists = { sn: [], s: [] };
+  if (govTicksEl) [].forEach.call(govTicksEl.querySelectorAll('a'), function(a){
+    var src = a.getAttribute('data-gsrc');
+    if (!govLists[src]) return;
+    govLists[src].push({ src: src, id: a.getAttribute('data-gid'), title: a.getAttribute('data-title') || '',
+      start: Date.parse((a.getAttribute('data-date') || '') + 'T00:00:00Z') / 1000, href: a.getAttribute('href') });
+  });
+  var govCount = govLists.sn.length + govLists.s.length;
+  window.__govDetail = window.__govDetail || {};
+  function govTitle(t){ return String(t || '').replace(/[\u2013\u2014]/g, '-').replace(/\s+/g, ' ').trim(); }
+  function govJson(url, query){
+    return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ query: query }) })
+      .then(function(r){ if (!r.ok) throw new Error('gov'); return r.json(); });
   }
-  function renderGov(real){
-    state.govVotes = real.length;
-    spGov.forEach(function(el){ el.textContent = String(real.length); });
-    var ticks = document.querySelector('#govVotes .ticks');
-    if (ticks) ticks.innerHTML = real.map(function(pp){
-      var t = ((pp.metadata && pp.metadata.title) || ('Proposal ' + pp.proposal_id)).replace(/[\u2013\u2014]/g, '-');
-      var q = t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-      return '<a href="https://governance.starknet.io/#/sn:' + GOV_SPACE + '/proposal/' + pp.proposal_id +
-        '" target="_blank" rel="noopener noreferrer" data-title="' + q + '" aria-label="Vote: ' + q + ' (opens governance.starknet.io)"></a>';
-    }).join('');
+  function fetchGovOnchain(){
+    return govJson('https://api.snapshot.box/graphql',
+      '{ proposals(first: 100, where: { space: "' + GOV_SPACE + '" }) { proposal_id cancelled vote_count state start max_end scores_1_parsed scores_2_parsed scores_3_parsed scores_total_parsed metadata { title body choices } } }')
+      .then(function(d){
+        var ps = (d.data && d.data.proposals) || [];
+        var out = ps.filter(function(pp){
+          var t = (pp.metadata && pp.metadata.title) || '';
+          return !pp.cancelled && pp.vote_count > 0 && !/\btest\b/i.test(t);
+        }).map(function(pp){
+          var m = pp.metadata || {}, href = GOV_BASE + 'sn:' + GOV_SPACE + '/proposal/' + pp.proposal_id;
+          var start = +pp.start, end = +pp.max_end;
+          window.__govDetail[href] = { state: pp.state, start: start, end: end, choices: m.choices || ['For', 'Against', 'Abstain'],
+            scores: [pp.scores_1_parsed, pp.scores_2_parsed, pp.scores_3_parsed], total: +pp.scores_total_parsed, voters: +pp.vote_count, body: m.body || '' };
+          return { src: 'sn', id: String(pp.proposal_id), title: govTitle(m.title) || ('Proposal ' + pp.proposal_id), start: start, href: href };
+        });
+        if (!out.length) throw new Error('gov empty');
+        return out;
+      });
   }
-  fetchGov().then(renderGov).catch(function(){}); // the baked ten stay on failure
+  function fetchGovSnapshot(){
+    return govJson('https://hub.snapshot.org/graphql',
+      '{ proposals(first: 100, where: { space: "' + GOV_HUB_SPACE + '" }, orderBy: "created", orderDirection: desc) { id title state start end choices scores scores_total votes body } }')
+      .then(function(d){
+        var ps = (d.data && d.data.proposals) || [];
+        var out = ps.filter(function(pp){
+          var c0 = (pp.choices && pp.choices[0]) || '';
+          return pp.state !== 'pending' && !/\btest\b/i.test(pp.title || '') && /^\s*(for|yes)/i.test(c0);
+        }).map(function(pp){
+          var href = GOV_BASE + 's:' + GOV_HUB_SPACE + '/proposal/' + pp.id;
+          window.__govDetail[href] = { state: pp.state, start: +pp.start, end: +pp.end, choices: pp.choices || [],
+            scores: pp.scores || [], total: +pp.scores_total, voters: +pp.votes, body: pp.body || '' };
+          return { src: 's', id: String(pp.id), title: govTitle(pp.title), start: +pp.start, href: href };
+        });
+        if (!out.length) throw new Error('gov empty');
+        return out;
+      });
+  }
+  function renderGov(){
+    var all = govLists.sn.concat(govLists.s).filter(function(v){ return isFinite(v.start); })
+      .sort(function(a, b){ return a.start - b.start || (a.id < b.id ? -1 : 1); });
+    govCount = all.length;
+    spGov.forEach(function(el){ el.textContent = String(govCount); });
+    if (govTicksEl) {
+      var frag = document.createDocumentFragment();
+      all.forEach(function(v){
+        var a = document.createElement('a');
+        a.href = v.href; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        a.setAttribute('data-gsrc', v.src); a.setAttribute('data-gid', v.id);
+        a.setAttribute('data-date', new Date(v.start * 1000).toISOString().slice(0, 10));
+        a.setAttribute('data-title', v.title);
+        a.setAttribute('aria-label', 'Vote: ' + v.title + ' (opens governance.starknet.io)');
+        frag.appendChild(a);
+      });
+      govTicksEl.textContent = '';
+      govTicksEl.appendChild(frag);
+    }
+    if (window.__govCardSync) window.__govCardSync();
+  }
+  var govLive = { sn: false, s: false };
+  function govAsofTick(){
+    var el = document.getElementById('govAsof');
+    if (el && govLive.sn && govLive.s) el.textContent = 'read live';
+  }
+  [['sn', fetchGovOnchain], ['s', fetchGovSnapshot]].forEach(function(g){
+    g[1]().then(function(list){ govLists[g[0]] = list; govLive[g[0]] = true; renderGov(); govAsofTick(); })
+      .catch(function(){}); // that source's baked ticks stay
+  });
 
   renderAll(); // paint last-known (cache or seed) immediately
   poolMod().then(function(){ renderAll(); }).catch(function(){}); // the pool cell paints once its shared printer is in
