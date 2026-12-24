@@ -1398,6 +1398,19 @@ footer.site-footer .foot-bottom a:hover{color:var(--accent)}
 .pmotif{position:absolute;top:24px;right:28px;width:128px;pointer-events:none;color:rgba(250,250,250,.30)}
 .pmotif svg{display:block;width:100%;height:auto;fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
 .pmotif .uacc{stroke:var(--acc-2);stroke-width:1.5}
+/* ON STARKNET L1 notes (2026-12-24): the closing sub-block of the Fees and
+   Staking panels. The .viz hairline, the panel's mono eyebrow voice, the
+   L1 block's "Proposed" chip (.l1-next-chip) reused as is, body a step
+   under the panel paragraph, and a quiet underlined link. */
+.l1-note{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.l1-note-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.l1-note-eb{font-family:var(--mono),monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc-2)}
+.util-panel .l1-note p{margin:12px 0 0;font-size:14px;line-height:1.6;color:var(--muted-2);max-width:64ch}
+.l1-note-link{display:inline-block;margin-top:10px;font-size:13px;color:var(--muted-2);text-decoration:underline;
+  text-decoration-color:rgba(250,250,250,.3);text-decoration-thickness:1px;text-underline-offset:3px;transition:color .2s,text-decoration-color .2s}
+.l1-note-link:hover{color:var(--white);text-decoration-color:currentColor}
+.l1-note-link:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:2px}
+@media (prefers-reduced-motion:reduce){.l1-note-link{transition:none}}
 @media(max-width:880px){
   .util{grid-template-columns:1fr;gap:16px}
   .util-list{flex-direction:row;flex-wrap:wrap}
@@ -1406,38 +1419,45 @@ footer.site-footer .foot-bottom a:hover{color:var(--accent)}
   .util-panel{padding:26px 20px}
   .pmotif{display:none}
 }
-/* STRK ON STARKNET L1 (2026-12-04): the proposal block that closes section
-   02, below the four tabs (what STRK does today) and NOT a fifth tab. The
-   util-stage hairline and radius, the #numbers panel wash, the util panels'
-   eyebrow and h3 scale, and a hairline definition list (the caveat and source lines it first
-   carried were removed by the owner the same day). The page has no
-   amber tone, so the "Proposed" chip is the quiet mono label with a muted
-   dot. One column on phones. */
-.l1-next{margin-top:24px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(197,52,0,.05),rgba(250,250,250,.02));padding:34px 36px;scroll-margin-top:90px}
-.l1-next-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.l1-next .eyebrow{font-size:11px;letter-spacing:.18em;color:var(--acc-2)}
+/* STRK ON STARKNET L1 (2026-12-04, rebuilt 2026-12-24): the block that
+   closes section 02, below the four tabs and NOT a fifth tab. Since the
+   owner's review it is the section "One asset to secure first: STRK." of
+   his L1 site, same layout: no card, a large light headline in the
+   page's white-to-grey display gradient, then full-width rows on the
+   page's hairline, label left, sentence and source link right, stacked on
+   phones. The source link is that site's underlined link with an arrow,
+   in this page's accent orange instead of its violet gradient. The
+   "In development" chip style (.l1-next-chip) stays here because the L1
+   notes of the Fees and Staking panels reuse it. */
+.l1-next{margin-top:clamp(72px,9vw,120px);scroll-margin-top:90px}
 .l1-next-chip{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono),monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);border:1px solid var(--line);border-radius:999px;padding:4px 10px;line-height:1.3}
 .l1-next-chip .d{width:6px;height:6px;border-radius:50%;background:var(--muted-2)}
-.l1-next h3{font-family:var(--display);font-weight:400;font-size:30px;line-height:1.15;letter-spacing:-.015em;margin:14px 0 14px;text-transform:none}
-.l1-next h3 .hl{color:var(--acc-2)}
-.l1-next-intro{color:var(--muted-2);font-size:16px;line-height:1.6;max-width:72ch}
-.l1-next-list{margin-top:24px;border-top:1px solid var(--line)}
-.l1-next-list>div:last-child{border-bottom:0;padding-bottom:0}
-.l1-next-list>div{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:14px 0;border-bottom:1px solid var(--line)}
-.l1-next-list dt{font-family:var(--sans);font-weight:600;font-size:15px;line-height:1.55;color:var(--white)}
-.l1-next-list dd{color:var(--muted-2);font-size:15px;line-height:1.55}
-/* (2026-12-04, later the same day) the owner removed the caveat line and the
-   source line under the list; the source is now the link on "the vision for
-   Starknet L1" in the intro, and the "Proposed" chip carries the status */
-.l1-next-intro a{color:var(--white);text-decoration:underline;text-decoration-color:rgba(250,250,250,.3);text-underline-offset:3px}
-.l1-next-intro a:hover{text-decoration-color:currentColor}
+.l1-next .l1-big{margin:0;font-family:var(--display);font-weight:300;font-size:clamp(40px,6.2vw,88px);line-height:.98;
+  letter-spacing:-.035em;text-transform:none;padding-bottom:.06em;
+  background:linear-gradient(180deg,#fafafa 0%,#cfcfd2 45%,#56565c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.l1-rows{margin:clamp(32px,4vw,48px) 0 0;border-bottom:1px solid var(--line)}
+.l1-rows>div{display:grid;grid-template-columns:minmax(220px,30%) 1fr;gap:32px;align-items:baseline;padding:26px 0;border-top:1px solid var(--line)}
+.l1-rows dt{margin:0;font-family:var(--sans);font-weight:400;font-size:clamp(18px,1.6vw,22px);line-height:1.3;letter-spacing:-.005em;color:var(--white)}
+.l1-rows dd{margin:0;font-family:var(--sans);font-weight:400;font-size:clamp(16px,1.35vw,19px);line-height:1.55;color:var(--muted-2)}
+.l1-src{margin-left:.35em;font-size:.82em;font-weight:500;color:var(--white);text-decoration:none;white-space:nowrap;
+  background-image:linear-gradient(var(--acc),var(--acc));background-size:100% 2px;background-repeat:no-repeat;background-position:0 100%;
+  padding-bottom:2px;border-radius:2px;transition:background-size .3s ease,color .3s}
+.l1-src::after{content:" \2197";font-weight:400;font-size:.7em;opacity:.75}
+.l1-src-in::after{content:" \2191"}
+.l1-src:hover,.l1-src:focus-visible{background-image:linear-gradient(rgba(197,52,0,.38),rgba(197,52,0,.38));background-size:100% 100%;border-radius:4px}
+.l1-src:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.l1-fine{margin:20px 0 0;font-family:var(--sans);font-size:13px;line-height:1.5;color:var(--muted)}
+.l1-more{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px 22px}
+.l1-more a{font-family:var(--sans);font-size:13px;color:var(--muted-2);text-decoration:underline;text-decoration-color:rgba(250,250,250,.3);
+  text-decoration-thickness:1px;text-underline-offset:3px;transition:color .2s,text-decoration-color .2s}
+.l1-more a:hover{color:var(--white);text-decoration-color:currentColor}
+.l1-more a:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:2px}
 #numbers .note-l1 a{color:var(--muted);text-decoration:none;border-bottom:1px solid rgba(250,250,250,.2)}
 #numbers .note-l1 a:hover{color:var(--white)}
 @media(max-width:880px){
-  .l1-next{padding:26px 20px}
-  .l1-next h3{font-size:24px}
-  .l1-next-list>div{grid-template-columns:1fr;gap:4px}
+  .l1-rows>div{grid-template-columns:1fr;gap:8px;padding:22px 0}
 }
+@media (prefers-reduced-motion:reduce){.l1-src,.l1-more a{transition:none}}
 @media (prefers-reduced-motion:reduce){
   .barfill{transition:none}
   .ticks a{transition:transform .15s ease,filter .15s ease}
@@ -1593,27 +1613,20 @@ main > .hero{position:relative;display:flex;flex-direction:column;
 section{max-width:none;margin:0;padding:0}
 .hero::before{display:none}
 
-/* ===== 2026-12-24 SEO pass: byline, the STRK answer, as-of lines, key
-   figures, sources ===== */
+/* ===== 2026-12-24 SEO pass: byline, cross-links, as-of lines, key
+   figures (the hero "What is STRK?" block and the Sources list that this
+   pass also added were removed by the owner the same evening) ===== */
 /* byline under the h1 (the shared .pg-meta look is defined elsewhere; this
    only spaces it inside the hero column) */
 .skh-col .pg-meta{margin:calc(.9 * var(--skh-u)) 0 0}
-/* WHAT IS STRK: under the subtitle, on its measure, quieter than it */
-.skh-answer{margin-top:calc(1.4 * var(--skh-u));max-width:calc(32 * var(--skh-u));
-  padding-top:calc(1 * var(--skh-u));border-top:1px solid rgba(250,250,250,.12)}
-.skh-answer-q{margin:0;font-family:var(--mono),monospace;font-weight:500;font-size:12px;
-  letter-spacing:.06em;color:var(--accent-text,#e8501a)}
-.skh-answer-a{margin:8px 0 0;font-family:var(--sans);font-weight:400;
-  font-size:max(calc(.92 * var(--skh-u)),14px);line-height:1.6;color:rgba(250,250,250,.72)}
-.skh-answer-a a,.sk-xlink{color:inherit;text-decoration:underline;text-decoration-color:rgba(250,250,250,.3);
+/* in-text cross-links (section 01's paragraph, the L1 notes) */
+.sk-xlink{color:inherit;text-decoration:underline;text-decoration-color:rgba(250,250,250,.3);
   text-decoration-thickness:1px;text-underline-offset:3px}
-.skh-answer-a a:hover,.sk-xlink:hover{text-decoration-color:currentColor}
-.skh-answer-a a:focus-visible,.sk-xlink:focus-visible,.src-ref a:focus-visible,.src-list a:focus-visible,
+.sk-xlink:hover{text-decoration-color:currentColor}
+.sk-xlink:focus-visible,
 #numbers .nkey .cs a:focus-visible{outline:2px solid var(--accent-text,#e8501a);outline-offset:2px;border-radius:2px}
 @media (max-width:980px){
   .skh-col .pg-meta{margin-top:.75rem}
-  .skh-answer{margin-top:1.25rem;padding-top:1rem;max-width:40rem}
-  .skh-answer-a{font-size:15px}
 }
 /* the strip's as-of line: above the hairline, out of the fixed geometry */
 .skh-asof{position:absolute;left:0;top:-24px;margin:0;font-family:var(--mono),monospace;
@@ -1626,21 +1639,6 @@ section{max-width:none;margin:0;padding:0}
 #numbers .nkey .cs a{color:inherit;text-decoration:underline;text-decoration-color:rgba(250,250,250,.3);text-underline-offset:3px}
 #numbers .nkey .cs a:hover{text-decoration-color:currentColor}
 @media(max-width:520px){#numbers .cells.nkey{grid-template-columns:1fr}}
-/* source references: a small mono number after a claim, pointing at the
-   Sources list (quantum's source-line voice: mono, 11px, muted) */
-.src-ref{margin-left:3px;font-family:var(--mono),monospace;font-size:11px;font-weight:400;line-height:0;vertical-align:super;letter-spacing:0}
-.src-ref a{color:rgba(250,250,250,.6);text-decoration:none;padding:0 2px}
-.src-ref a:hover{color:var(--white);text-decoration:underline;text-underline-offset:3px}
-.src-list-block{padding:24px 0 88px}
-.src-list-h{margin:0;font-family:var(--mono),monospace;font-size:13px;font-weight:500;letter-spacing:.04em;color:var(--white)}
-.src-list-ol{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid rgba(250,250,250,.08)}
-.src-list-ol li{display:grid;grid-template-columns:3ch minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid rgba(250,250,250,.05);
-  font-family:var(--mono),monospace;font-size:11px;line-height:1.7;letter-spacing:.04em;color:rgba(250,250,250,.64);overflow-wrap:anywhere}
-.src-list-ol li:target{color:var(--white)}
-.src-list-ol .src-n{color:rgba(250,250,250,.45)}
-.src-list time{white-space:nowrap}
-.src-list a{color:var(--white);text-decoration:underline;text-decoration-color:rgba(250,250,250,.3);text-underline-offset:3px;text-decoration-thickness:1px}
-.src-list a:hover{text-decoration-color:currentColor}
 
 </style>
 <script>
@@ -1723,12 +1721,6 @@ window.ADMIN_GATE=on;})();
         <h1 id="the-thesis-in-a-single-asset" class="hero-title vch-title">The thesis, in a <em>single asset</em>.</h1>
         <!-- PAGE-META:START --><!-- PAGE-META:END -->
         <p class="hero-subtitle">Privacy, quantum resistance, and Bitcoin all run on Starknet. STRK is the asset that secures the network and captures the demand the thesis creates.</p>
-        <!-- WHAT IS STRK (2026-12-24): the direct answer, in section 01's own
-             words (#what-strk-is) plus the L1 role from #strk-on-starknet-l1 -->
-        <div class="skh-answer">
-          <h2 id="what-is-strk" class="skh-answer-q">What is STRK?</h2>
-          <p class="skh-answer-a">STRK is the native asset of Starknet: it pays for execution (gas and privacy fees), secures the network through staking and governs the protocol. It is also the proposed native asset of <a href="/l1">Starknet L1</a>, a new base layer with mainnet targeted for Q1 2027.</p>
-        </div>
 
       </div>
     </div>
@@ -1776,7 +1768,7 @@ window.ADMIN_GATE=on;})();
 
   <div class="s01">
     <div class="copy">
-      <p><strong>STRK is the native asset powering Starknet.</strong> It pays for execution (both gas and privacy fees), secures the network through staking, governs the protocol, and serves as the base collateral across its DeFi. Every part of the thesis playing out, more <a class="sk-xlink" href="/privacy">private flows</a>, a <a class="sk-xlink" href="/quantum">quantum-safe chain</a>, <a class="sk-xlink" href="/btcfi">more Bitcoin</a>, routes that activity back to one token.</p>
+      <p><strong>STRK is the native asset powering Starknet.</strong> It pays for execution (both gas and privacy fees), secures the network through staking, governs the protocol, and serves as the base collateral across its DeFi. It is also the native token of <a class="sk-xlink" href="/l1">Starknet L1</a>, the post-quantum base layer now in development. Every part of the thesis playing out, more <a class="sk-xlink" href="/privacy">private flows</a>, a <a class="sk-xlink" href="/quantum">quantum-safe chain</a>, <a class="sk-xlink" href="/btcfi">more Bitcoin</a>, routes that activity back to one token.</p>
     </div>
 
     <div class="fly" id="fly">
@@ -1929,6 +1921,22 @@ window.ADMIN_GATE=on;})();
              target="_blank" rel="noopener noreferrer">Stake STRK on Endur<i class="ti ti-chevron-right" aria-hidden="true"></i><span class="stk-vh"> (opens in a new tab)</span></a></p>
           <div id="stakingUpdated" style="font-family:var(--mono),monospace;font-size:11px;letter-spacing:.12em;color:var(--muted);text-align:right;margin-top:10px;min-height:14px">REFERENCE DATA, LAST VERIFIED JUL 31, 2026</div>
         </div>
+        <!-- ON STARKNET L1 (2026-12-24, the owner's review): one quiet
+             sub-block at the bottom of the panel, the owner's own sentence
+             from his L1 site, verbatim -->
+        <div class="l1-note">
+          <div class="l1-note-top"><span class="l1-note-eb">On Starknet L1</span><span class="l1-next-chip"><span class="d" aria-hidden="true"></span>In development</span></div>
+          <p>Starknet L1 is secured by proof of work: Bitcoin miners who merge-mine it earn their block rewards in STRK, on top of their Bitcoin rewards.</p>
+          <a class="l1-note-link" href="/l1">Starknet L1, explained</a>
+        </div>
+        <!-- ON STARKNET L1 (2026-12-24, the owner's review): one quiet
+             sub-block at the bottom of the panel, the owner's own sentence
+             from his L1 site, verbatim -->
+        <div class="l1-note">
+          <div class="l1-note-top"><span class="l1-note-eb">On Starknet L1</span><span class="l1-next-chip"><span class="d" aria-hidden="true"></span>In development</span></div>
+          <p>On Starknet L1, the base fee of every transaction is burned. The priority fee and a fixed block reward go to the block producer.</p>
+          <a class="l1-note-link" href="/l1">Starknet L1, explained</a>
+        </div>
       </div>
 
       <!-- GOVERNANCE -->
@@ -1980,30 +1988,30 @@ window.ADMIN_GATE=on;})();
     </div>
   </div>
 
-  <!-- STRK ON STARKNET L1 (2026-12-04): the role Eli Ben-Sasson's X Article
-       "Starknet L1: Post-Quantum Money" (3 December 2026) proposes for STRK.
-       A proposal, so a block under the tabs, not a fifth tab. The th-claim
-       data-* attributes are the audit trail only: this page loads no claim
-       registry, so nothing flags the block at its break date. Re-read the
-       article and the promised technical documents (supply rules) at the
-       testnet target, 2027-01-17. The tokenomics Distribution panel links
-       here (#strk-on-starknet-l1). -->
+  <!-- STRK ON STARKNET L1 (2026-12-04; rebuilt 2026-12-24 at the owner's
+       review): the section "One asset to secure first: STRK." from his own
+       L1 site (starknet-l1-history.vercel.app), same text, same rows, same
+       source links, in this page's palette: a large light headline, then
+       full-width hairline rows, label left, sentence plus an underlined
+       source link right (the accent orange where that site has its violet
+       gradient). Rows stack on phones, as there. Still below the four tabs
+       and not a fifth tab. The id is kept (the tokenomics Distribution panel
+       and the search index link here). The th-claim data-* attributes are
+       the audit trail of the vision paper only: re-read it and the promised
+       supply documents at the testnet target, 2027-01-17. -->
   <div class="l1-next th-claim" id="strk-on-starknet-l1" data-perishable="third-party" data-src="https://x.com/EliBenSasson/status/2128529650976473282" data-checked="2026-12-04" data-breaks="2027-01-17" data-says="STRK will be its native token and first supported asset. | Starknet L1 will be the source of truth for STRK, which will have a capped supply. | New issuance of STRK will secure the base layer and L2s on top of it. The issuance rate will decrease over time with total supply converging to a hard cap. | testnet in 45 days, mainnet in Q1 2027.">
-    <div class="l1-next-top"><span class="eyebrow">What comes next</span><span class="l1-next-chip"><span class="d" aria-hidden="true"></span>Proposed</span></div>
-    <h3>STRK, the native asset of <span class="hl">Starknet L1.</span></h3>
-    <p class="l1-next-intro">On December 3, 2026, Eli Ben-Sasson published <a href="https://x.com/EliBenSasson/status/2128529650976473282" target="_blank" rel="noopener noreferrer">the vision for Starknet L1</a>: a lean, quantum-resistant base layer that only holds and moves assets, with today’s Starknet settling to it as an L2. This is the role it gives STRK.<sup class="src-ref"><a href="#src-strk-l1-vision" title="Source: Eli Ben-Sasson, Starknet L1: Post-Quantum Money, checked 2026-12-04" aria-label="Source 6: Eli Ben-Sasson, Starknet L1: Post-Quantum Money, checked 2026-12-04">6</a></sup></p>
-    <dl class="l1-next-list">
-      <div><dt>Native asset</dt><dd>STRK will be the base layer’s native token and its first supported asset.</dd></div>
-      <div><dt>Source of truth</dt><dd>Once mainnet launches, <a class="sk-xlink" href="/l1">Starknet L1</a> becomes the source of truth for STRK.</dd></div>
-      <div><dt>Security</dt><dd>New STRK issuance secures the base layer and the L2s on top of it.</dd></div>
-      <!-- (2026-12-24) the consensus post of 22 December 2026, read that day:
-           "Starknet L1 will be secured by proof-of-work merged mining" and
-           "Miners get paid Starknet L1 block rewards in STRK, in addition to
-           their Bitcoin block rewards." A proposal, written as one. -->
-      <div data-src="https://l1.starknet.io/L1/blog/starknet-l1-consensus-and-finality" data-checked="2026-12-24"><dt>Mining</dt><dd>The proposed base layer would be secured by proof-of-work merged mining with Bitcoin: miners would earn Starknet L1 block rewards in STRK on top of their Bitcoin rewards.<sup class="src-ref"><a href="#src-strk-l1-consensus" title="Source: Starknet, Inside Starknet L1: Consensus and Finality, 22 Dec 2026, read 2026-12-24" aria-label="Source 7: Starknet, Inside Starknet L1: Consensus and Finality, 22 December 2026, read 2026-12-24">7</a></sup></dd></div>
-      <div><dt>Capped supply</dt><dd>The issuance rate decreases over time, with total supply converging to a hard cap. The paper gives no figure yet.</dd></div>
-      <div><dt>Timeline</dt><dd>Testnet targeted for mid-January 2027 (45 days after the paper), mainnet targeted for Q1 2027.</dd></div>
+    <h3 class="l1-big">One asset to secure first: STRK.</h3>
+    <dl class="l1-rows">
+      <div><dt>Native asset</dt><dd>STRK is the native token of Starknet L1 and the first asset it will hold and move. Starknet L1 becomes its source of truth. <a class="l1-src" href="https://x.com/EliBenSasson/status/2128529650976473282" target="_blank" rel="noopener noreferrer">The vision</a></dd></div>
+      <div><dt>Capped supply</dt><dd>New STRK issuance secures the base layer and the L2s on top of it. The rate decreases over time, and total supply converges to a hard cap. <a class="l1-src" href="https://x.com/EliBenSasson/status/2128529650976473282" target="_blank" rel="noopener noreferrer">The vision</a></dd></div>
+      <div data-src="https://l1.starknet.io/L1/blog/starknet-l1-consensus-and-finality" data-checked="2026-12-24"><dt>Paid to those who secure it</dt><dd>Bitcoin miners who merge-mine Starknet L1 earn their block rewards in STRK, on top of their Bitcoin rewards. <a class="l1-src" href="https://x.com/Starknet/status/2135371788347650428" target="_blank" rel="noopener noreferrer">The consensus</a></dd></div>
+      <div><dt>Fees are burned</dt><dd>On Starknet L1, the base fee of every transaction is burned. The priority fee and a fixed block reward go to the block producer. <a class="l1-src" href="https://github.com/starkware-libs/starknet-l1#readme" target="_blank" rel="noopener noreferrer">The code</a></dd></div>
+      <div><dt>Protected by design</dt><dd>Hash-based signatures, transfer delays you set and watchtowers you opt into, built to keep it safe for a hundred years. <a class="l1-src" href="https://x.com/Starknet/status/2132875684133384560" target="_blank" rel="noopener noreferrer">The design</a></dd></div>
+      <div><dt>Nothing to migrate</dt><dd>Your STRK stays STRK, and Starknet L2 keeps running. <a class="l1-src" href="https://x.com/Starknet/status/2132875684133384560" target="_blank" rel="noopener noreferrer">The design</a></dd></div>
+      <div><dt>Still powers Starknet L2</dt><dd>Gas fees, staking, the main DeFi collateral and STRK20 fees: STRK keeps doing all of it on Starknet L2. <a class="l1-src l1-src-in" href="#the-utilities">The utilities</a></dd></div>
     </dl>
+    <p class="l1-fine">Proposed design, subject to audits and governance votes. Not investment advice.</p>
+    <p class="l1-more"><a href="/l1">Starknet L1, explained</a><a href="https://starknet-l1-history.vercel.app" target="_blank" rel="noopener noreferrer">The L1 story so far</a></p>
   </div>
 </div></section>
 
@@ -2413,7 +2421,7 @@ window.ADMIN_GATE=on;})();
          data-checked="2026-08-22"
          data-says="Daily Active Users - rankings by user engagement and account creations">
       <div class="eyebrow">Active users by app</div>
-      <div class="ptitle">Who the network’s users are using<sup class="src-ref"><a href="#src-strk-aegis" title="Source: Prism by Aegis, DAU leaderboard, checked 2026-08-22" aria-label="Source 15: Prism by Aegis, DAU leaderboard, checked 2026-08-22">15</a></sup></div>
+      <div class="ptitle">Who the network’s users are using</div>
       <div class="pda-heads"><span>#</span><span>App</span><span>Active users</span><span>Users</span><span><i class="pda-wide">TX / user</i><i class="pda-narrow">TX/user</i></span></div>
       <div class="pda-rows" id="pdaRows"><div class="pda-note">Ranking unavailable.</div></div>
       <!-- The quoted definition and the scope line were rendered here until
@@ -2645,33 +2653,6 @@ window.ADMIN_GATE=on;})();
 </div></section>
 
 
-<!-- SOURCES (2026-12-24): every source this page reads, as plain links with
-     the date a person last checked each one, so a reader, a crawler or an
-     assistant can follow them without running any script. "Live" sources
-     are fetched in the browser on every visit; the date is when the endpoint
-     was last confirmed to answer. The superscript numbers point here. -->
-<section class="block src-list-block"><div class="wrap">
-  <section class="src-list" aria-labelledby="sources-strk">
-    <h2 id="sources-strk" class="src-list-h">Sources</h2>
-    <ol class="src-list-ol">
-      <li id="src-strk-cg"><span class="src-n" aria-hidden="true">1</span><span>CoinGecko: <a href="https://www.coingecko.com/en/coins/starknet" target="_blank" rel="noopener noreferrer">STRK on CoinGecko</a>. Used for price, market cap, FDV and circulating supply. Fetched live in your browser; endpoint checked <time datetime="2026-12-24">2026-12-24</time>.</span></li>
-      <li id="src-strk-endur"><span class="src-n" aria-hidden="true">2</span><span>Endur: <a href="https://dashboard.endur.fi/" target="_blank" rel="noopener noreferrer">network dashboard</a>. Used for STRK and BTC staked, and the network staking APY (read 2026-12-24 10:00 UTC for the committed figure). Fetched live in your browser; endpoint checked <time datetime="2026-12-24">2026-12-24</time>.</span></li>
-      <li id="src-strk-gov"><span class="src-n" aria-hidden="true">3</span><span>Starknet governance (Snapshot X): <a href="https://governance.starknet.io/" target="_blank" rel="noopener noreferrer">governance.starknet.io</a>. Used for the vote count and the vote list. Checked <time datetime="2026-12-24">2026-12-24</time>.</span></li>
-      <li id="src-strk-docs"><span class="src-n" aria-hidden="true">4</span><span>Starknet documentation: <a href="https://docs.starknet.io/learn/protocol/strk" target="_blank" rel="noopener noreferrer">STRK token, allocation and vesting</a>. Used for the 10B genesis supply, the allocation and the unlock schedule. Checked <time datetime="2026-09-12">2026-09-12</time>.</span></li>
-      <li id="src-strk-split"><span class="src-n" aria-hidden="true">5</span><span>Starknet: <a href="https://www.starknet.io/blog/starknet-2025-year-in-review/" target="_blank" rel="noopener noreferrer">Starknet 2025 year in review</a>. Used for the 75% STRK and 25% BTC split of staking power. Checked <time datetime="2026-08-23">2026-08-23</time>.</span></li>
-      <li id="src-strk-l1-vision"><span class="src-n" aria-hidden="true">6</span><span>Eli Ben-Sasson: <a href="https://x.com/EliBenSasson/status/2128529650976473282" target="_blank" rel="noopener noreferrer">Starknet L1: Post-Quantum Money (3 Dec 2026)</a>. Used for STRK as the proposed native asset of Starknet L1, supply and timeline. Checked <time datetime="2026-12-04">2026-12-04</time>.</span></li>
-      <li id="src-strk-l1-consensus"><span class="src-n" aria-hidden="true">7</span><span>Starknet: <a href="https://l1.starknet.io/L1/blog/starknet-l1-consensus-and-finality" target="_blank" rel="noopener noreferrer">Inside Starknet L1: Consensus and Finality (22 Dec 2026)</a>. Used for the proposed merged mining and STRK block rewards. Checked <time datetime="2026-12-24">2026-12-24</time>.</span></li>
-      <li id="src-strk-ethbeat"><span class="src-n" aria-hidden="true">8</span><span>ETHBEAT (formerly L2BEAT): <a href="https://ethbeat.org/layer2s/projects/starknet" target="_blank" rel="noopener noreferrer">Starknet on ETHBEAT</a>. Used for TVS, 30-day netflow, total transactions and TPS. Fetched live in your browser; endpoint checked <time datetime="2026-12-24">2026-12-24</time>.</span></li>
-      <li id="src-strk-llama"><span class="src-n" aria-hidden="true">9</span><span>DefiLlama: <a href="https://defillama.com/chain/starknet" target="_blank" rel="noopener noreferrer">Starknet on DefiLlama</a>, <a href="https://defillama.com/stablecoins/Starknet" target="_blank" rel="noopener noreferrer">stablecoins</a>. Used for TVL, stablecoins and chain revenue. Fetched live in your browser; endpoint checked <time datetime="2026-12-24">2026-12-24</time>.</span></li>
-      <li id="src-strk-gtp"><span class="src-n" aria-hidden="true">10</span><span>growthepie: <a href="https://www.growthepie.com/chains/starknet" target="_blank" rel="noopener noreferrer">Starknet on growthepie</a>. Used for daily and weekly users, app revenue. Fetched live in your browser; endpoint checked <time datetime="2026-12-24">2026-12-24</time>.</span></li>
-      <li id="src-strk-rpc"><span class="src-n" aria-hidden="true">11</span><span>Starknet RPC (PublicNode): <a href="https://starknet-rpc.publicnode.com" target="_blank" rel="noopener noreferrer">starknet-rpc.publicnode.com</a>. Used for block time and total blocks; the staking contract when Endur is down. Fetched live in your browser; endpoint checked <time datetime="2026-12-24">2026-12-24</time>.</span></li>
-      <li id="src-strk-voyager"><span class="src-n" aria-hidden="true">12</span><span>Voyager: <a href="https://voyager.online/analytics?page=accounts" target="_blank" rel="noopener noreferrer">account analytics</a>. Used for account contracts, from the committed seed. Checked <time datetime="2026-11-22">2026-11-22</time>.</span></li>
-      <li id="src-strk-strk20"><span class="src-n" aria-hidden="true">13</span><span>STRK20 dashboard: <a href="https://strk20.starknet.io/dashboard" target="_blank" rel="noopener noreferrer">strk20.starknet.io/dashboard</a>. Used for every figure in the Privacy group. Fetched live in your browser; endpoint checked <time datetime="2026-12-24">2026-12-24</time>.</span></li>
-      <li id="src-strk-npm"><span class="src-n" aria-hidden="true">14</span><span>npm registry: <a href="https://www.npmjs.com/package/starkzap" target="_blank" rel="noopener noreferrer">starkzap</a>. Used for StarkZap downloads. Fetched live in your browser; endpoint checked <time datetime="2026-12-24">2026-12-24</time>.</span></li>
-      <li id="src-strk-aegis"><span class="src-n" aria-hidden="true">15</span><span>Prism by Aegis: <a href="https://aegis-starknet-dashboard.vercel.app/leaderboard/dau-leaderboard" target="_blank" rel="noopener noreferrer">DAU leaderboard</a>. Used for active users by app, from a committed seed (its own read date prints under the ranking). Page and definition checked <time datetime="2026-08-22">2026-08-22</time>.</span></li>
-    </ol>
-  </section>
-</div></section>
 </main>
 
 <footer class="vc-footer">
