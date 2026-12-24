@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Starknet L1 Explained: Design, Merged Mining, Timeline, STRK</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="canonical" href="https://starknetthesis.io/l1">
+  <link rel="alternate" type="text/markdown" href="/l1.md" title="Markdown copy of this page">
+  <meta property="og:title" content="Starknet L1 Explained: Design, Merged Mining, Timeline, STRK">
+  <meta property="og:description" content="Starknet L1 is a proposed post-quantum base layer for Starknet, merge-mined with Bitcoin, with STRK as native asset. Not live yet: testnet targeted Jan 2027.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://starknetthesis.io/l1">
+  <meta property="og:site_name" content="Starknet Thesis">
+  <meta property="og:image" content="https://starknetthesis.io/assets/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Starknet L1 Explained: Design, Merged Mining, Timeline, STRK">
+  <meta name="twitter:description" content="Starknet L1 is a proposed post-quantum base layer for Starknet, merge-mined with Bitcoin, with STRK as native asset. Not live yet: testnet targeted Jan 2027.">
+  <meta name="twitter:image" content="https://starknetthesis.io/assets/og-default.png">
+<meta name="description" content="Starknet L1 is a proposed post-quantum base layer for Starknet, merge-mined with Bitcoin, with STRK as native asset. Not live yet: testnet targeted Jan 2027.">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="45f11859-9fc2-49ae-a59e-4826e0f1e174"></script>
+<link rel="preload" href="/fonts/GeneralSans-Light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-mono-v23-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/vesper-chrome.css?v=20261224">
+<link rel="stylesheet" href="css/eco-stage.css">
+<link rel="stylesheet" href="css/privacy-fx.css">
+<link rel="stylesheet" href="css/stride.css">
+<link rel="stylesheet" href="css/styles.css?v=20260817a">
+<link rel="stylesheet" href="css/glass-cards.css">
+<link rel="stylesheet" href="css/glass-chips.css">
+<script defer src="js/search.js"></script>
+<style>
+  /* ===== /l1 (2026-12-24): a calm text page on the /about shell. Same
+     header, footer, fonts and shared sheets; no WebGL scene, no backdrop.
+     One reading column, plus a facts strip, two tables and a timeline. ===== */
+  body.page-l1 { --accent: #c53400; --accent-rgb: 197, 52, 0; --accent-dim: #a02a00; --bg-glow: rgba(197, 52, 0, 0.10);
+    --accent-text: #e8501a; --l1-hair: var(--border, #262626); --l1-muted: rgba(250, 250, 250, .56); --l1-amber: #f2b441; }
+  .abt-wrap { width: calc(100% - 48px); max-width: 760px; margin: 0 auto; padding: clamp(72px, 9vw, 136px) 0 clamp(88px, 9vw, 144px); }
+  .abt-kicker { margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .2em;
+    text-transform: uppercase; color: var(--accent-text); }
+  .abt-wrap h1.abt-title { margin: 14px 0 0; font-family: 'General Sans', sans-serif; font-weight: 300;
+    font-size: clamp(2.375rem, 4.6vw, 66px); line-height: .95; letter-spacing: normal; color: #fafafa; }
+  .abt-title em { font-style: normal; color: var(--accent); }
+  .abt-lead { margin: 28px 0 0; font-family: 'General Sans', sans-serif; font-weight: 300; font-size: clamp(17px, 1.35vw, 19px);
+    line-height: 1.65; color: rgba(250, 250, 250, .78); }
+  section.abt-sec { max-width: none; margin: 64px 0 0; padding: 32px 0 0; border-top: 1px solid var(--l1-hair); }
+  .abt-sec h2 { margin: 0 0 18px; font-family: 'General Sans', sans-serif; font-weight: 400; font-size: clamp(24px, 2.2vw, 30px);
+    line-height: 1.15; letter-spacing: -.01em; color: #fafafa; scroll-margin-top: 96px; }
+  .abt-sec h3 { margin: 28px 0 10px; font-family: 'General Sans', sans-serif; font-weight: 500; font-size: 19px;
+    line-height: 1.3; color: #fafafa; scroll-margin-top: 96px; }
+  .abt-sec p, .abt-sec li { font-family: 'General Sans', sans-serif; font-weight: 400; font-size: 16px; line-height: 1.7;
+    color: rgba(250, 250, 250, .76); }
+  .abt-sec p { margin: 0 0 14px; }
+  .abt-sec p:last-child { margin-bottom: 0; }
+  .abt-sec b { font-weight: 500; color: #fafafa; font-variant-numeric: tabular-nums; }
+  .abt-wrap a { color: #fafafa; text-decoration: underline; text-decoration-color: rgba(var(--accent-rgb), .7);
+    text-underline-offset: 3px; text-decoration-thickness: 1px; transition: color .18s, text-decoration-color .18s; }
+  .abt-wrap a:hover { color: var(--accent-text); text-decoration-color: currentColor; }
+  .abt-wrap a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  .abt-quote { margin: 0 0 14px; padding: 4px 0 4px 20px; border-left: 2px solid var(--accent); }
+  .abt-quote p { color: rgba(250, 250, 250, .86); }
+
+  /* the status strip: the quantum page's Base layer facts strip (mono
+     labels over values, hairlines between), five across, amber for what is
+     a target or still pending */
+  .l1-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 36px 0 0;
+    border-top: 1px solid var(--l1-hair); border-bottom: 1px solid var(--l1-hair); }
+  .l1-strip > div { display: flex; flex-direction: column; padding: 12px 14px 12px 0; }
+  .l1-strip > div + div { border-left: 1px solid var(--l1-hair); padding-left: 14px; }
+  .l1-strip dt { margin-bottom: 6px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 1.5;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--l1-muted); }
+  .l1-strip dd { margin: auto 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; line-height: 1.45;
+    color: #fafafa; }
+  .l1-strip dd.l1-amb { color: var(--l1-amber); }
+  .l1-chip { display: inline-flex; align-items: center; gap: 7px; margin: 22px 0 0; font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: rgba(250, 250, 250, .7);
+    border: 1px solid var(--l1-hair); border-radius: 999px; padding: 4px 10px; line-height: 1.3; }
+  .l1-chip .d { width: 6px; height: 6px; border-radius: 50%; background: var(--l1-amber); }
+
+  /* tables: hairline rows, mono column heads, the row label in white */
+  .l1-table { width: 100%; border-collapse: collapse; margin: 6px 0 18px; font-family: 'General Sans', sans-serif; }
+  .l1-table caption { text-align: left; caption-side: top; padding: 0 0 10px; font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--l1-muted); }
+  .l1-table th, .l1-table td { text-align: left; vertical-align: top; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--l1-hair);
+    font-size: 15px; line-height: 1.6; color: rgba(250, 250, 250, .76); }
+  .l1-table thead th { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--l1-muted); border-top: 1px solid var(--l1-hair); }
+  .l1-table tbody th { font-weight: 500; color: #fafafa; width: 24%; }
+  .l1-table td:last-child, .l1-table th:last-child { padding-right: 0; }
+
+  /* timeline and sources: the /about list (mono key column, hairlines) */
+  .l1-list { list-style: none; margin: 6px 0 16px; padding: 0; border-top: 1px solid var(--l1-hair); }
+  .l1-list li { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 4px 20px; padding: 14px 0;
+    border-bottom: 1px solid var(--l1-hair); }
+  .l1-list .l1-k { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase;
+    color: rgba(250, 250, 250, .56); padding-top: 4px; }
+  .l1-list .l1-k.l1-amb { color: var(--l1-amber); }
+  .l1-list .l1-src { display: block; margin-top: 2px; font-size: 14px; color: rgba(250, 250, 250, .56); }
+  .l1-list .l1-src a { color: rgba(250, 250, 250, .76); }
+  /* the colon is for the Markdown copy and screen readers; the grid column already separates */
+  .abt-colon { font-size: 0; }
+  .l1-points { margin: 6px 0 16px; padding: 0 0 0 20px; }
+  .l1-points li { margin: 0 0 10px; }
+  .l1-points li::marker { color: var(--accent-text); }
+
+  @media (max-width: 900px) {
+    .l1-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .l1-strip > div { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--l1-hair); }
+    .l1-strip > div + div { border-left: 0; padding-left: 0; }
+    .l1-strip > div:nth-child(even) { border-left: 1px solid var(--l1-hair); padding-left: 14px; }
+    .l1-strip > div:last-child { border-bottom: 0; }
+  }
+  @media (max-width: 700px) {
+    .abt-wrap { width: calc(100% - 32px); }
+    .l1-list li { grid-template-columns: minmax(0, 1fr); }
+    .l1-list .l1-k { padding-top: 0; }
+    /* each table row becomes a short card: its label, then each cell under
+       its column name */
+    .l1-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .l1-table, .l1-table caption, .l1-table tbody, .l1-table tr, .l1-table th, .l1-table td { display: block; width: auto; }
+    .l1-table tr { padding: 12px 0; border-bottom: 1px solid var(--l1-hair); }
+    .l1-table tbody tr:first-child { border-top: 1px solid var(--l1-hair); }
+    .l1-table tbody th, .l1-table td { border: 0; padding: 4px 0; }
+    .l1-table tbody th { width: auto; }
+    .l1-table td::before { content: attr(data-label); display: block; font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+      letter-spacing: .14em; text-transform: uppercase; color: var(--l1-muted); margin-bottom: 2px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .abt-wrap a { transition: none; } }
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://starknetthesis.io/#organization","name":"Starknet Thesis","url":"https://starknetthesis.io/","logo":{"@type":"ImageObject","url":"https://starknetthesis.io/apple-icon-180x180.png","width":180,"height":180},"sameAs":["https://x.com/Lyskey","https://starknetresearch.substack.com/"]},{"@type":"Person","@id":"https://starknetthesis.io/#lyskey","name":"Lyskey","url":"https://x.com/Lyskey","description":"Pseudonymous author of Starknet Thesis and of the Starknet Research Hub newsletter.","knowsAbout":["Starknet","STRK","Onchain privacy","Post-quantum cryptography","STARK proofs","Bitcoin staking"],"sameAs":["https://x.com/Lyskey","https://starknetresearch.substack.com/"]},{"@type":"WebSite","@id":"https://starknetthesis.io/#website","name":"Starknet Thesis","description":"An independent thesis on Starknet’s three differentiators: private transfers via STRK20, a post-quantum proving system, and Bitcoin staking and DeFi (BTCFi).","url":"https://starknetthesis.io/","publisher":{"@id":"https://starknetthesis.io/#organization"},"inLanguage":"en"},{"@type":"WebPage","@id":"https://starknetthesis.io/l1#webpage","url":"https://starknetthesis.io/l1","name":"Starknet L1 Explained: Design, Merged Mining, Timeline, STRK","description":"Starknet L1 is a proposed post-quantum base layer for Starknet, merge-mined with Bitcoin, with STRK as native asset. Not live yet: testnet targeted Jan 2027.","isPartOf":{"@id":"https://starknetthesis.io/#website"},"breadcrumb":{"@id":"https://starknetthesis.io/l1#breadcrumb"},"primaryImageOfPage":{"@id":"https://starknetthesis.io/l1#primaryimage"},"inLanguage":"en","datePublished":"2026-12-24","dateModified":"2026-12-24"},{"@type":"ImageObject","@id":"https://starknetthesis.io/l1#primaryimage","url":"https://starknetthesis.io/assets/og-default.png","contentUrl":"https://starknetthesis.io/assets/og-default.png","width":1200,"height":630},{"@type":"BreadcrumbList","@id":"https://starknetthesis.io/l1#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://starknetthesis.io/"},{"@type":"ListItem","position":2,"name":"Starknet L1","item":"https://starknetthesis.io/l1"}]},{"@type":"Article","@id":"https://starknetthesis.io/l1#article","headline":"Starknet L1, explained","description":"Starknet L1 is a proposed post-quantum base layer for Starknet, merge-mined with Bitcoin, with STRK as native asset. Not live yet: testnet targeted Jan 2027.","articleSection":"Starknet L1","about":{"@type":"Thing","name":"Starknet L1"},"datePublished":"2026-12-24","dateModified":"2026-12-24","author":{"@id":"https://starknetthesis.io/#lyskey"},"publisher":{"@id":"https://starknetthesis.io/#organization"},"image":{"@id":"https://starknetthesis.io/l1#primaryimage"},"isPartOf":{"@id":"https://starknetthesis.io/l1#webpage"},"mainEntityOfPage":{"@id":"https://starknetthesis.io/l1#webpage"},"inLanguage":"en"}]}</script>
+</head>
+<body class="page-l1">
+<a href="#content" class="skip-link">Skip to content</a>
+
+<!-- NAV -->
+<header class="vc-header" id="vc-header">
+  <div class="vc-in">
+    <a href="/" class="vc-logo" aria-label="Starknet Thesis, home"><svg class="vc-mark" viewBox="2.4 5.4 21.2 15.2" aria-hidden="true" focusable="false"><path d="M4 7 H22" stroke="#8b7bff" stroke-width="3.2" stroke-linecap="round"/><path d="M4 13 H17" stroke="#8b7bff" stroke-opacity="0.55" stroke-width="3.2" stroke-linecap="round"/><path d="M4 19 H12" stroke="#8b7bff" stroke-opacity="0.3" stroke-width="3.2" stroke-linecap="round"/></svg><span class="vc-word">Starknet Thesis</span></a>
+    <nav class="vc-nav" aria-label="Main"><a href="/privacy">Privacy</a><a href="/quantum">Quantum</a><a href="/btcfi">BTCFi</a><a href="/strk">STRK</a><a href="/ecosystem">Ecosystem</a><a href="/digest">Digest</a></nav>
+    <div class="vc-right">
+      <div class="vc-social">
+      <a href="https://discord.gg/starknet-community" target="_blank" rel="noopener" aria-label="Starknet Discord"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.51 13.8 13.8 0 0 0-.64 1.28 18.3 18.3 0 0 0-5.5 0 12.6 12.6 0 0 0-.64-1.28c-1.71.29-3.37.8-4.93 1.51A20.3 20.3 0 0 0 .1 18.06a19.9 19.9 0 0 0 6.07 3.06c.49-.66.93-1.37 1.3-2.11a12.9 12.9 0 0 1-2.05-.98c.17-.12.34-.25.5-.38a14.2 14.2 0 0 0 12.16 0c.16.13.33.26.5.38-.65.39-1.34.72-2.05.98.37.74.81 1.45 1.3 2.11a19.8 19.8 0 0 0 6.07-3.06A20.2 20.2 0 0 0 20.32 4.37ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42 2.19 1.09 2.16 2.42c0 1.34-.95 2.42-2.16 2.42Zm7.96 0c-1.18 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42 2.19 1.09 2.16 2.42c0 1.34-.95 2.42-2.16 2.42Z"/></svg></a>
+      <a href="https://x.com/Lyskey" target="_blank" rel="noopener" aria-label="Lyskey on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/></svg></a>
+      <a href="https://t.me/starknet_ecosystem" target="_blank" rel="noopener" aria-label="Starknet ecosystem Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 3.6a1.5 1.5 0 0 0-1.53-.26L2.7 10.34c-.9.35-.88 1.63.03 1.95l4.63 1.63 1.79 5.63c.27.86 1.37 1.1 1.98.44l2.58-2.83 4.66 3.42c.72.53 1.75.13 1.93-.75l2.16-14.6a1.5 1.5 0 0 0-.52-1.63ZM9.16 13.94l9.28-6.86c.31-.23.66.19.39.46l-7.5 7.42c-.24.24-.4.55-.45.89l-.35 2.42-1.37-4.33Z"/></svg></a>
+      </div>
+      <a href="https://starknetresearch.substack.com" target="_blank" rel="noopener" class="vc-cta dg-glass dg-glass--primary" data-umami-event="cta-subscribe">Subscribe</a>
+      <button type="button" class="vc-burger" aria-label="Open menu" aria-expanded="false" aria-controls="vc-mobile" onclick="var h=this.closest('header');var o=h.classList.toggle('open');this.setAttribute('aria-expanded',o);this.setAttribute('aria-label',o?'Close menu':'Open menu')"><span></span><span></span></button>
+    </div>
+    <nav class="vc-mobile" id="vc-mobile" aria-label="Main"><a href="/privacy">Privacy</a><a href="/quantum">Quantum</a><a href="/btcfi">BTCFi</a><a href="/strk">STRK</a><a href="/ecosystem">Ecosystem</a><a href="/digest">Digest</a><div class="vc-social">
+      <a href="https://discord.gg/starknet-community" target="_blank" rel="noopener" aria-label="Starknet Discord"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.51 13.8 13.8 0 0 0-.64 1.28 18.3 18.3 0 0 0-5.5 0 12.6 12.6 0 0 0-.64-1.28c-1.71.29-3.37.8-4.93 1.51A20.3 20.3 0 0 0 .1 18.06a19.9 19.9 0 0 0 6.07 3.06c.49-.66.93-1.37 1.3-2.11a12.9 12.9 0 0 1-2.05-.98c.17-.12.34-.25.5-.38a14.2 14.2 0 0 0 12.16 0c.16.13.33.26.5.38-.65.39-1.34.72-2.05.98.37.74.81 1.45 1.3 2.11a19.8 19.8 0 0 0 6.07-3.06A20.2 20.2 0 0 0 20.32 4.37ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42 2.19 1.09 2.16 2.42c0 1.34-.95 2.42-2.16 2.42Zm7.96 0c-1.18 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42 2.19 1.09 2.16 2.42c0 1.34-.95 2.42-2.16 2.42Z"/></svg></a>
+      <a href="https://x.com/Lyskey" target="_blank" rel="noopener" aria-label="Lyskey on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/></svg></a>
+      <a href="https://t.me/starknet_ecosystem" target="_blank" rel="noopener" aria-label="Starknet ecosystem Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 3.6a1.5 1.5 0 0 0-1.53-.26L2.7 10.34c-.9.35-.88 1.63.03 1.95l4.63 1.63 1.79 5.63c.27.86 1.37 1.1 1.98.44l2.58-2.83 4.66 3.42c.72.53 1.75.13 1.93-.75l2.16-14.6a1.5 1.5 0 0 0-.52-1.63ZM9.16 13.94l9.28-6.86c.31-.23.66.19.39.46l-7.5 7.42c-.24.24-.4.55-.45.89l-.35 2.42-1.37-4.33Z"/></svg></a>
+    </div><a href="https://starknetresearch.substack.com" target="_blank" rel="noopener" class="vc-cta">Subscribe</a></nav>
+  </div>
+  <script>(function(){var p=location.pathname.replace(/\.html$/,'').replace(/\/$/,'')||'/';document.querySelectorAll('#vc-header .vc-nav a, #vc-header .vc-mobile a:not(.vc-cta)').forEach(function(a){if(a.getAttribute('href')===p){a.classList.add('active');a.setAttribute('aria-current','page');}});})();</script>
+</header>
+
+<!-- /l1 (2026-12-24). Every fact on this page comes from five sources, each
+     read on 2026-12-24 and listed at the end: Starknet's L1 site (the vision
+     paper), its two "Inside Starknet L1" articles, the node repository's
+     README, and Lyskey's own "Starknet 2026, The Year of Reinvention"
+     (sections I.2 and I.3). The dated targets match /quantum#base-layer,
+     the L1 block on /strk and "Secured by Bitcoin, twice." on /btcfi.
+     Everything about the L1 is a proposal or a development-network
+     preview: written "would", "proposed", "targeted". Re-read at the
+     testnet target (mid-January 2027). -->
+<main id="main">
+<div class="abt-wrap" id="content" tabindex="-1">
+  <p class="abt-kicker">Starknet L1</p>
+  <h1 id="starknet-l1-explained" class="abt-title">Starknet L1, <em>explained</em></h1>
+  <!-- PAGE-META:START --><p class="pg-meta">By <a href="/about">Lyskey</a> <span aria-hidden="true">·</span> Updated <time datetime="2026-12-24">24 December 2026</time></p><!-- PAGE-META:END -->
+  <p class="abt-lead" data-src="https://l1.starknet.io/" data-src-also="https://l1.starknet.io/L1/blog/starknet-l1-consensus-and-finality https://github.com/starkware-libs/starknet-l1 https://starknetresearch.substack.com/p/starknet-2026-the-year-of-reinvention" data-checked="2026-12-24">Starknet L1 is a proposed base layer for Starknet: its own settlement and data availability instead of Ethereum’s, post-quantum by design, with STRK as its native asset, and secured by proof of work through merged mining with Bitcoin. It is not live. The node code is public and runs on development networks, the public testnet is targeted for mid-January 2027, mainnet for the first quarter of 2027, and the final vote is still pending.</p>
+  <p class="l1-chip"><span class="d" aria-hidden="true"></span>Proposed, not live</p>
+  <dl class="l1-strip" aria-label="Status of Starknet L1">
+    <div><dt>Proposed</dt><dd>3 Dec 2026</dd></div>
+    <div><dt>Code public</dt><dd>9 Dec 2026</dd></div>
+    <div><dt>Public testnet</dt><dd class="l1-amb">Targeted mid-January 2027</dd></div>
+    <div><dt>Mainnet</dt><dd class="l1-amb">Targeted Q1 2027</dd></div>
+    <div><dt>Final vote</dt><dd class="l1-amb">Pending</dd></div>
+  </dl>
+
+  <section class="abt-sec" aria-labelledby="why-its-own-l1">
+    <h2 id="why-its-own-l1">Why does Starknet want its own L1?</h2>
+    <p>Starknet’s proofs are hash-based, post-quantum by design, and its accounts can switch to post-quantum signatures in one transaction (<a href="/quantum#is-starknet-quantum-resistant">where that stands</a>). The limit sits underneath. As long as Starknet settles on Ethereum, its bridge and its data availability follow Ethereum’s post-quantum schedule. The quantum page tracks both surfaces, the bridge’s secp syscalls and the KZG commitments behind blob data, in its <a href="/quantum#base-layer">Base layer row</a>.</p>
+    <p>Starknet’s vision paper puts it in one line:</p>
+    <blockquote class="abt-quote" data-src="https://l1.starknet.io/" data-checked="2026-12-24"><p>“Starknet can strengthen its own wallets, but the cryptography securing final settlement changes on Ethereum’s timetable.”</p></blockquote>
+    <p data-src="https://starknetresearch.substack.com/p/starknet-2026-the-year-of-reinvention" data-checked="2026-12-24">A settlement layer of its own would let Starknet change that cryptography on its own schedule. The case goes past quantum computers. As I wrote in <a href="https://starknetresearch.substack.com/p/starknet-2026-the-year-of-reinvention" target="_blank" rel="noopener">my 2026 recap</a>: “Being quantum-resistant is not enough. We also need to be cryptographically agile.” No one knows which cryptographic assumption AI weakens next, and Starknet wants to be able to respond without waiting for another network.</p>
+  </section>
+
+  <section class="abt-sec" aria-labelledby="what-changes">
+    <h2 id="what-changes">What changes, and what stays the same?</h2>
+    <p data-src="https://starknetresearch.substack.com/p/starknet-2026-the-year-of-reinvention" data-src-also="https://l1.starknet.io/ https://l1.starknet.io/L1/blog/starknet-l1-design-principles" data-checked="2026-12-24">For users and builders, the change would happen underneath the apps. In the design article’s words: “Your STRK stays STRK, and Starknet L2 keeps running.”</p>
+    <table class="l1-table">
+      <caption>Starknet today and under the L1 proposal</caption>
+      <thead><tr><th scope="col">Area</th><th scope="col">Today</th><th scope="col">Under the proposal</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Users and apps</th><td data-label="Today">Apps run on Starknet, which settles on Ethereum.</td><td data-label="Under the proposal">Apps would keep running on Starknet L2. How assets would move between the two layers is not public yet.</td></tr>
+        <tr><th scope="row">Settlement and data availability</th><td data-label="Today">Ethereum.</td><td data-label="Under the proposal">Starknet L1, with STARK proofs letting L1 verify what ran on L2. L2 settlement on L1 is targeted shortly after the public testnet.</td></tr>
+        <tr><th scope="row">STRK</th><td data-label="Today">The native asset of Starknet: gas and privacy fees, staking, governance.</td><td data-label="Under the proposal">The native asset of both layers. At L1 mainnet, L1 would become the source of truth for STRK ownership.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="abt-sec" aria-labelledby="design">
+    <h2 id="design">How is Starknet L1 designed?</h2>
+    <p data-src="https://l1.starknet.io/L1/blog/starknet-l1-design-principles" data-checked="2026-12-24">Starknet set out four principles in <a href="https://l1.starknet.io/L1/blog/starknet-l1-design-principles" target="_blank" rel="noopener noreferrer">“Inside Starknet L1: Four design principles to keep your money safe”</a>: simplicity, deliberation, agility and vigilance. Each one comes with a concrete mechanism.</p>
+    <h3 id="simplicity">Simplicity: one asset, no smart contracts</h3>
+    <p data-src="https://l1.starknet.io/L1/blog/starknet-l1-design-principles" data-src-also="https://github.com/starkware-libs/starknet-l1" data-checked="2026-12-24">At launch the base layer would hold and move one asset, STRK, through a small, fixed set of actions: transfers, and the settings that secure an account. It would run no smart contracts; applications stay on Starknet L2. Other assets, including real-world assets, may follow. Less code leaves less to attack and less to audit, and the cryptography is kept to one family: hash-based signatures, hashing and proofs.</p>
+    <h3 id="deliberation">Deliberation: a waiting period you set</h3>
+    <p data-src="https://l1.starknet.io/L1/blog/starknet-l1-design-principles" data-checked="2026-12-24">Each account would choose how long its outgoing transfers wait before they leave. Wallets would suggest a default, and the delay can be set to zero. Pending transfers are public, and so are requests to change an account’s security settings. Shortening the delay has to wait too, so a thief holding a stolen key cannot switch the protection off and drain the account at once. A guardian, such as a second factor, could co-sign transfers and help recover the account.</p>
+    <h3 id="agility">Agility: backup keys on different schemes</h3>
+    <p data-src="https://l1.starknet.io/L1/blog/starknet-l1-design-principles" data-checked="2026-12-24">Starknet L1 would launch with several hash-based signature schemes, and each signer in an account could hold two public keys built on different hash functions. If one scheme breaks, the protocol treats it as weaker, and accounts with a safe backup stop accepting it: they keep working, with the same configuration, on the stronger scheme. New schemes can be added as cryptography moves.</p>
+    <h3 id="vigilance">Vigilance: watchtowers that can delay, not spend</h3>
+    <p data-src="https://l1.starknet.io/L1/blog/starknet-l1-design-principles" data-src-also="https://github.com/starkware-libs/starknet-l1" data-checked="2026-12-24">An account could opt into a watchtower run by a security team it trusts. When the watchtower raises an alert, the network extends the delay on that account’s transfers, in stages, up to a fixed maximum (two weeks is the current suggestion). A watchtower cannot spend and has no other control over the account: the worst a false alarm can do is hold a payment until that maximum.</p>
+  </section>
+
+  <section class="abt-sec" aria-labelledby="merged-mining">
+    <h2 id="merged-mining">How is it secured? Proof of work and merged mining</h2>
+    <p data-src="https://l1.starknet.io/L1/blog/starknet-l1-consensus-and-finality" data-checked="2026-12-24">The second article, <a href="https://l1.starknet.io/L1/blog/starknet-l1-consensus-and-finality" target="_blank" rel="noopener noreferrer">“Inside Starknet L1: Consensus and Finality”</a> (22 December 2026), proposes proof of work, merged-mined with Bitcoin, plus a finality rule. Starknet calls it “the current proposal” and invites a non-binding vote on this direction on its governance forum.</p>
+    <h3 id="what-is-merged-mining">What is merged mining?</h3>
+    <p data-src="https://l1.starknet.io/L1/blog/starknet-l1-consensus-and-finality" data-checked="2026-12-24">Merged mining lets a miner work on two chains with the same work. Every hash a Bitcoin miner computes would count toward Bitcoin and Starknet L1 at the same time: same hardware, no extra energy. Starknet L1 has its own difficulty target, so it can produce blocks more often than Bitcoin, and miners would earn Starknet L1 block rewards in STRK on top of their Bitcoin rewards.</p>
+    <h3 id="why-proof-of-work">Why proof of work, and why Bitcoin’s miners?</h3>
+    <p data-src="https://l1.starknet.io/L1/blog/starknet-l1-consensus-and-finality" data-checked="2026-12-24">Proof of work keeps nodes simple: they check that each block carries enough work and follow the chain with the most of it. Proof of stake needs an onchain validator set, slashing rules and rounds of voting, and each rule adds complexity and attack surface. A new proof-of-work chain has one weakness: while its total hashrate is small, it is cheap to overpower. Merged mining is the proposed answer to that bootstrapping problem. Once a large enough share of Bitcoin’s miners mine Starknet L1, an attacker would need hashrate on that same scale.</p>
+    <h3 id="independent-of-bitcoin">Does it depend on Bitcoin?</h3>
+    <p data-src="https://l1.starknet.io/L1/blog/starknet-l1-consensus-and-finality" data-checked="2026-12-24">No. Starknet L1 would benefit from Bitcoin miners’ hashpower without depending on the Bitcoin network: its nodes verify their own blocks and follow their own chain, as a separate, independent network. It would not settle on Bitcoin. The Bitcoin page sets this next to BTC staking, the other way Bitcoin helps secure Starknet: <a href="/btcfi#secured-by-bitcoin-twice">Secured by Bitcoin, twice</a>.</p>
+    <h3 id="finality">Finality: what an attacker can pause, and what it cannot undo</h3>
+    <p data-src="https://l1.starknet.io/L1/blog/starknet-l1-consensus-and-finality" data-checked="2026-12-24">In plain proof of work, an attacker with enough hashrate can build a longer chain and rewrite recent history, a reorg. Since Starknet L2 would settle on L1, a long reorg could undo L2 blocks too. The proposed rule: about an hour after a node first sees a block, it opens a window of a few minutes. If no competing chain with more work arrives in that window, the node marks the block final and never builds on a chain that leaves it out.</p>
+    <p data-src="https://l1.starknet.io/L1/blog/starknet-l1-consensus-and-finality" data-checked="2026-12-24">The tradeoff is explicit: an attacker with enough hashrate could pause finality, but could not undo blocks already finalized. Starknet says it used Lean to formally prove that, as long as nodes stay connected, no two honest nodes finalize competing blocks at the same height.</p>
+  </section>
+
+  <section class="abt-sec" aria-labelledby="post-quantum">
+    <h2 id="post-quantum">What is post-quantum about it?</h2>
+    <p data-src="https://github.com/starkware-libs/starknet-l1" data-src-also="https://l1.starknet.io/ https://l1.starknet.io/L1/blog/starknet-l1-design-principles" data-checked="2026-12-24">Every cryptographic piece of the base layer would be hash-based. In the repository’s words, its “signatures, hash and proofs are all hash-based: SLH-DSA signatures, a post-quantum hash and STARK proofs.” The code already implements four hash-based signature schemes, and the final choice is still open. Hash-based signatures rest only on a secure hash function, while other schemes also assume a hard mathematical problem, and they avoid the math that a quantum computer breaks in the elliptic-curve signatures Bitcoin and Ethereum use.</p>
+    <p data-src="https://github.com/starkware-libs/starknet-l1" data-checked="2026-12-24">STARK proofs also keep the chain light. Nodes check signatures as transactions arrive, then STARK proofs cover the signatures of whole ranges of blocks, so a node that joins later verifies the proofs instead of downloading the signatures. Why post-quantum matters now, and how far the rest of Starknet has migrated, is on the <a href="/quantum">quantum page</a>.</p>
+  </section>
+
+  <section class="abt-sec" aria-labelledby="what-it-means-for-strk">
+    <h2 id="what-it-means-for-strk">What does it mean for STRK?</h2>
+    <p data-src="https://starknetresearch.substack.com/p/starknet-2026-the-year-of-reinvention" data-checked="2026-12-24">These are the elements public so far, and every one is a proposal. More details, including the supply rules, are due “in the coming weeks”.</p>
+    <ul class="l1-points">
+      <li data-src="https://l1.starknet.io/" data-checked="2026-12-24"><b>Native asset.</b> STRK would be the native asset of Starknet L1 and the first asset it secures, as it already is the native asset of Starknet L2. At L1 mainnet, the new chain would become the source of truth for STRK ownership.</li>
+      <li data-src="https://l1.starknet.io/L1/blog/starknet-l1-consensus-and-finality" data-checked="2026-12-24"><b>Mining rewards.</b> Miners would earn Starknet L1 block rewards in STRK.</li>
+      <li data-src="https://l1.starknet.io/" data-src-also="https://starknetresearch.substack.com/p/starknet-2026-the-year-of-reinvention" data-checked="2026-12-24"><b>New issuance.</b> A redesigned issuance model: new STRK issuance would secure the base layer and the L2s built on it, at a rate that decreases over time, with total supply converging to a proposed hard cap. No figure for the cap is public yet.</li>
+      <li data-src="https://starknetresearch.substack.com/p/starknet-2026-the-year-of-reinvention" data-src-also="https://github.com/starkware-libs/starknet-l1" data-checked="2026-12-24"><b>Base fee burning.</b> The base fee paid for each transaction would be permanently removed from circulation. The development network already burns it.</li>
+      <li data-src="https://l1.starknet.io/L1/blog/starknet-l1-design-principles" data-src-also="https://github.com/starkware-libs/starknet-l1" data-checked="2026-12-24"><b>Not public yet.</b> How STRK would move between L2 and L1: a later post is due to explain it, and the STRK bridge is not started in the code.</li>
+    </ul>
+    <p>Today’s supply, unlocks and staking are on the <a href="/strk#strk-on-starknet-l1">STRK page</a>.</p>
+  </section>
+
+  <section class="abt-sec" aria-labelledby="built-today">
+    <h2 id="built-today">What is built today, and what is not?</h2>
+    <p data-src="https://github.com/starkware-libs/starknet-l1" data-checked="2026-12-24">From the <a href="https://github.com/starkware-libs/starknet-l1" target="_blank" rel="noopener noreferrer">repository’s README</a>, read on 24 December 2026. It calls itself a working repository: the code has not been audited and runs only on development networks, where a network already runs end to end. Starknet’s design article calls the release “an unaudited research preview”.</p>
+    <table class="l1-table">
+      <caption>Starknet L1 node code, as of 24 December 2026</caption>
+      <thead><tr><th scope="col">Area</th><th scope="col">Built</th><th scope="col">Not yet</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Consensus</th><td data-label="Built">A proof-of-work chain with difficulty adjustment. Blocks carry a Bitcoin-format header and coinbase and are checked as merge-mined (AuxPoW).</td><td data-label="Not yet">Real mining pools: the miner uses a simulated Bitcoin job. A limit on how deep a reorg can go, still an open question.</td></tr>
+        <tr><th scope="row">Networking</th><td data-label="Built">Transaction and block relay, header sync, a transaction pool.</td><td data-label="Not yet">Peer discovery and session authentication.</td></tr>
+        <tr><th scope="row">Transactions and fees</th><td data-label="Built">Transfers from one account to many. The base fee is burned, the priority fee goes to the block producer, plus a fixed block reward.</td><td data-label="Not yet">Open fee questions, such as a maximum fee.</td></tr>
+        <tr><th scope="row">Signatures</th><td data-label="Built">Four hash-based schemes: SLH-DSA-SHA2 and SLH-BLAKE2s, each at two parameter sets.</td><td data-label="Not yet">The final choice of scheme.</td></tr>
+        <tr><th scope="row">Accounts</th><td data-label="Built">Owner and guardian thresholds, delayed transfers, policy replacement, guardian recovery, watcher alerts and cancellation.</td><td data-label="Not yet">Proof coverage for larger signer lists and more schemes.</td></tr>
+        <tr><th scope="row">Authorization proofs</th><td data-label="Built">Recursive STARK proofs that a range of blocks is correctly signed, a prover that follows the chain, and fast sync from its checkpoints.</td><td data-label="Not yet">Proofs of state.</td></tr>
+        <tr><th scope="row">STRK bridge</th><td data-label="Built">Nothing yet.</td><td data-label="Not yet">Not started.</td></tr>
+        <tr><th scope="row">Operations</th><td data-label="Built">On-disk storage, devnet scripts, deployment manifests, metrics and a monitoring dashboard.</td><td data-label="Not yet">A user wallet and a block explorer.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="abt-sec" aria-labelledby="timeline">
+    <h2 id="timeline">Timeline</h2>
+    <ol class="l1-list">
+      <li><span class="l1-k"><time datetime="2026-10-08">8 Oct 2026</time><span class="abt-colon">: </span></span><span>Eli Ben-Sasson asks the community whether Starknet should build its own settlement layer to speed up its move to post-quantum security.<span class="l1-src">Source: <a href="https://starknetresearch.substack.com/p/starknet-2026-the-year-of-reinvention" target="_blank" rel="noopener">The Year of Reinvention</a>, section I.3</span></span></li>
+      <li><span class="l1-k"><time datetime="2026-10-22">22 Oct 2026</time><span class="abt-colon">: </span></span><span>The poll closes: 93.52% of the voting power cast supports exploring the idea. It was non-binding.<span class="l1-src">Source: <a href="https://starknetresearch.substack.com/p/starknet-2026-the-year-of-reinvention" target="_blank" rel="noopener">The Year of Reinvention</a>, section I.3 · poll details on <a href="/quantum#base-layer">/quantum</a></span></span></li>
+      <li><span class="l1-k"><time datetime="2026-12-03">3 Dec 2026</time><span class="abt-colon">: </span></span><span>Ben-Sasson shares the vision for Starknet L1. The vision paper is on Starknet’s L1 site.<span class="l1-src">Sources: <a href="https://starknetresearch.substack.com/p/starknet-2026-the-year-of-reinvention" target="_blank" rel="noopener">The Year of Reinvention</a> · <a href="https://l1.starknet.io/" target="_blank" rel="noopener noreferrer">l1.starknet.io</a></span></span></li>
+      <li><span class="l1-k"><time datetime="2026-12-09">9 Dec 2026</time><span class="abt-colon">: </span></span><span>The node code goes public on GitHub.<span class="l1-src">Sources: <a href="https://github.com/starkware-libs/starknet-l1" target="_blank" rel="noopener noreferrer">starkware-libs/starknet-l1</a> · <a href="https://l1.starknet.io/L1/blog/starknet-l1-design-principles" target="_blank" rel="noopener noreferrer">design principles article</a></span></span></li>
+      <li><span class="l1-k"><time datetime="2026-12-15">15 Dec 2026</time><span class="abt-colon">: </span></span><span>Starknet publishes the four design principles.<span class="l1-src">Source: <a href="https://l1.starknet.io/L1/blog/starknet-l1-design-principles" target="_blank" rel="noopener noreferrer">Inside Starknet L1: Four design principles</a></span></span></li>
+      <li><span class="l1-k"><time datetime="2026-12-22">22 Dec 2026</time><span class="abt-colon">: </span></span><span>Starknet publishes its consensus and finality design: proof of work, merged mining with Bitcoin, a finality rule.<span class="l1-src">Source: <a href="https://l1.starknet.io/L1/blog/starknet-l1-consensus-and-finality" target="_blank" rel="noopener noreferrer">Inside Starknet L1: Consensus and Finality</a></span></span></li>
+      <li><span class="l1-k l1-amb">Mid-Jan 2027<span class="abt-colon">: </span></span><span>Target for the public testnet. The vision paper aimed for it within 45 days of 3 December; on 9 December Starknet put it about 40 days away.<span class="l1-src">Sources: <a href="https://l1.starknet.io/" target="_blank" rel="noopener noreferrer">l1.starknet.io</a> · dates on <a href="/quantum#base-layer">/quantum</a></span></span></li>
+      <li><span class="l1-k l1-amb">Q1 2027<span class="abt-colon">: </span></span><span>Target for mainnet, after the governance votes on the decisions mainnet needs.<span class="l1-src">Source: <a href="https://l1.starknet.io/" target="_blank" rel="noopener noreferrer">l1.starknet.io</a></span></span></li>
+    </ol>
+  </section>
+
+  <section class="abt-sec" aria-labelledby="sources">
+    <h2 id="sources">Sources</h2>
+    <p>Each source was read on 24 December 2026. Nothing else was used.</p>
+    <ol class="l1-points">
+      <li>Starknet, the Starknet L1 vision paper, <a href="https://l1.starknet.io/" target="_blank" rel="noopener noreferrer">“Starknet L1: Post-Quantum, AI-Ready”</a> on l1.starknet.io. Read <time datetime="2026-12-24">24 December 2026</time>.</li>
+      <li>Starknet, <a href="https://l1.starknet.io/L1/blog/starknet-l1-design-principles" target="_blank" rel="noopener noreferrer">“Inside Starknet L1: Four design principles to keep your money safe”</a>, announced 15 December 2026 (the article page itself shows 1 December 2026). Read <time datetime="2026-12-24">24 December 2026</time>.</li>
+      <li>Starknet, <a href="https://l1.starknet.io/L1/blog/starknet-l1-consensus-and-finality" target="_blank" rel="noopener noreferrer">“Inside Starknet L1: Consensus and Finality”</a>, 22 December 2026. Read <time datetime="2026-12-24">24 December 2026</time>.</li>
+      <li>StarkWare, <a href="https://github.com/starkware-libs/starknet-l1" target="_blank" rel="noopener noreferrer">starkware-libs/starknet-l1</a> on GitHub, its README, public since 9 December 2026. Read <time datetime="2026-12-24">24 December 2026</time>.</li>
+      <li>Lyskey, <a href="https://starknetresearch.substack.com/p/starknet-2026-the-year-of-reinvention" target="_blank" rel="noopener">“Starknet 2026, The Year of Reinvention”</a>, Starknet Research Hub, 21 December 2026, sections I.2 and I.3. Read <time datetime="2026-12-24">24 December 2026</time>.</li>
+    </ol>
+    <p>Short answers to other Starknet questions are on <a href="/answers">Starknet questions, answered</a>.</p>
+  </section>
+</div>
+</main>
+
+<footer class="vc-footer">
+<div class="vc-cta-band">
+  <div class="vc-cta-in">
+    <div class="vc-cta-say">
+      <p class="vc-kicker">Starknet Thesis</p>
+      <h2 class="vc-title">Three forces,<br>one chain,<br>one ticker.</h2>
+    </div>
+    <form class="vc-sub" action="https://starknetresearch.substack.com/subscribe" method="get" target="_blank" rel="noopener" data-umami-event="footer-subscribe">
+      <label class="vc-sub-field">
+        <span class="vc-sub-label">Get the thesis in your inbox</span>
+        <input type="email" name="email" placeholder="you@domain.com" aria-label="Email" required>
+      </label>
+      <div class="vc-acts">
+        <button type="submit" class="vc-btn vc-btn-dark dg-glass dg-glass--primary">Subscribe <i aria-hidden="true"></i></button>
+        <a class="vc-btn vc-btn-light" href="/">Read the thesis <i aria-hidden="true"></i></a>
+      </div>
+    </form>
+  </div>
+</div>
+  <div class="vc-cols">
+    <nav class="vc-links dgf-grid" aria-label="Footer">
+      <div class="vc-col"><h3>Thesis</h3><ul><li><a href="/privacy">Privacy</a></li><li><a href="/quantum">Quantum</a></li><li><a href="/btcfi">BTCFi</a></li><li><a href="/strk">STRK</a></li><li><a href="/about">About</a></li><li><a href="/l1">Starknet L1</a></li><li><a href="/answers">Answers</a></li></ul></div>
+      <div class="vc-col"><h3>Signals</h3><ul><li><a href="/ecosystem">Ecosystem</a></li><li><a href="/digest">Digest</a></li></ul></div>
+      <div class="vc-col"><h3>Follow</h3><ul><li><a href="https://starknetresearch.substack.com" target="_blank" rel="noopener">Newsletter</a></li><li><a href="https://x.com/Lyskey" target="_blank" rel="noopener">X / Twitter</a></li></ul></div>
+    </nav>
+  </div>
+  <div class="vc-rule"></div>
+  <div class="vc-base dgf-grid">
+    <div class="vc-brand">
+      <img src="/assets/hero/logo.svg" alt="Starknet Thesis" width="200" height="26">
+      <p>The independent thesis on how Starknet makes crypto private, quantum-resistant and productive.</p>
+    </div>
+    <p class="vc-legal">Website made for educational purposes only. This is not financial advice. Always DYOR. A personal project, not affiliated with or endorsed by StarkWare. All views expressed here are my own.</p>
+  </div>
+  <div class="dgf-foot">
+    <div class="dgf-bar dgf-grid">
+      <span>© 2026 · Made by <a href="https://x.com/Lyskey" target="_blank" rel="noopener">Lyskey</a></span>
+      <a class="dgf-status" href="https://status.starknet.io/" target="_blank" rel="noopener noreferrer"><span class="status"><span class="dot" aria-hidden="true"></span> All systems operational</span></a>
+    </div>
+  </div>
+  <nav class="vc-agents" aria-label="For AI agents">
+    <span class="vc-agents-k">For AI agents</span>
+    <a href="/llms.txt">llms.txt</a>
+    <a href="/l1.md" type="text/markdown">Markdown copy of this page</a>
+    <a href="/thesis.json" type="application/json">Site as JSON</a>
+  </nav>
+</footer>
+
+<style id="accent-text">
+/* small orange text at the lighter text orange, as on every page (2026-11-20) */
+html header.vc-header nav.vc-nav a.active{color:var(--accent-text)}
+html .status{color:var(--accent-text)}
+</style>
+<script id="menu-escape">
+/* (2026-11-20) Escape closes the phone menu and hands focus back to its button */
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Escape')return;
+  var h=document.querySelector('header.vc-header.open');if(!h)return;
+  var b=h.querySelector('.vc-burger');h.classList.remove('open');
+  if(b){b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open menu');b.focus();}
+});
+</script>
+</body>
+</html>

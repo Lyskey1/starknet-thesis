@@ -120,7 +120,7 @@ export const homeProblems: ProblemsCopy = {
         "breaks it. While most chains will have to migrate everything, Starknet has already done " +
         "most of the work: its proofs are hash-based, which is post-quantum by construction, " +
         "account abstraction lets a wallet migrate in a single transaction, and " +
-        "[[pq-accounts-running]]. For the rest, [[pq-roadmap-public]]. Next: [[l1-vision]].",
+        "[[pq-accounts-running]]. For the rest, [[pq-roadmap-public]]. Next: [[l1-vision]] ([explainer](/l1)).",
       statLabel: "STRK per post-quantum account tx",
       close: "Starknet has been waiting for it.",
       link: { label: "Read Quantum", href: "/quantum" },
@@ -243,6 +243,9 @@ export const homeFooter: FooterCopy = {
         { label: "Quantum", href: "/quantum" },
         { label: "BTCFi", href: "/btcfi" },
         { label: "STRK", href: "/strk" },
+        { label: "About", href: "/about" },
+        { label: "Starknet L1", href: "/l1" },
+        { label: "Answers", href: "/answers" },
       ],
     },
     {

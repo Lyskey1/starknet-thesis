@@ -5,7 +5,7 @@
    commit rebuilds, so the index refreshes itself on publish.
 
    Writes data/search-index.json: one entry per addressable content surface
-   across the 7 public pages plus the published data files (news.json,
+   across the 9 public pages plus the published data files (news.json,
    ecosystem.json, btcfi-ecosystem.json, recap.json).
 
    Out of scope BY DESIGN: live metric VALUES, chart series, and anything
@@ -40,6 +40,9 @@ const PAGES = [
   { file: 'strk.html', page: 'strk', label: 'STRK' },
   { file: 'ecosystem.html', page: 'ecosystem', label: 'Ecosystem' },
   { file: 'digest.html', page: 'digest', label: 'Digest' },
+  { file: 'about.html', page: 'about', label: 'About' },
+  { file: 'l1.html', page: 'l1', label: 'Starknet L1' },
+  { file: 'answers.html', page: 'answers', label: 'Answers' },
 ];
 
 /* Admin/editor strings that must NEVER appear in the public index. The

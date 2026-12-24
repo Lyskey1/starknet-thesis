@@ -6,7 +6,7 @@ export { THREE };
 export const PALETTE: { acc: string; warm: string; chalk: string };
 export const FRAG: string;
 export function rnd(i: number, s: number): number;
-export function vertexShader(opts?: { attributes?: string; uniforms?: string; move?: string }): string;
+export function vertexShader(opts?: { attributes?: string; uniforms?: string; move?: string; tail?: string }): string;
 
 export type Fill = (
   i: number,

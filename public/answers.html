@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Starknet Questions Answered: Privacy, Quantum, Bitcoin, STRK</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="canonical" href="https://starknetthesis.io/answers">
+  <link rel="alternate" type="text/markdown" href="/answers.md" title="Markdown copy of this page">
+  <meta property="og:title" content="Starknet Questions Answered: Privacy, Quantum, Bitcoin, STRK">
+  <meta property="og:description" content="Short, sourced answers to common Starknet questions: STRK20 privacy, quantum resistance, BTC staking and strkBTC, STRK, and the proposed Starknet L1.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://starknetthesis.io/answers">
+  <meta property="og:site_name" content="Starknet Thesis">
+  <meta property="og:image" content="https://starknetthesis.io/assets/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Starknet Questions Answered: Privacy, Quantum, Bitcoin, STRK">
+  <meta name="twitter:description" content="Short, sourced answers to common Starknet questions: STRK20 privacy, quantum resistance, BTC staking and strkBTC, STRK, and the proposed Starknet L1.">
+  <meta name="twitter:image" content="https://starknetthesis.io/assets/og-default.png">
+<meta name="description" content="Short, sourced answers to common Starknet questions: STRK20 privacy, quantum resistance, BTC staking and strkBTC, STRK, and the proposed Starknet L1.">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="45f11859-9fc2-49ae-a59e-4826e0f1e174"></script>
+<link rel="preload" href="/fonts/GeneralSans-Light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-mono-v23-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/vesper-chrome.css?v=20261224">
+<link rel="stylesheet" href="css/eco-stage.css">
+<link rel="stylesheet" href="css/privacy-fx.css">
+<link rel="stylesheet" href="css/stride.css">
+<link rel="stylesheet" href="css/styles.css?v=20260817a">
+<link rel="stylesheet" href="css/glass-cards.css">
+<link rel="stylesheet" href="css/glass-chips.css">
+<script defer src="js/search.js"></script>
+<style>
+  /* ===== /answers (2026-12-24): a calm text page on the /about shell. One
+     question per h3, one self-contained paragraph under it, then a link to
+     the section it comes from. No FAQ schema, no accordion: every answer is
+     visible text. ===== */
+  body.page-answers { --accent: #c53400; --accent-rgb: 197, 52, 0; --accent-dim: #a02a00; --bg-glow: rgba(197, 52, 0, 0.10);
+    --accent-text: #e8501a; --ans-hair: var(--border, #262626); --ans-muted: rgba(250, 250, 250, .56); }
+  .abt-wrap { width: calc(100% - 48px); max-width: 760px; margin: 0 auto; padding: clamp(72px, 9vw, 136px) 0 clamp(88px, 9vw, 144px); }
+  .abt-kicker { margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .2em;
+    text-transform: uppercase; color: var(--accent-text); }
+  .abt-wrap h1.abt-title { margin: 14px 0 0; font-family: 'General Sans', sans-serif; font-weight: 300;
+    font-size: clamp(2.375rem, 4.6vw, 66px); line-height: .95; letter-spacing: normal; color: #fafafa; }
+  .abt-title em { font-style: normal; color: var(--accent); }
+  .abt-lead { margin: 28px 0 0; font-family: 'General Sans', sans-serif; font-weight: 300; font-size: clamp(17px, 1.35vw, 19px);
+    line-height: 1.65; color: rgba(250, 250, 250, .78); }
+  section.abt-sec { max-width: none; margin: 64px 0 0; padding: 32px 0 0; border-top: 1px solid var(--ans-hair); }
+  .abt-sec h2 { margin: 0 0 6px; font-family: 'General Sans', sans-serif; font-weight: 400; font-size: clamp(24px, 2.2vw, 30px);
+    line-height: 1.15; letter-spacing: -.01em; color: #fafafa; scroll-margin-top: 96px; }
+  .abt-sec h3 { margin: 30px 0 10px; font-family: 'General Sans', sans-serif; font-weight: 500; font-size: 19px;
+    line-height: 1.3; color: #fafafa; scroll-margin-top: 96px; }
+  .abt-sec p { margin: 0 0 10px; font-family: 'General Sans', sans-serif; font-weight: 400; font-size: 16px; line-height: 1.7;
+    color: rgba(250, 250, 250, .76); }
+  .abt-wrap a { color: #fafafa; text-decoration: underline; text-decoration-color: rgba(var(--accent-rgb), .7);
+    text-underline-offset: 3px; text-decoration-thickness: 1px; transition: color .18s, text-decoration-color .18s; }
+  .abt-wrap a:hover { color: var(--accent-text); text-decoration-color: currentColor; }
+  .abt-wrap a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  /* the small "Read more" line under each answer: mono, quiet */
+  .abt-sec p.ans-more { margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 1.6; letter-spacing: .04em;
+    color: var(--ans-muted); }
+  .abt-sec p.ans-more a { color: rgba(250, 250, 250, .8); }
+
+  /* the question list at the top: six groups, two columns at desktop */
+  /* css/styles.css fixes every bare nav to the top as the old site bar; this
+     one is a plain block in the reading column (the same reset vesper-chrome
+     gives the header and footer navs) */
+  nav.ans-toc { position: static; top: auto; left: auto; right: auto; z-index: auto; display: block; height: auto;
+    background: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+    margin: 40px 0 0; padding: 22px 0 4px; border-top: 1px solid var(--ans-hair); border-bottom: 1px solid var(--ans-hair);
+    columns: 2; column-gap: 40px; }
+  .ans-toc-group { break-inside: avoid; margin: 0 0 18px; }
+  .ans-toc-h { margin: 0 0 8px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--accent-text); }
+  .ans-toc ul { list-style: none; margin: 0; padding: 0; }
+  .ans-toc li { margin: 0 0 6px; font-family: 'General Sans', sans-serif; font-size: 15px; line-height: 1.45; }
+  .ans-toc li a { color: rgba(250, 250, 250, .82); text-decoration-color: rgba(250, 250, 250, .25); }
+  @media (max-width: 700px) {
+    .abt-wrap { width: calc(100% - 32px); }
+    nav.ans-toc { columns: 1; padding: 22px 0 4px; height: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) { .abt-wrap a { transition: none; } }
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://starknetthesis.io/#organization","name":"Starknet Thesis","url":"https://starknetthesis.io/","logo":{"@type":"ImageObject","url":"https://starknetthesis.io/apple-icon-180x180.png","width":180,"height":180},"sameAs":["https://x.com/Lyskey","https://starknetresearch.substack.com/"]},{"@type":"Person","@id":"https://starknetthesis.io/#lyskey","name":"Lyskey","url":"https://x.com/Lyskey","description":"Pseudonymous author of Starknet Thesis and of the Starknet Research Hub newsletter.","knowsAbout":["Starknet","STRK","Onchain privacy","Post-quantum cryptography","STARK proofs","Bitcoin staking"],"sameAs":["https://x.com/Lyskey","https://starknetresearch.substack.com/"]},{"@type":"WebSite","@id":"https://starknetthesis.io/#website","name":"Starknet Thesis","description":"An independent thesis on Starknet’s three differentiators: private transfers via STRK20, a post-quantum proving system, and Bitcoin staking and DeFi (BTCFi).","url":"https://starknetthesis.io/","publisher":{"@id":"https://starknetthesis.io/#organization"},"inLanguage":"en"},{"@type":"WebPage","@id":"https://starknetthesis.io/answers#webpage","url":"https://starknetthesis.io/answers","name":"Starknet Questions Answered: Privacy, Quantum, Bitcoin, STRK","description":"Short, sourced answers to common Starknet questions: STRK20 privacy, quantum resistance, BTC staking and strkBTC, STRK, and the proposed Starknet L1.","isPartOf":{"@id":"https://starknetthesis.io/#website"},"about":{"@type":"Thing","name":"Starknet"},"author":{"@id":"https://starknetthesis.io/#lyskey"},"publisher":{"@id":"https://starknetthesis.io/#organization"},"breadcrumb":{"@id":"https://starknetthesis.io/answers#breadcrumb"},"inLanguage":"en","datePublished":"2026-12-24","dateModified":"2026-12-24"},{"@type":"BreadcrumbList","@id":"https://starknetthesis.io/answers#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://starknetthesis.io/"},{"@type":"ListItem","position":2,"name":"Answers","item":"https://starknetthesis.io/answers"}]}]}</script>
+</head>
+<body class="page-answers">
+<a href="#content" class="skip-link">Skip to content</a>
+
+<!-- NAV -->
+<header class="vc-header" id="vc-header">
+  <div class="vc-in">
+    <a href="/" class="vc-logo" aria-label="Starknet Thesis, home"><svg class="vc-mark" viewBox="2.4 5.4 21.2 15.2" aria-hidden="true" focusable="false"><path d="M4 7 H22" stroke="#8b7bff" stroke-width="3.2" stroke-linecap="round"/><path d="M4 13 H17" stroke="#8b7bff" stroke-opacity="0.55" stroke-width="3.2" stroke-linecap="round"/><path d="M4 19 H12" stroke="#8b7bff" stroke-opacity="0.3" stroke-width="3.2" stroke-linecap="round"/></svg><span class="vc-word">Starknet Thesis</span></a>
+    <nav class="vc-nav" aria-label="Main"><a href="/privacy">Privacy</a><a href="/quantum">Quantum</a><a href="/btcfi">BTCFi</a><a href="/strk">STRK</a><a href="/ecosystem">Ecosystem</a><a href="/digest">Digest</a></nav>
+    <div class="vc-right">
+      <div class="vc-social">
+      <a href="https://discord.gg/starknet-community" target="_blank" rel="noopener" aria-label="Starknet Discord"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.51 13.8 13.8 0 0 0-.64 1.28 18.3 18.3 0 0 0-5.5 0 12.6 12.6 0 0 0-.64-1.28c-1.71.29-3.37.8-4.93 1.51A20.3 20.3 0 0 0 .1 18.06a19.9 19.9 0 0 0 6.07 3.06c.49-.66.93-1.37 1.3-2.11a12.9 12.9 0 0 1-2.05-.98c.17-.12.34-.25.5-.38a14.2 14.2 0 0 0 12.16 0c.16.13.33.26.5.38-.65.39-1.34.72-2.05.98.37.74.81 1.45 1.3 2.11a19.8 19.8 0 0 0 6.07-3.06A20.2 20.2 0 0 0 20.32 4.37ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42 2.19 1.09 2.16 2.42c0 1.34-.95 2.42-2.16 2.42Zm7.96 0c-1.18 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42 2.19 1.09 2.16 2.42c0 1.34-.95 2.42-2.16 2.42Z"/></svg></a>
+      <a href="https://x.com/Lyskey" target="_blank" rel="noopener" aria-label="Lyskey on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/></svg></a>
+      <a href="https://t.me/starknet_ecosystem" target="_blank" rel="noopener" aria-label="Starknet ecosystem Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 3.6a1.5 1.5 0 0 0-1.53-.26L2.7 10.34c-.9.35-.88 1.63.03 1.95l4.63 1.63 1.79 5.63c.27.86 1.37 1.1 1.98.44l2.58-2.83 4.66 3.42c.72.53 1.75.13 1.93-.75l2.16-14.6a1.5 1.5 0 0 0-.52-1.63ZM9.16 13.94l9.28-6.86c.31-.23.66.19.39.46l-7.5 7.42c-.24.24-.4.55-.45.89l-.35 2.42-1.37-4.33Z"/></svg></a>
+      </div>
+      <a href="https://starknetresearch.substack.com" target="_blank" rel="noopener" class="vc-cta dg-glass dg-glass--primary" data-umami-event="cta-subscribe">Subscribe</a>
+      <button type="button" class="vc-burger" aria-label="Open menu" aria-expanded="false" aria-controls="vc-mobile" onclick="var h=this.closest('header');var o=h.classList.toggle('open');this.setAttribute('aria-expanded',o);this.setAttribute('aria-label',o?'Close menu':'Open menu')"><span></span><span></span></button>
+    </div>
+    <nav class="vc-mobile" id="vc-mobile" aria-label="Main"><a href="/privacy">Privacy</a><a href="/quantum">Quantum</a><a href="/btcfi">BTCFi</a><a href="/strk">STRK</a><a href="/ecosystem">Ecosystem</a><a href="/digest">Digest</a><div class="vc-social">
+      <a href="https://discord.gg/starknet-community" target="_blank" rel="noopener" aria-label="Starknet Discord"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.51 13.8 13.8 0 0 0-.64 1.28 18.3 18.3 0 0 0-5.5 0 12.6 12.6 0 0 0-.64-1.28c-1.71.29-3.37.8-4.93 1.51A20.3 20.3 0 0 0 .1 18.06a19.9 19.9 0 0 0 6.07 3.06c.49-.66.93-1.37 1.3-2.11a12.9 12.9 0 0 1-2.05-.98c.17-.12.34-.25.5-.38a14.2 14.2 0 0 0 12.16 0c.16.13.33.26.5.38-.65.39-1.34.72-2.05.98.37.74.81 1.45 1.3 2.11a19.8 19.8 0 0 0 6.07-3.06A20.2 20.2 0 0 0 20.32 4.37ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42 2.19 1.09 2.16 2.42c0 1.34-.95 2.42-2.16 2.42Zm7.96 0c-1.18 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42 2.19 1.09 2.16 2.42c0 1.34-.95 2.42-2.16 2.42Z"/></svg></a>
+      <a href="https://x.com/Lyskey" target="_blank" rel="noopener" aria-label="Lyskey on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/></svg></a>
+      <a href="https://t.me/starknet_ecosystem" target="_blank" rel="noopener" aria-label="Starknet ecosystem Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 3.6a1.5 1.5 0 0 0-1.53-.26L2.7 10.34c-.9.35-.88 1.63.03 1.95l4.63 1.63 1.79 5.63c.27.86 1.37 1.1 1.98.44l2.58-2.83 4.66 3.42c.72.53 1.75.13 1.93-.75l2.16-14.6a1.5 1.5 0 0 0-.52-1.63ZM9.16 13.94l9.28-6.86c.31-.23.66.19.39.46l-7.5 7.42c-.24.24-.4.55-.45.89l-.35 2.42-1.37-4.33Z"/></svg></a>
+    </div><a href="https://starknetresearch.substack.com" target="_blank" rel="noopener" class="vc-cta">Subscribe</a></nav>
+  </div>
+  <script>(function(){var p=location.pathname.replace(/\.html$/,'').replace(/\/$/,'')||'/';document.querySelectorAll('#vc-header .vc-nav a, #vc-header .vc-mobile a:not(.vc-cta)').forEach(function(a){if(a.getAttribute('href')===p){a.classList.add('active');a.setAttribute('aria-current','page');}});})();</script>
+</header>
+
+<!-- /answers (2026-12-24). Every fact below is already on one of the
+     site's pages (as they stand on 2026-12-24) or on /l1, and each answer
+     links to the exact section it comes from. A figure that moves (APY,
+     staked amounts, votes) is given with its "as of" date exactly as the
+     source page's committed text states it, with a link to the live page.
+     When a source section changes, change its answer here too. -->
+<main id="main">
+<div class="abt-wrap" id="content" tabindex="-1">
+  <p class="abt-kicker">Answers</p>
+  <h1 id="starknet-questions-answered" class="abt-title">Starknet questions, <em>answered</em></h1>
+  <!-- PAGE-META:START --><p class="pg-meta">By <a href="/about">Lyskey</a> <span aria-hidden="true">·</span> Updated <time datetime="2026-12-24">24 December 2026</time></p><!-- PAGE-META:END -->
+  <p class="abt-lead">Short, self-contained answers to the questions people ask about Starknet, each taken from the thesis page that covers it in depth and linked to that section.</p>
+
+  <nav class="ans-toc" aria-label="Questions on this page">
+    <div class="ans-toc-group"><p class="ans-toc-h">Starknet</p><ul>
+      <li><a href="#what-is-starknet">What is Starknet?</a></li>
+      <li><a href="#what-is-a-stark-proof">What is a STARK proof?</a></li>
+      <li><a href="#who-writes-starknet-thesis">Who writes Starknet Thesis?</a></li>
+    </ul></div>
+    <div class="ans-toc-group"><p class="ans-toc-h">Privacy and STRK20</p><ul>
+      <li><a href="#what-is-strk20">What is STRK20?</a></li>
+      <li><a href="#how-does-privacy-on-starknet-work">How does privacy on Starknet work?</a></li>
+      <li><a href="#how-much-does-a-private-transfer-cost">How much does a private transfer on Starknet cost?</a></li>
+      <li><a href="#is-strk20-compliant">Is STRK20 compliant?</a></li>
+      <li><a href="#how-does-strk20-compare">How does STRK20 compare to Zcash, Monero, Aztec and Railgun?</a></li>
+    </ul></div>
+    <div class="ans-toc-group"><p class="ans-toc-h">Quantum security</p><ul>
+      <li><a href="#is-starknet-quantum-resistant">Is Starknet quantum resistant?</a></li>
+      <li><a href="#when-could-quantum-computers-break-crypto">When could quantum computers break crypto wallets?</a></li>
+      <li><a href="#what-is-ais-role-in-the-quantum-threat">What is AI’s role in the quantum threat?</a></li>
+      <li><a href="#can-a-starknet-wallet-go-post-quantum">Can a Starknet wallet move to post-quantum signatures?</a></li>
+      <li><a href="#which-parts-are-not-quantum-safe-yet">Which parts of Starknet are not quantum-safe yet?</a></li>
+    </ul></div>
+    <div class="ans-toc-group"><p class="ans-toc-h">Bitcoin on Starknet</p><ul>
+      <li><a href="#what-is-btcfi-on-starknet">What is BTCFi on Starknet?</a></li>
+      <li><a href="#how-does-btc-staking-work">How does BTC staking on Starknet work?</a></li>
+      <li><a href="#what-is-strkbtc">What is strkBTC?</a></li>
+      <li><a href="#is-strkbtc-trustless">Is strkBTC trustless?</a></li>
+      <li><a href="#is-starknet-a-bitcoin-l2">Is Starknet a Bitcoin L2?</a></li>
+    </ul></div>
+    <div class="ans-toc-group"><p class="ans-toc-h">STRK</p><ul>
+      <li><a href="#what-is-strk-used-for">What is STRK used for?</a></li>
+      <li><a href="#what-is-the-strk-staking-apy">What is the STRK staking APY?</a></li>
+      <li><a href="#when-do-strk-unlocks-end">When do STRK unlocks end?</a></li>
+      <li><a href="#how-does-strk-governance-work">How does STRK governance work?</a></li>
+    </ul></div>
+    <div class="ans-toc-group"><p class="ans-toc-h">Starknet L1</p><ul>
+      <li><a href="#what-is-starknet-l1">What is Starknet L1?</a></li>
+      <li><a href="#is-starknet-l1-live">Is Starknet L1 live?</a></li>
+      <li><a href="#what-is-merged-mining">What is merged mining?</a></li>
+      <li><a href="#what-would-starknet-l1-mean-for-strk">What would Starknet L1 mean for STRK?</a></li>
+    </ul></div>
+  </nav>
+
+  <section class="abt-sec" aria-labelledby="starknet">
+    <h2 id="starknet">Starknet</h2>
+    <h3 id="what-is-starknet">What is Starknet?</h3>
+    <p>Starknet is a permissionless, general-purpose ZK rollup, launched in 2021, where developers build applications in Cairo. Its transactions are proven with STARK proofs, and it settles on Ethereum. As of August 2026 it had capacity for about 1,000 transactions per second, with fees around $0.01. Its native asset is STRK. A base layer of its own, Starknet L1, was proposed in December 2026 and is not live.</p>
+    <p class="ans-more">Read more: <a href="/btcfi#bitcoin-stays-bitcoin-starknet-adds-the-rest">BTCFi · Starknet’s capacity and fees</a></p>
+    <h3 id="what-is-a-stark-proof">What is a STARK proof?</h3>
+    <p>A STARK proof lets a network check that a computation was done correctly without re-running it, and checking it needs none of the underlying data. STARKs rest on hash functions, not elliptic curves, which is why they are post-quantum by design. The construction comes from a 2018 paper co-authored by StarkWare’s founders, and Starknet’s whole proving layer is built on it, so it never needs to migrate.</p>
+    <p class="ans-more">Read more: <a href="/quantum#the-proofs-were-born-post-quantum">Quantum · The proofs were born post-quantum</a></p>
+    <h3 id="who-writes-starknet-thesis">Who writes Starknet Thesis?</h3>
+    <p>Starknet Thesis is written by Lyskey, a pseudonym, who also writes the Starknet Research Hub newsletter on Substack, whose archive starts on 7 February 2023. It is an independent, educational project: not financial advice, and not affiliated with or endorsed by StarkWare. Every number on the site names its public source, and corrections go to @Lyskey on X.</p>
+    <p class="ans-more">Read more: <a href="/about#who-writes-it">About · Who writes it</a></p>
+  </section>
+
+  <section class="abt-sec" aria-labelledby="privacy-and-strk20">
+    <h2 id="privacy-and-strk20">Privacy and STRK20</h2>
+    <h3 id="what-is-strk20">What is STRK20?</h3>
+    <p>STRK20 is Starknet’s privacy standard: one shared pool where any token, from STRK and USDC to ETH and BTC, sits shielded in any amount. Users shield in seconds from Ready or Xverse, then transfer, swap and lend privately, for about $0.12 per action, settled in STRK. STRK20s launched in June 2026. A viewing key escrowed at entry can be used only on a verified lawful request, and only within its scope.</p>
+    <p class="ans-more">Read more: <a href="/privacy#what-is-strk20">Privacy · What is STRK20?</a></p>
+    <h3 id="how-does-privacy-on-starknet-work">How does privacy on Starknet work?</h3>
+    <p>Starknet verifies proofs instead of re-executing transactions, and checking a STARK proof requires none of the underlying data. That is why privacy fits: chains that verify by re-execution have nothing left to check once the inputs are hidden. Since the Shinobi upgrade (SNIP-36) in April 2026, proof verification sits in consensus itself, and private transactions on Starknet take seconds and cost cents.</p>
+    <p class="ans-more">Read more: <a href="/privacy#so-how-does-one-chain-check">Privacy · So how does one chain check every box at once?</a></p>
+    <h3 id="how-much-does-a-private-transfer-cost">How much does a private transfer on Starknet cost?</h3>
+    <p>A private action on Starknet carries a protocol privacy fee targeted at about $0.12, settled in STRK, on top of standard gas of about $0.01. The fee is charged per action, not per amount, so shielding a billion dollars costs the same as shielding a hundred. The STRK amount floats: the protocol adjusts it as the STRK price moves.</p>
+    <p class="ans-more">Read more: <a href="/privacy#the-foundation-everything-builds-on">Privacy · The foundation everything builds on</a></p>
+    <h3 id="is-strk20-compliant">Is STRK20 compliant?</h3>
+    <p>STRK20 is built to be private to the market and answerable to the law. Entering the pool requires escrowing a viewing key, enforced by the proof itself. The key sits sealed in dual hardware enclaves governed by StarkWare, Financial Privacy Inc and the Starknet Security Council. Only an authenticated order from a competent authority, on a verified legal basis, can use it, and only for what the request covers. The key reads; it cannot freeze, seize or spend.</p>
+    <p class="ans-more">Read more: <a href="/privacy#private-not-invisible">Privacy · Private, not invisible</a></p>
+    <h3 id="how-does-strk20-compare">How does STRK20 compare to Zcash, Monero, Aztec and Railgun?</h3>
+    <p>On this site’s privacy completeness table, which scores seven criteria (multi-asset, no user-managed secrets, compliance path, fast shield and unshield, programmable, DeFi composability, existing ecosystem), STRK20 scores 7 of 7. Aztec and Zama score 4, Railgun and Canton 3, Monero 2 and Zcash 1, with partial answers not counted. The score for every criterion, with the reason, is in the table.</p>
+    <p class="ans-more">Read more: <a href="/privacy#why-starknet-structurally">Privacy · Why Starknet, structurally</a></p>
+  </section>
+
+  <section class="abt-sec" aria-labelledby="quantum-security">
+    <h2 id="quantum-security">Quantum security</h2>
+    <h3 id="is-starknet-quantum-resistant">Is Starknet quantum resistant?</h3>
+    <p>Partly today, fully targeted for 2027. Starknet’s STARK proofs are hash-based, post-quantum by design. Accounts still sign with ECDSA by default, but an account can switch to a post-quantum signature in one transaction, and post-quantum accounts have been live in Bramble Wallet since December 17, 2026. State hashing, address derivation, the Ethereum bridge and data availability still have to migrate.</p>
+    <p class="ans-more">Read more: <a href="/quantum#is-starknet-quantum-resistant">Quantum · Is Starknet quantum resistant?</a></p>
+    <h3 id="when-could-quantum-computers-break-crypto">When could quantum computers break crypto wallets?</h3>
+    <p>Governments, Big Tech and researchers are converging on 2029. Microsoft expects a scalable quantum computer by 2029, IBM targets its first large-scale fault-tolerant machine by 2029, and Google set 2029 as its own deadline to migrate to post-quantum cryptography. A March 2026 paper estimated that fewer than 500,000 physical qubits could break secp256k1, the elliptic curve behind most crypto wallets.</p>
+    <p class="ans-more">Read more: <a href="/quantum#finally-three-of-the-biggest-names">Quantum · The year 2029</a></p>
+    <h3 id="what-is-ais-role-in-the-quantum-threat">What is AI’s role in the quantum threat?</h3>
+    <p>AI is pulling the quantum deadline closer in two ways. It makes the attack cheaper: on an open leaderboard, humans and AI agents cut the cost of one step of Shor’s algorithm by 86% by September 2026, and 92% by December. And it finds weaknesses directly: in late 2026, AI models found a new theoretical attack on lattices and weaknesses in some of the cryptography that protects the internet. Neither breaks the post-quantum standards.</p>
+    <p class="ans-more">Read more: <a href="/quantum#then-ai-moved-the-clock">Quantum · Then AI moved the clock</a></p>
+    <h3 id="can-a-starknet-wallet-go-post-quantum">Can a Starknet wallet move to post-quantum signatures?</h3>
+    <p>Yes. On Starknet, signature logic lives in the account contract, not in the protocol, so moving a wallet to post-quantum signatures is a single transaction by the user: no hard fork, no new address format. An OpenZeppelin Falcon-512 account made a real mainnet transfer in July 2026 for 1.93 STRK, and Bramble Wallet has offered post-quantum accounts to users who opt in since December 17, 2026.</p>
+    <p class="ans-more">Read more: <a href="/quantum#migration-is-one-transaction-not-a">Quantum · One transaction, not a hard fork</a></p>
+    <h3 id="which-parts-are-not-quantum-safe-yet">Which parts of Starknet are not quantum-safe yet?</h3>
+    <p>The quantum page’s register lists nine surfaces. The STARK prover needs no migration, and the OS program hash moved to BLAKE2s in July 2026. Still to migrate: state trie hashing and address derivation (Pedersen to BLAKE2, targeting 2027), default accounts (ECDSA), legacy storage (research), and two surfaces tied to Ethereum, the bridge’s secp syscalls and KZG blob data availability. The proposed Starknet L1 would put those two in Starknet’s hands.</p>
+    <p class="ans-more">Read more: <a href="/quantum#what-remains-is-mapped-owned-and">Quantum · What remains is mapped, owned, and targeted for 2027</a></p>
+  </section>
+
+  <section class="abt-sec" aria-labelledby="bitcoin-on-starknet">
+    <h2 id="bitcoin-on-starknet">Bitcoin on Starknet</h2>
+    <h3 id="what-is-btcfi-on-starknet">What is BTCFi on Starknet?</h3>
+    <p>BTCFi on Starknet is DeFi for Bitcoin. Holders can stake BTC natively to help secure the network, with a protocol-fixed 25% of staking power, hold strkBTC in public or shielded mode, then lend, borrow, trade and earn yield across Starknet protocols such as Vesu, Ekubo, Endur, Troves and Opus. Less than 1% of all Bitcoin participates in DeFi today, and that idle capital is what BTCFi targets.</p>
+    <p class="ans-more">Read more: <a href="/btcfi#what-is-btcfi-on-starknet">BTCFi · What is BTCFi on Starknet?</a></p>
+    <h3 id="how-does-btc-staking-work">How does BTC staking on Starknet work?</h3>
+    <p>Since late 2025, Bitcoin holders can stake BTC natively on Starknet to help secure the network and earn rewards, the first time BTC could be staked to secure another network. BTC and STRK stake together: BTC holds a protocol-fixed 25% of staking power and STRK 75%. BTC stakers take a fixed 25% share of staking rewards, so the more STRK is staked, the higher their rewards.</p>
+    <p class="ans-more">Read more: <a href="/btcfi#native-btc-staking-a-first-for">BTCFi · Native BTC staking, a Bitcoin first</a></p>
+    <h3 id="what-is-strkbtc">What is strkBTC?</h3>
+    <p>strkBTC is a Bitcoin-backed token on Starknet with optional privacy: public like any ERC-20 by default, or shielded, with balances and transfers hidden. It launched in May 2026 and is built on STRK20, Starknet’s privacy standard. Today it is backed by a transparent federation of five institutions: Near Intents, Xverse, Luganodes, Twinstake and UTXO. In private mode, Starknet DeFi stays reachable.</p>
+    <p class="ans-more">Read more: <a href="/btcfi#public-by-default-private-by-choice">BTCFi · Public by default. Private by choice.</a></p>
+    <h3 id="is-strkbtc-trustless">Is strkBTC trustless?</h3>
+    <p>Not yet. strkBTC is backed today by a federation of five named institutions, and its trust assumptions are explicit and public. The bridge roadmap removes trust in phases: a BitVM-based bridge with Alpen Labs is in progress, ColliderVM is research, and the endgame is OP_CAT. If Bitcoin activates it, Bitcoin could verify STARK proofs natively, and the bridge could become fully trustless.</p>
+    <p class="ans-more">Read more: <a href="/btcfi#btcfi-ready-today-fully-trustless-tomorrow">BTCFi · The bridge roadmap</a></p>
+    <h3 id="is-starknet-a-bitcoin-l2">Is Starknet a Bitcoin L2?</h3>
+    <p>No. Starknet is its own network: today it settles on Ethereum, not on Bitcoin, and it does not depend on the Bitcoin network. Bitcoin helps secure it in two ways. BTC stakers hold a protocol-fixed 25% of staking power today. And Starknet L1, the base layer proposed in December 2026, would be secured by proof of work through merged mining with Bitcoin.</p>
+    <p class="ans-more">Read more: <a href="/btcfi#secured-by-bitcoin-twice">BTCFi · Secured by Bitcoin, twice</a></p>
+  </section>
+
+  <section class="abt-sec" aria-labelledby="strk">
+    <h2 id="strk">STRK</h2>
+    <h3 id="what-is-strk-used-for">What is STRK used for?</h3>
+    <p>STRK is the native asset of Starknet. It pays for execution, both gas and privacy fees; it secures the network through staking, where STRK carries 75% of staking power; it governs the protocol, since only staked or delegated STRK votes; and it is a core collateral asset across Starknet DeFi. It is also the proposed native asset of Starknet L1.</p>
+    <p class="ans-more">Read more: <a href="/strk#what-is-strk">STRK · What is STRK?</a></p>
+    <h3 id="what-is-the-strk-staking-apy">What is the STRK staking APY?</h3>
+    <p>Endur reported a network STRK staking APY of 7.2%, read on December 24, 2026. The figure moves, so the STRK page fetches the current value from Endur’s dashboard when it loads. Staked STRK carries 75% of Starknet’s staking power; BTC stakers take a fixed 25% share of staking rewards.</p>
+    <p class="ans-more">Read more: <a href="/strk#the-numbers">STRK · The numbers, live</a></p>
+    <h3 id="when-do-strk-unlocks-end">When do STRK unlocks end?</h3>
+    <p>STRK’s contractual unlocks end on March 15, 2027, when the Investors and Early Contributors allocations finish vesting. Those two groups hold 18.17% and 20.04% of the 10 billion STRK supply. The next unlock on the official schedule is about 127 million STRK on January 15, 2027. The rest of the supply is released into circulation as the Starknet Foundation allocates it.</p>
+    <p class="ans-more">Read more: <a href="/strk#the-numbers">STRK · Unlock schedule and allocation</a></p>
+    <h3 id="how-does-strk-governance-work">How does STRK governance work?</h3>
+    <p>Starknet governance runs on STRK, and only staked or delegated STRK carries a vote. Stakers and delegators set the protocol’s direction, from upgrades to economic parameters. Votes run on Snapshot X at governance.starknet.io, and 11 had been held as of December 24, 2026. The current count is on the STRK page.</p>
+    <p class="ans-more">Read more: <a href="/strk#governance">STRK · Governance</a></p>
+  </section>
+
+  <section class="abt-sec" aria-labelledby="starknet-l1">
+    <h2 id="starknet-l1">Starknet L1</h2>
+    <h3 id="what-is-starknet-l1">What is Starknet L1?</h3>
+    <p>Starknet L1 is a proposed base layer for Starknet. Today Starknet settles on Ethereum; with its own L1 it would handle settlement and data availability itself, while apps keep running on Starknet L2. The base layer would only hold and move assets, use hash-based cryptography only, have STRK as its native asset, and be secured by proof of work through merged mining with Bitcoin.</p>
+    <p class="ans-more">Read more: <a href="/l1#starknet-l1-explained">Starknet L1, explained</a></p>
+    <h3 id="is-starknet-l1-live">Is Starknet L1 live?</h3>
+    <p>No. Starknet L1 is a proposal. Its node code has been public on GitHub since December 9, 2026, has not been audited, and runs only on development networks. The public testnet is targeted for mid-January 2027 and mainnet for the first quarter of 2027, and the decisions mainnet needs still go to a governance vote.</p>
+    <p class="ans-more">Read more: <a href="/l1#built-today">Starknet L1 · What is built today, and what is not?</a></p>
+    <h3 id="what-is-merged-mining">What is merged mining?</h3>
+    <p>Merged mining lets miners work on two proof-of-work chains with the same work. For the proposed Starknet L1, every hash a Bitcoin miner computes would count toward Bitcoin and Starknet L1 at the same time: same hardware, no extra energy, with Starknet L1 block rewards paid in STRK on top. Starknet L1 would still verify its own blocks and follow its own chain.</p>
+    <p class="ans-more">Read more: <a href="/l1#what-is-merged-mining">Starknet L1 · What is merged mining?</a></p>
+    <h3 id="what-would-starknet-l1-mean-for-strk">What would Starknet L1 mean for STRK?</h3>
+    <p>Under the proposal, STRK would be the native asset of Starknet L1 as well as of Starknet L2, and L1 would become the source of truth for STRK ownership at mainnet. Miners would earn block rewards in STRK, base fees would be burned, and a redesigned issuance would decrease over time toward a proposed hard cap. The supply rules and the cap figure are not public yet.</p>
+    <p class="ans-more">Read more: <a href="/l1#what-it-means-for-strk">Starknet L1 · What does it mean for STRK?</a></p>
+  </section>
+</div>
+</main>
+
+<footer class="vc-footer">
+<div class="vc-cta-band">
+  <div class="vc-cta-in">
+    <div class="vc-cta-say">
+      <p class="vc-kicker">Starknet Thesis</p>
+      <h2 class="vc-title">Three forces,<br>one chain,<br>one ticker.</h2>
+    </div>
+    <form class="vc-sub" action="https://starknetresearch.substack.com/subscribe" method="get" target="_blank" rel="noopener" data-umami-event="footer-subscribe">
+      <label class="vc-sub-field">
+        <span class="vc-sub-label">Get the thesis in your inbox</span>
+        <input type="email" name="email" placeholder="you@domain.com" aria-label="Email" required>
+      </label>
+      <div class="vc-acts">
+        <button type="submit" class="vc-btn vc-btn-dark dg-glass dg-glass--primary">Subscribe <i aria-hidden="true"></i></button>
+        <a class="vc-btn vc-btn-light" href="/">Read the thesis <i aria-hidden="true"></i></a>
+      </div>
+    </form>
+  </div>
+</div>
+  <div class="vc-cols">
+    <nav class="vc-links dgf-grid" aria-label="Footer">
+      <div class="vc-col"><h3>Thesis</h3><ul><li><a href="/privacy">Privacy</a></li><li><a href="/quantum">Quantum</a></li><li><a href="/btcfi">BTCFi</a></li><li><a href="/strk">STRK</a></li><li><a href="/about">About</a></li><li><a href="/l1">Starknet L1</a></li><li><a href="/answers">Answers</a></li></ul></div>
+      <div class="vc-col"><h3>Signals</h3><ul><li><a href="/ecosystem">Ecosystem</a></li><li><a href="/digest">Digest</a></li></ul></div>
+      <div class="vc-col"><h3>Follow</h3><ul><li><a href="https://starknetresearch.substack.com" target="_blank" rel="noopener">Newsletter</a></li><li><a href="https://x.com/Lyskey" target="_blank" rel="noopener">X / Twitter</a></li></ul></div>
+    </nav>
+  </div>
+  <div class="vc-rule"></div>
+  <div class="vc-base dgf-grid">
+    <div class="vc-brand">
+      <img src="/assets/hero/logo.svg" alt="Starknet Thesis" width="200" height="26">
+      <p>The independent thesis on how Starknet makes crypto private, quantum-resistant and productive.</p>
+    </div>
+    <p class="vc-legal">Website made for educational purposes only. This is not financial advice. Always DYOR. A personal project, not affiliated with or endorsed by StarkWare. All views expressed here are my own.</p>
+  </div>
+  <div class="dgf-foot">
+    <div class="dgf-bar dgf-grid">
+      <span>© 2026 · Made by <a href="https://x.com/Lyskey" target="_blank" rel="noopener">Lyskey</a></span>
+      <a class="dgf-status" href="https://status.starknet.io/" target="_blank" rel="noopener noreferrer"><span class="status"><span class="dot" aria-hidden="true"></span> All systems operational</span></a>
+    </div>
+  </div>
+  <nav class="vc-agents" aria-label="For AI agents">
+    <span class="vc-agents-k">For AI agents</span>
+    <a href="/llms.txt">llms.txt</a>
+    <a href="/answers.md" type="text/markdown">Markdown copy of this page</a>
+    <a href="/thesis.json" type="application/json">Site as JSON</a>
+  </nav>
+</footer>
+
+<style id="accent-text">
+/* small orange text at the lighter text orange, as on every page (2026-11-20) */
+html header.vc-header nav.vc-nav a.active{color:var(--accent-text)}
+html .status{color:var(--accent-text)}
+</style>
+<script id="menu-escape">
+/* (2026-11-20) Escape closes the phone menu and hands focus back to its button */
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Escape')return;
+  var h=document.querySelector('header.vc-header.open');if(!h)return;
+  var b=h.querySelector('.vc-burger');h.classList.remove('open');
+  if(b){b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open menu');b.focus();}
+});
+</script>
+</body>
+</html>

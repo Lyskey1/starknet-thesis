@@ -132,6 +132,9 @@
     quantum: { label: 'Quantum', path: '/quantum', accent: '#3DA9FC' },
     btcfi: { label: 'BTCFi', path: '/btcfi', accent: '#F7931A' },
     strk: { label: 'STRK', path: '/strk', accent: '#7C3AED' },
+    about: { label: 'About', path: '/about', accent: '#A78BFA' },
+    l1: { label: 'Starknet L1', path: '/l1', accent: '#A78BFA' },
+    answers: { label: 'Answers', path: '/answers', accent: '#A78BFA' },
     ecosystem: { label: 'Ecosystem', path: '/ecosystem', accent: '#EC7B6B' },
     digest: { label: 'Digest', path: '/digest', accent: '#F2978A' },
   };

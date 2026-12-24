@@ -13,27 +13,19 @@ if (MOUNT) {
 const SHELL_Y = -0.55;   // near-centred, just clear of the copy
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* THE PAGE'S ONLY h1 ships in ecosystem.html since 2026-12-24, inside
+     #ecoGlobe, with the byline and the sub line (.eg-copy-a). It used to be
+     written here, so with JS off, or before this module had loaded, the page
+     had no h1 at all. The scene now ADOPTS that element: it builds its frame
+     around an empty slot and moves the shipped node into it, so there is
+     exactly one h1 with or without JS, and its words live in one place.
+     .eg-h keeps the class-based type (.eg-copy .eg-h and #ecoGlobe
+     .vch-title in css/eco-stage.css and css/vesper-chrome.css both out-rank
+     the bare h1 rule in css/styles.css). */
+  const shipped = MOUNT.querySelector('.eg-copy-a');
   MOUNT.innerHTML =
     '<div class="eg-track"><div class="eg-stick">' +
-      '<div class="eg-copy eg-copy-a">' +
-        /* THE PAGE'S ONLY h1, and it is injected here (2026-09-09). It used
-           to be a <p> so that the pre-rendered directory block could hold the
-           h1 instead; that put the page's first heading below the fold, and
-           with JS on it was the CLIPPED one, so the only h1 was invisible.
-           The directory heading is now an h2 reading "The directory"
-           (scripts/build-ecosystem.js), which is why this may carry rank 1
-           without duplicating a sentence.
-           CONSEQUENCE, deliberate: with JS disabled this element never
-           exists, so the page has NO h1 at all and the outline starts at the
-           directory's h2. Do not demote this back without moving rank 1
-           somewhere that ships in the HTML.
-           .eg-h keeps the class-based type (.eg-copy .eg-h and
-           #ecoGlobe .vch-title in css/eco-stage.css and css/vesper-chrome.css
-           both out-rank the bare h1 rule in css/styles.css), so the tag
-           change moves no pixels. */
-        '<h1 class="eg-h vch-title">The people building &amp; <em>shaping Starknet</em></h1>' +
-        '<p class="vch-sub">Every project, every voice, on one chain.</p>' +
-      '</div>' +
+      '<div class="eg-copy eg-copy-a"></div>' +
       '<div class="eg-copy eg-copy-b"><h2>Powered by Starknet</h2>' +
         '<p>Every project shipping on the network, in one place.</p></div>' +
       '<div class="eg-stats"><div><span>Projects</span><b class="eg-n-p">0</b></div>' +
@@ -41,6 +33,7 @@ const SHELL_Y = -0.55;   // near-centred, just clear of the copy
       '<div class="eg-hint">Scroll to explore</div>' +
       '<div class="eg-chip"><span class="eg-chip-name"></span><span class="eg-chip-handle"></span><span class="eg-chip-role"></span></div>' +
     '</div></div>';
+  if (shipped) MOUNT.querySelector('.eg-copy-a').replaceWith(shipped);
 
   const stick = MOUNT.querySelector('.eg-stick');
   const copyA = MOUNT.querySelector('.eg-copy-a'), copyB = MOUNT.querySelector('.eg-copy-b');
@@ -499,5 +492,11 @@ const SHELL_Y = -0.55;   // near-centred, just clear of the copy
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { resize(); if (reduced) renderer.render(scene, camera); });   // the copy's rects move when the webfont lands
     if (reduced) { p = target; renderer.render(scene, camera); }
     else requestAnimationFrame(frame);
-  }).catch(err => { console.error('[eco-globe]', err); MOUNT.style.display = 'none'; });
+  }).catch(err => {
+    /* no data, no scene: hand the shipped copy back to the page's flow
+       (the #ecoGlobe > .eg-copy-a rule in ecosystem.html), h1 included */
+    console.error('[eco-globe]', err);
+    if (shipped) { shipped.removeAttribute('style'); MOUNT.replaceChildren(shipped); }
+    else MOUNT.style.display = 'none';
+  });
 }

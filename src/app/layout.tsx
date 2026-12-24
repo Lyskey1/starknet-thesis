@@ -37,6 +37,8 @@ const archivo = Archivo({
   subsets: ["latin"],
   axes: ["wdth"],
   display: "swap",
+  // not preloaded (2026-12-24): only the hero's General Sans Light is (src/views/home.tsx)
+  preload: false,
 });
 
 /** Nav link + Subscribe face: the mono uppercase eyebrow grammar the static
@@ -46,6 +48,8 @@ const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
   display: "swap",
+  // not preloaded (2026-12-24): only the hero's General Sans Light is (src/views/home.tsx)
+  preload: false,
 });
 
 /** Hero eyebrow / tag + stat face, per the Figma. */
@@ -57,7 +61,12 @@ const mulish = Mulish({
   preload: false,
 });
 
-export const metadata: Metadata = generateMetadata();
+/* No canonical or og:url at the layout level (2026-12-24): Next prints the
+   root URL without its trailing slash ("https://starknetthesis.io"), while the
+   sitemap, the JSON-LD and index.md's Link header all say
+   "https://starknetthesis.io/". The landing writes both tags itself
+   (src/views/home.tsx), and the 404 page now declares none. */
+export const metadata: Metadata = generateMetadata({ url: null });
 export const viewport: Viewport = generateViewport();
 
 export default function RootLayout({
