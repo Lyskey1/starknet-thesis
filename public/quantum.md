@@ -575,7 +575,7 @@ Mainnet: by 31 March 2027 (Q1 target)
 
 Q1 2027 target; counts to the quarter’s last day
 
-StarkWare’s goal for 2027 is post-quantum security across every component Starknet relies on. Four of the six remaining components can move on any path. The bridge and data availability reach it on Starknet’s own base layer, Starknet L1: testnet targeted within 45 days of the December 3, 2026 announcement, mainnet targeted for the first quarter of 2027. The design is subject to audits and governance votes, and no timeline is guaranteed.
+StarkWare’s goal for 2027 is post-quantum security across every component Starknet relies on. Four of the six remaining components do not depend on the base layer. The bridge and data availability reach it on Starknet’s own base layer, Starknet L1: testnet targeted within 45 days of the December 3, 2026 announcement, mainnet targeted for the first quarter of 2027. The design is subject to audits and governance votes, and no timeline is guaranteed.
 
 [Watch the road to Starknet L1 · 2 min 38](https://starknet-l1-history.vercel.app)
 
