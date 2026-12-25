@@ -21,7 +21,7 @@ export const siteConfig = {
   description: "Starknet is the one chain that sits in all three: private transfers for any token, hash-based post-quantum proofs, and native BTC staking. STRK ties them together.",
   /** The WebSite node's description, byte-identical to the one the six static
    * pages in public/ publish for the same @id (curly apostrophe included). */
-  siteDescription: "An independent thesis on Starknet’s three differentiators: private transfers via STRK20, a post-quantum proving system, and Bitcoin staking and DeFi (BTCFi).",
+  siteDescription: "A personal thesis on Starknet’s three differentiators: private transfers via STRK20, a post-quantum proving system, and Bitcoin staking and DeFi (BTCFi).",
   /**
    * Public origin, no trailing slash. Drives canonical URLs, OG tags, the
    * sitemap, and JSON-LD. Set `NEXT_PUBLIC_SITE_URL` in production.

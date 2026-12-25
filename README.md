@@ -2,7 +2,7 @@
 
 Live site: **https://starknetthesis.io**
 
-An independent research thesis by Lyskey on why privacy, quantum security and BTCFi converge on Starknet, and what STRK represents. Pages: [Privacy](https://starknetthesis.io/privacy), [Quantum](https://starknetthesis.io/quantum), [BTCFi](https://starknetthesis.io/btcfi), [STRK](https://starknetthesis.io/strk), [Ecosystem](https://starknetthesis.io/ecosystem), [Digest](https://starknetthesis.io/digest), [About](https://starknetthesis.io/about). For AI agents: [llms.txt](https://starknetthesis.io/llms.txt) and [thesis.json](https://starknetthesis.io/thesis.json).
+A personal research thesis by Lyskey on why privacy, quantum security and BTCFi converge on Starknet, and what STRK represents. Pages: [Privacy](https://starknetthesis.io/privacy), [Quantum](https://starknetthesis.io/quantum), [BTCFi](https://starknetthesis.io/btcfi), [STRK](https://starknetthesis.io/strk), [Ecosystem](https://starknetthesis.io/ecosystem), [Digest](https://starknetthesis.io/digest), [About](https://starknetthesis.io/about). For AI agents: [llms.txt](https://starknetthesis.io/llms.txt) and [thesis.json](https://starknetthesis.io/thesis.json).
 
 Two layers, one repo:
 

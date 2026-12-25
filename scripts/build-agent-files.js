@@ -645,12 +645,12 @@ function llms(results, DATA) {
     ecosystem: 'a directory of who to follow across the Starknet ecosystem: official accounts, StarkWare and Foundation voices, builders and community figures.',
     digest: 'weekly roundups, monthly recaps and research notes on the Starknet ecosystem, from the Starknet Research newsletter.',
     about: 'who writes the site, the disclosure, where every number comes from, how claims are checked and how to report an error.',
-    l1: 'an independent explainer of the proposed Starknet L1: why Starknet wants a base layer of its own, the four design principles, proof of work through merged mining with Bitcoin and its finality rule, what it would mean for STRK, what the public node code builds and does not yet, and a dated timeline, every claim sourced and marked as proposed.',
+    l1: 'an explainer of the proposed Starknet L1: why Starknet wants a base layer of its own, the four design principles, proof of work through merged mining with Bitcoin and its finality rule, what it would mean for STRK, what the public node code builds and does not yet, and a dated timeline, every claim sourced and marked as proposed.',
     answers: 'short, self-contained answers to common Starknet questions (privacy and STRK20, quantum security, Bitcoin on Starknet, STRK, Starknet L1), each under the question as its heading and linked to the section of the thesis page it comes from.',
   };
   const lines = [];
   lines.push('# Starknet Thesis', '');
-  lines.push(`> An independent research thesis arguing that Starknet differentiates on three pillars: privacy (private transfers, swaps and balances via the STRK20 standard), quantum security (a STARK proving system that is post-quantum by design, with the remaining surfaces tracked row by row against StarkWare’s public roadmap) and BTCFi (Bitcoin staking and DeFi, with BTC stakers taking a fixed 25% share of staking rewards). Written by ${AUTHOR}, in a personal capacity.`, '');
+  lines.push(`> A personal research thesis arguing that Starknet differentiates on three pillars: privacy (private transfers, swaps and balances via the STRK20 standard), quantum security (a STARK proving system that is post-quantum by design, with the remaining surfaces tracked row by row against StarkWare’s public roadmap) and BTCFi (Bitcoin staking and DeFi, with BTC stakers taking a fixed 25% share of staking rewards). Written by ${AUTHOR}, in a personal capacity.`, '');
   lines.push(`Every page has a Markdown copy, generated from the same sources as the page on every build. The copies are the preferred way for agents to read this site: they hold every tab panel and accordion body, keep each sourced claim’s source and check date, and carry no scripts or navigation. The whole site is also described as data in [thesis.json](${JSON_URL}).`, '');
   lines.push(`The site’s own disclosure: “${DISCLOSURE}”`, '');
   lines.push('## Pages', '');

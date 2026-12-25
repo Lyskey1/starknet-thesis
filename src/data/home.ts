@@ -230,7 +230,7 @@ export const homeFaq: FaqCopy = {
     {
       question: "Who writes this, and is it financial advice?",
       answer:
-        "Starknet Thesis is an independent, educational project by [Lyskey](https://x.com/Lyskey). It is not financial advice and is not affiliated with or endorsed by StarkWare. Always do your own research.",
+        "Starknet Thesis is a personal, educational project by [Lyskey](https://x.com/Lyskey), who works at StarkWare. It is not related to StarkWare in any way, and it is not financial advice. Always do your own research.",
     },
   ],
 };
@@ -239,7 +239,7 @@ export const homeFooter: FooterCopy = {
   wordmark: "Starknet Thesis",
   // the banner headline owns "Three forces, one chain, one ticker.", said
   // once per viewport; the identity block carries only the descriptive line
-  tagline: "The independent thesis on how Starknet makes crypto private, quantum-resistant and productive.",
+  tagline: "A personal thesis on how Starknet makes crypto private, quantum-resistant and productive.",
   columns: [
     {
       heading: "Thesis",
