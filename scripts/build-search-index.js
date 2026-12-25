@@ -290,12 +290,12 @@ function extractPage(pg, src, idPlan) {
     }
   }
 
-  /* btcfi: the network metric counts five tokens whose names live in the
-     TOKENS literal and the runtime tooltip; index the names on the metric */
+  /* btcfi: the network metric counts the TOKENS entries not marked
+     net: false (four, as Bitcoin Layers lists them); index their names */
   if (pg.page === 'btcfi') {
     const tok = src.match(/var TOKENS = \[([\s\S]*?)\];/);
     if (tok) {
-      const names = [...tok[1].matchAll(/name: '([^']+)'/g)].map(x => x[1]);
+      const names = [...tok[1].matchAll(/\{[^}]*\}/g)].filter(x => !/net:\s*false/.test(x[0])).map(x => (x[0].match(/name: '([^']+)'/) || [])[1]).filter(Boolean);
       const netMetric = entries.find(e => /BTC on Starknet network/i.test(e.title));
       if (netMetric && names.length) netMetric.body = cap(netMetric.body + ' · By token: ' + names.join(', '));
     }
