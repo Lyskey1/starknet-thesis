@@ -3183,6 +3183,26 @@ body.page-quantum{overflow-x:clip;}
    to a stack on narrow screens. The ticking text is tabular so the chip
    does not jitter as the minutes change. */
 .th-fl-cds{display:flex;flex-wrap:wrap;gap:10px 18px;padding:0 14px 13px;}
+/* NEXT STEP row of the Destination (2026-12-25): label and countdowns on the
+   left, the framed preview of the L1 story site on the right; stacked on
+   narrow screens */
+.th-fl-next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:18px 28px;align-items:start;padding:2px 14px 16px;}
+.th-fl-next .th-fl-cds{padding:0;flex-direction:column;gap:12px;}
+.th-fl-next-k{margin:0;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--th-muted);}
+.th-fl-next-t{margin:3px 0 12px;font-family:'General Sans',sans-serif;font-weight:600;font-size:17px;line-height:1.2;color:var(--th-ink);}
+.th-l1pv{display:flex;flex-direction:column;gap:8px;min-width:0;}
+.th-l1pv-frame{position:relative;display:block;aspect-ratio:16 / 9;overflow:hidden;border-radius:10px;border:1px solid color-mix(in srgb,var(--th-done) 30%,transparent);background:#000;}
+.th-l1pv-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+.th-l1pv-frame iframe{position:absolute;left:0;top:0;width:1280px;height:720px;border:0;transform-origin:0 0;transform:scale(var(--l1pv-s,.33));pointer-events:none;opacity:0;transition:opacity .5s ease;background:#000;}
+.th-l1pv-frame.is-live iframe{opacity:1;}
+.th-l1pv-hit{position:absolute;inset:0;z-index:2;border-radius:inherit;}
+.th-l1pv-hit:focus-visible{outline:2px solid var(--th-done);outline-offset:3px;}
+.th-l1pv-frame:hover{border-color:var(--th-done);}
+.th-l1pv-cap{align-self:flex-start;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.04em;color:var(--th-done);text-decoration:none;}
+.th-l1pv-cap:hover{text-decoration:underline;text-underline-offset:3px;}
+.th-l1pv-cap:focus-visible{outline:2px solid var(--th-done);outline-offset:3px;}
+@media(max-width:820px){.th-fl-next{grid-template-columns:1fr;}.th-l1pv{max-width:460px;}}
+@media(prefers-reduced-motion:reduce){.th-l1pv-frame iframe{transition:none;}}
 .th-fl-cd{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;}
 .th-fl-cd-chip{font-variant-numeric:tabular-nums;}
 .th-fl-cd-cap{margin:0;max-width:none;opacity:1;font-family:'IBM Plex Mono',monospace;font-size:11px;line-height:1.4;color:var(--th-muted);}
@@ -3604,7 +3624,7 @@ body.page-quantum{overflow-x:clip;}
     <div class="th-band th-band-dest">
       <div class="th-fl th-band-blk">
       <div class="th-fl-node th-dest" style="--ac:var(--th-done)">
-        <div class="th-fl-headrow"><div class="th-fl-txt"><div class="th-fl-phase">Destination</div><div class="th-fl-title">Full post-quantum security</div></div><span class="th-fl-time" data-perish="l1-tag-destination">2027 target</span><span class="th-fl-chev">&#9656;</span></div>
+        <div class="th-fl-headrow"><div class="th-fl-txt"><div class="th-fl-phase">Destination</div><div class="th-fl-title">Full post-quantum security and AI-ready</div></div><span class="th-fl-time" data-perish="l1-tag-destination">2027 target</span><span class="th-fl-chev">&#9656;</span></div>
         <!-- THE CALENDAR DESTINATION IS GONE, deliberately (2026-09-09). This read
        "Target ~2027" with "ahead of the industry's 2029 horizon". Neither is
        supportable: the published roadmap gives RELATIVE phase estimates from
@@ -3650,11 +3670,33 @@ body.page-quantum{overflow-x:clip;}
        day ("about 45 days"). Mainnet: the last second of Q1 2027.
        The pill under the paragraph links the author's animated recap of the
        L1 story (starknet-l1-history.vercel.app). -->
-        <div class="th-fl-cds">
-          <div class="th-fl-cd"><span class="th-fl-time th-fl-cd-chip" style="--ac:var(--th-dev)"><span class="th-fl-cd-txt">Testnet: estimated 18 January 2027</span><span class="th-fl-cd-live" aria-hidden="true" data-cd-to="2027-01-18T00:00:00Z" data-cd-k="Testnet" hidden></span></span><p class="th-fl-cd-cap">estimate: about 45 days from the December 3 announcement</p></div>
-          <div class="th-fl-cd"><span class="th-fl-time th-fl-cd-chip" style="--ac:var(--th-dev)"><span class="th-fl-cd-txt">Mainnet: by 31 March 2027 (Q1 target)</span><span class="th-fl-cd-live" aria-hidden="true" data-cd-to="2027-03-31T23:59:59Z" data-cd-k="Mainnet" hidden></span></span><p class="th-fl-cd-cap">Q1 2027 target; counts to the quarter’s last day</p></div>
+        <!-- NEXT STEP (2026-12-25, owner's review): the two countdowns said
+             "Testnet" and "Mainnet" with no subject. They now sit under a
+             "Next step: Starknet L1" label and name the network, beside a
+             framed preview of the L1 story site. The preview is the poster
+             image until the block nears the viewport on a wide screen; then
+             the live site loads in a frame drawn at 1280 x 720 and scaled
+             down, with no pointer events: a link covers it and opens the
+             site itself in a new tab. Phones, reduced motion and data saver
+             keep the poster. -->
+        <div class="th-fl-next">
+          <div class="th-fl-next-txt">
+            <p class="th-fl-next-k">Next step</p>
+            <p class="th-fl-next-t">Starknet L1</p>
+            <div class="th-fl-cds">
+              <div class="th-fl-cd"><span class="th-fl-time th-fl-cd-chip" style="--ac:var(--th-dev)"><span class="th-fl-cd-txt">Starknet L1 testnet: estimated 18 January 2027</span><span class="th-fl-cd-live" aria-hidden="true" data-cd-to="2027-01-18T00:00:00Z" data-cd-k="L1 testnet" hidden></span></span><p class="th-fl-cd-cap">estimate: about 45 days from the December 3 announcement</p></div>
+              <div class="th-fl-cd"><span class="th-fl-time th-fl-cd-chip" style="--ac:var(--th-dev)"><span class="th-fl-cd-txt">Starknet L1 mainnet: by 31 March 2027 (Q1 target)</span><span class="th-fl-cd-live" aria-hidden="true" data-cd-to="2027-03-31T23:59:59Z" data-cd-k="L1 mainnet" hidden></span></span><p class="th-fl-cd-cap">Q1 2027 target; counts to the quarter&rsquo;s last day</p></div>
+            </div>
+          </div>
+          <div class="th-l1pv">
+            <div class="th-l1pv-frame" id="l1Preview" data-src="https://starknet-l1-history.vercel.app/?preview=1">
+              <img src="assets/img/l1-history-card.jpg" alt="" width="800" height="420" loading="lazy" decoding="async">
+              <a class="th-l1pv-hit" href="https://starknet-l1-history.vercel.app/" target="_blank" rel="noopener" data-umami-event="l1-story-destination" aria-label="Open Starknet L1: the story so far, a 2 min 38 film, in a new tab"></a>
+            </div>
+            <a class="th-l1pv-cap" href="https://starknet-l1-history.vercel.app/" target="_blank" rel="noopener" data-umami-event="l1-story-destination">Starknet L1: the story so far &middot; 2 min 38&nbsp;&#8599;</a>
+          </div>
         </div>
-        <div class="th-fl-detail"><p>StarkWare’s goal for 2027 is post-quantum security across every component Starknet relies on. Four of the six remaining components do not depend on the base layer. The bridge and data availability reach it on Starknet’s own base layer, Starknet L1: testnet targeted within 45 days of the December 3, 2026 announcement, mainnet targeted for the first quarter of 2027. The design is subject to audits and governance votes, and no timeline is guaranteed.</p><a class="th-fl-time th-fl-pill" href="https://starknet-l1-history.vercel.app" target="_blank" rel="noopener" data-umami-event="l1-story-destination">Watch the road to Starknet L1 · 2 min 38&nbsp;&#8599;</a></div>
+        <div class="th-fl-detail"><p>StarkWare’s goal for 2027 is post-quantum security across every component Starknet relies on. Four of the six remaining components do not depend on the base layer. The bridge and data availability reach it on Starknet’s own base layer, Starknet L1: testnet targeted within 45 days of the December 3, 2026 announcement, mainnet targeted for the first quarter of 2027. The design is subject to audits and governance votes, and no timeline is guaranteed.</p></div>
       </div>
       </div>
     </div>
@@ -6003,6 +6045,35 @@ var VIDEOS = [
       if(!wasOpen) n.classList.add('th-open');
     });
   });
+})();
+/* L1 STORY PREVIEW (2026-12-25): the poster becomes the live site, scaled,
+   once the Destination nears the viewport. Wide screens only, never under
+   reduced motion or data saver. The frame takes no pointer events: the
+   link over it opens the site in a new tab. */
+(function(){
+  var box = document.getElementById('l1Preview');
+  if(!box || !('IntersectionObserver' in window) || !('ResizeObserver' in window)) return;
+  var mq = window.matchMedia ? matchMedia('(min-width: 900px)') : null;
+  var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var save = navigator.connection && navigator.connection.saveData;
+  if(!mq || !mq.matches || rm || save) return;
+  function fit(){ box.style.setProperty('--l1pv-s', (box.clientWidth / 1280).toFixed(4)); }
+  var io = new IntersectionObserver(function(en){
+    if(!en[en.length - 1].isIntersecting) return;
+    io.disconnect();
+    var f = document.createElement('iframe');
+    f.src = box.getAttribute('data-src');
+    f.title = 'Preview of Starknet L1: the story so far';
+    f.setAttribute('tabindex', '-1');
+    f.setAttribute('aria-hidden', 'true');
+    f.setAttribute('loading', 'lazy');
+    f.setAttribute('sandbox', 'allow-scripts allow-same-origin');
+    f.addEventListener('load', function(){ box.classList.add('is-live'); });
+    fit();
+    box.insertBefore(f, box.querySelector('.th-l1pv-hit'));
+    new ResizeObserver(fit).observe(box);
+  }, { rootMargin: '300px 0px' });
+  io.observe(box);
 })();
 /* TH-FL COUNTDOWNS (2026-12-24), the Destination's two target dates: days,
    hours, minutes, once a minute. The static date stays for screen readers
