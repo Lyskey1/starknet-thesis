@@ -2128,6 +2128,30 @@
 .bmsec .bm-bleed{flex:none;}
 .bmsec .tl-section{flex:none;}
 </style>
+<style id="chart-hud-phone">
+/* (2026-12-25) the chart's toggle and legend on a phone. .bfc-hud floats
+   top right over the plot (absolute), which works at desktop width. Below
+   ~640px the row has less room than the toggle plus the legend need, so the
+   flex row squeezed the toggle to ~95px, the buttons wrapped into a column
+   (styles.css wraps them under 420px) and the whole stack sat on top of the
+   chart. Here the HUD joins the flow above the plot: toggle on its own full
+   width row, two equal buttons on one line, legend on the row under it. */
+@media (max-width:640px){
+  .page-btcfi .bfc-hud{position:static;flex-direction:column;align-items:stretch;gap:12px;margin:0 0 14px}
+  .page-btcfi .bfc-hud .chart-toggle{display:flex;width:100%;flex-wrap:nowrap}
+  .page-btcfi .bfc-hud .chart-toggle .toggle-btn{flex:1 1 0;min-width:0;min-height:40px;padding:10px 4px;
+    font-size:11px;letter-spacing:0;white-space:nowrap}
+  .page-btcfi .bfc-legend{gap:18px}
+  /* the phone-size axis labels ($0.001 in the cost view) are wider than the
+     plot's left margin: let them run into the card's padding, not get cut */
+  .page-btcfi #scaleChart{overflow:visible}
+}
+@media (max-width:560px){
+  /* at the phone label sizes the cost view's volatile note met the DEC 2026
+     / PROJECTION row above it: one row lower */
+  .page-btcfi .bfc-vol{transform:translateY(16px)}
+}
+</style>
 <script defer src="js/staking-config.js"></script>
 <script src="js/admin-gate.js"></script>
 </head>
