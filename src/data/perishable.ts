@@ -44,8 +44,8 @@ export const PERISHABLE = {
   "btc-largest-asset": {
     text: "crypto’s largest asset",
     src: "https://coinmarketcap.com/",
-    checked: "2026-09-08",
-    breaks: "2026-12-08",
+    checked: "2026-12-25",
+    breaks: "2027-03-25",
   },
   /* Section 01's quantum panel, the running-accounts half (2026-09-10).
      Supersedes "pq-accounts-mainnet", whose wording ("have been demonstrated
@@ -111,6 +111,19 @@ export const PERISHABLE = {
      Cloud migration timeline the quantum page links (it carries no data-src
      of its own for this claim). The text is filled from the Q-day constant
      at render (src/lib/data/qday.ts). */
+  /* The December 2026 acceleration (owner's review, 2026-12-25), worded as
+     the quantum page words it: Anthropic and OpenAI said unreleased models
+     found weaknesses in some of the cryptography that protects internet
+     traffic and brought their own migrations to the first half of 2027;
+     Cloudflare moved its own deadline from 2029 to 2027. The findings do not
+     affect NIST's post-quantum standards: never write that AI broke them. */
+  "ai-migrations-2027": {
+    text: "pulled their own migrations forward to 2027",
+    src: "https://www.anthropic.com/news/joint-statement-cryptography",
+    alsoSrc: ["https://blog.cloudflare.com/project-quantum-leap/"],
+    checked: "2026-12-24",
+    breaks: "2027-06-30",
+  },
   "qday-timeline": {
     text: "around {QDAY_YEAR}",
     src: "https://blog.google/innovation-and-ai/technology/safety-security/cryptography-migration-timeline/",
@@ -130,8 +143,8 @@ export const PERISHABLE = {
   "privacy-cheapest-fees": {
     text: "the cheapest privacy fees on the market",
     src: "owner",
-    checked: "2026-09-10",
-    breaks: "2026-12-09",
+    checked: "2026-12-25",
+    breaks: "2027-03-25",
     note: "owner-sourced comparative claim; replace with a public comparison when available",
   },
   /* APP REVENUE on the hero band: chain-level app revenue for Starknet from

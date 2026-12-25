@@ -117,11 +117,13 @@ export const homeProblems: ProblemsCopy = {
       heading: "Quantum will break most chains.",
       body:
         "Every major chain signs with elliptic-curve cryptography, and a working quantum computer " +
-        "breaks it. While most chains will have to migrate everything, Starknet has already done " +
+        "breaks it. AI is moving the deadline up: in December 2026, AI models at Anthropic and OpenAI " +
+        "found weaknesses in some of the cryptography that protects the internet, and both labs, with " +
+        "Cloudflare, [[ai-migrations-2027]]. While most chains will have to migrate everything, Starknet has already done " +
         "most of the work: its proofs are hash-based, which is post-quantum by construction, " +
         "account abstraction lets a wallet migrate in a single transaction, and " +
-        "[[pq-accounts-running]]. For the rest, [[pq-roadmap-public]]. Next: [[l1-vision]] ([explainer](/l1)).",
-      statLabel: "STRK per post-quantum account tx",
+        "[[pq-accounts-running]]. For the rest, [[pq-roadmap-public]]. Next: [[l1-vision]].",
+      // no stat line and no "(explainer)" link since the owner's review of 2026-12-25
       close: "Starknet has been waiting for it.",
       link: { label: "Read Quantum", href: "/quantum" },
     },
@@ -131,7 +133,9 @@ export const homeProblems: ProblemsCopy = {
       body:
         "Bitcoin is [[btc-largest-asset]] and most of it sits idle. Starknet built the perfect " +
         "ecosystem for it: native staking, lending and borrowing, swaps, perps, options and yield, " +
-        "with BTC as collateral throughout.",
+        "with BTC as collateral throughout. Bitcoin also helps secure Starknet: BTC stakers hold a " +
+        "protocol-fixed 25% of staking power today, and the proposed Starknet L1 would be secured by " +
+        "proof of work through merged mining with Bitcoin, the same hashes counting for both networks.",
       // no stat line: the btcfi page's BTC figures live in an inline fetch engine
       // with an inline seed, not in a data module this build can read
       close: "Starknet puts it to work.",
@@ -151,8 +155,9 @@ export const homeTicker: TickerCopy = {
   body:
     "Onchain privacy, Bitcoin put to work in DeFi, and quantum resistance as the long-term bet: " +
     "all three run on Starknet, and STRK is the asset that captures all of it. It secures the " +
-    "network, pays the fees, gas and privacy fees alike, and governs the protocol. Put simply, " +
-    "STRK captures the demand the thesis creates.",
+    "network, pays the fees, gas and privacy fees alike, and governs the protocol. On the proposed " +
+    "Starknet L1, STRK would also be the native asset and the block reward paid to the Bitcoin " +
+    "miners who secure it. Put simply, STRK captures the demand the thesis creates.",
   link: { label: "What STRK does across the network", href: "/strk" },
 };
 
@@ -207,7 +212,7 @@ export const homeFaq: FaqCopy = {
          (public/js/qday-config.js through src/lib/data/qday.ts), filled into
          the claim's text by the view; nothing here types it. */
       answer:
-        "Governments, Big Tech and researchers are converging on the same timeline, [[qday-timeline]], for when quantum computers break today’s elliptic-curve cryptography. While most chains will have to migrate everything, Starknet has already done most of the work: its proofs are hash-based, which is post-quantum by construction, account abstraction allows wallets to migrate in a single transaction, and [[pq-accounts-running]]. For the rest, [[pq-roadmap-public]]. Next: [[l1-vision]].",
+        "Governments, Big Tech and researchers had converged on the same timeline, [[qday-timeline]], for when quantum computers break today’s elliptic-curve cryptography. AI is now moving that deadline up: in December 2026, AI models at Anthropic and OpenAI found weaknesses in some of the cryptography that protects the internet, and both labs, with Cloudflare, [[ai-migrations-2027]]. While most chains will have to migrate everything, Starknet has already done most of the work: its proofs are hash-based, which is post-quantum by construction, account abstraction allows wallets to migrate in a single transaction, and [[pq-accounts-running]]. For the rest, [[pq-roadmap-public]]. Next: [[l1-vision]].",
       cta: { label: "Read Quantum", href: "/quantum" },
     },
     {
@@ -219,7 +224,7 @@ export const homeFaq: FaqCopy = {
     {
       question: "Where does STRK come in?",
       answer:
-        "STRK secures the network through staking, pays for gas and for privacy fees, and governs the protocol. Every one of the three narratives routes value through the same asset.",
+        "STRK secures the network through staking, pays for gas and for privacy fees, and governs the protocol. On the proposed Starknet L1, secured by merged mining with Bitcoin, STRK would be the native asset and the block reward paid to miners. Every one of the three narratives routes value through the same asset.",
       cta: { label: "Read STRK", href: "/strk" },
     },
     {
