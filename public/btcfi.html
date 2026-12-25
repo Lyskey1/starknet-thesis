@@ -2768,7 +2768,7 @@
            section h2, and its accent span was the block's second highlight.
            The scale block starts at its copy; the column's space-between keeps
            the paragraph against the chart beside it. -->
-      <p class="scale-intro">Bitcoin’s base layer is capped at around 7 transactions per second, by design, and that’s a feature, not a bug: it keeps Bitcoin decentralized and secure. But it means everyday use of BTC has to happen somewhere else. Its fees are also unpredictable, spiking as high as ~$128 during the April 2024 halving. Starknet gives BTC that room: a capacity of about 1,000 TPS as of August 2026, a roadmap toward 10,000+, and fees around $0.01.</p>
+      <p class="scale-intro">Bitcoin’s base layer is capped at around 7 transactions per second, by design, and that’s a feature, not a bug: it keeps Bitcoin decentralized and secure. But it means everyday use of BTC has to happen somewhere else. Its fees are also unpredictable, spiking as high as ~$128 during the April 2024 halving. Starknet gives BTC that room: a capacity of over 1,000 TPS as of December 2026, a roadmap toward 10,000+, and fees around $0.01.</p>
 
       <!-- THE INSTRUMENT PANEL. Not two rival lines: in each view one series
            is a BOUND and the other a TRAJECTORY, and they speak different
@@ -2807,7 +2807,7 @@
           </div>
         </div>
 
-        <svg id="scaleChart" viewBox="0 0 900 480" role="img" aria-label="Throughput capacity over time, log scale: Starknet's capacity from 1 TPS in September 2022 to about 1,000 TPS in August 2026, projected toward 10,000+; Bitcoin's base layer holds a ceiling of about 7 TPS"></svg>
+        <svg id="scaleChart" viewBox="0 0 900 480" role="img" aria-label="Throughput capacity over time, log scale: Starknet's capacity from 1 TPS in September 2022 to over 1,000 TPS in December 2026, projected toward 10,000+; Bitcoin's base layer holds a ceiling of about 7 TPS"></svg>
         <div class="bfc-today" id="bfcToday" aria-hidden="true"><i></i>      </div>
       <!-- the chart's data, readable and searchable; the panel is decoration
            over these numbers -->
@@ -2823,7 +2823,7 @@
           <tr><td>December 2023</td><td>18</td><td>about 7</td><td>about $2 to $15</td><td>$0.05</td><td>realized</td></tr>
           <tr><td>April 2024 (halving)</td><td>70</td><td>about 7</td><td>spiked to about $128 average</td><td>$0.02</td><td>realized</td></tr>
           <tr><td>2025</td><td>85</td><td>about 7</td><td>volatile, about $1 to $22</td><td>under $0.01</td><td>realized</td></tr>
-          <tr><td>August 2026</td><td>about 1,000 capacity, about 140 times Bitcoin’s ceiling</td><td>about 7</td><td>volatile, unpredictable</td><td>under $0.01</td><td>realized</td></tr>
+          <tr><td>December 2026</td><td>over 1,000 capacity, more than 140 times Bitcoin’s ceiling</td><td>about 7</td><td>volatile, unpredictable</td><td>under $0.01</td><td>realized</td></tr>
           <tr><td>2027 and beyond</td><td>10,000 and above</td><td>about 7</td><td>volatile, can spike far higher</td><td>under $0.01</td><td>projection</td></tr>
         </tbody>
       </table></div>
@@ -3612,12 +3612,12 @@
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var W = 900, H = 480, L = 64, R = 856, T = 36, B = 402;
-  var T0 = 2022.72, T1 = 2028.0, TODAY = 2026.64;
+  var T0 = 2022.72, T1 = 2028.0, TODAY = 2026.98;
 
   /* Starknet throughput trajectory. Dates are the old chart's own labels
      made proportional (Sep 22 / Mar 23 / Dec 23 / Jan 24 / 2025), then:
-     ~1K TPS is the August 2026 CAPACITY figure (starknet.io, "handles 1,000+
-     TPS"), not usage: /strk shows real usage far below it. The late-2026
+     1K+ TPS is the CAPACITY figure (starknet.io, "handles 1,000+ TPS"; the
+     owner dated it December 2026 on 2026-12-25), not usage: /strk shows real usage far below it. The late-2026
      ~4K projection point was dropped on 2026-12-24: its date has come and no
      source on the page shows it met. TODAY stays the constant's name but the
      divider is labelled with its date. 10K+ is the decentralization roadmap's
@@ -3630,7 +3630,7 @@
     { t: 2023.92, v: 18,    l: '18' },
     { t: 2024.04, v: 70,    l: '70' },
     { t: 2025.2,  v: 85,    l: '85' },
-    { t: TODAY,   v: 1000,  l: '~1K', today: true },
+    { t: TODAY,   v: 1000,  l: '1K+', today: true },
     { t: 2027.6,  v: 10000, l: '10K+', proj: true }
   ];
 
@@ -3651,7 +3651,7 @@
   ];
   /* index-to-year anchors; index 3 sits at the April 2024 halving so the
      spike lands where it happened */
-  var ANCH = [2022.72, 2023.17, 2023.92, 2024.3, 2025.2, TODAY, 2027.0, 2028.0];
+  var ANCH = [2022.72, 2023.17, 2023.92, 2024.3, 2025.2, TODAY, 2027.5, 2028.0];
   function tOf(xi) {
     var i = Math.min(Math.floor(xi), ANCH.length - 2);
     return ANCH[i] + (ANCH[i + 1] - ANCH[i]) * (xi - i);
@@ -3660,7 +3660,7 @@
   var CFG = {
     tps:  { logMin: 0,  logMax: 4.15,
             grid: [[1,'1'],[10,'10'],[100,'100'],[1000,'1K'],[10000,'10K']],
-            aria: "Throughput capacity over time, log scale: Starknet’s capacity from 1 TPS in September 2022 to about 1,000 TPS in August 2026, projected toward 10,000 plus; Bitcoin’s base layer holds a ceiling of about 7 TPS" },
+            aria: "Throughput capacity over time, log scale: Starknet’s capacity from 1 TPS in September 2022 to over 1,000 TPS in December 2026, projected toward 10,000 plus; Bitcoin’s base layer holds a ceiling of about 7 TPS" },
     cost: { logMin: -3, logMax: 2.45,
             grid: [[0.001,'$0.001'],[0.01,'$0.01'],[0.1,'$0.10'],[1,'$1'],[10,'$10'],[100,'$100']],
             aria: "Cost per transfer over time, log scale: Bitcoin’s fee is volatile, spiking to about 128 dollars average at the April 2024 halving and unpredictable ahead; Starknet holds near one cent" }
@@ -3722,7 +3722,7 @@
     var tx = xT(TODAY);
     g.appendChild(el('rect', { x: tx, y: T, width: R - tx, height: B - T }, 'bfc-projzone'));
     g.appendChild(el('line', { x1: tx, y1: T, x2: tx, y2: B }, 'bfc-projdiv'));
-    g.appendChild(txt(tx - 7, T + 13, 'AUG 2026', 'bfc-todaylab', 'end'));
+    g.appendChild(txt(tx - 7, T + 13, 'DEC 2026', 'bfc-todaylab', 'end'));
     g.appendChild(txt(tx + 8, T + 13, 'PROJECTION', 'bfc-projlab'));
   }
 
