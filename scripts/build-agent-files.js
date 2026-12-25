@@ -50,7 +50,6 @@ const PAGES = [
   { slug: 'ecosystem', file: 'ecosystem.html', md: 'ecosystem.md', route: '/ecosystem', label: 'Ecosystem' },
   { slug: 'digest', file: 'digest.html', md: 'digest.md', route: '/digest', label: 'Digest', live: true },
   { slug: 'about', file: 'about.html', md: 'about.md', route: '/about', label: 'About' },
-  { slug: 'l1', file: 'l1.html', md: 'l1.md', route: '/l1', label: 'Starknet L1' },
   { slug: 'answers', file: 'answers.html', md: 'answers.md', route: '/answers', label: 'Answers' },
 ];
 const pageUrl = (p) => ORIGIN + (p.route === '/' ? '/' : p.route);
@@ -262,7 +261,6 @@ const PAGE_OPTS = {
   ecosystem: { exclude: ['#ecoSubnav', '#ecoModal', '.eco-modal-backdrop', '.eco-admin'] },
   digest: { exclude: ['#recapEmpty', '#recapMore'] },
   about: { exclude: [] },
-  l1: { exclude: [] },
   answers: { exclude: [] },
 };
 /* .pg-meta: the byline and date under each h1; the copy's header already
@@ -645,7 +643,6 @@ function llms(results, DATA) {
     ecosystem: 'a directory of who to follow across the Starknet ecosystem: official accounts, StarkWare and Foundation voices, builders and community figures.',
     digest: 'weekly roundups, monthly recaps and research notes on the Starknet ecosystem, from the Starknet Research newsletter.',
     about: 'who writes the site, the disclosure, where every number comes from, how claims are checked and how to report an error.',
-    l1: 'an explainer of the proposed Starknet L1: why Starknet wants a base layer of its own, the four design principles, proof of work through merged mining with Bitcoin and its finality rule, what it would mean for STRK, what the public node code builds and does not yet, and a dated timeline, every claim sourced and marked as proposed.',
     answers: 'short, self-contained answers to common Starknet questions (privacy and STRK20, quantum security, Bitcoin on Starknet, STRK, Starknet L1), each under the question as its heading and linked to the section of the thesis page it comes from.',
   };
   const lines = [];

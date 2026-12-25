@@ -41,7 +41,6 @@ const PAGES = [
   { file: 'ecosystem.html', page: 'ecosystem', label: 'Ecosystem' },
   { file: 'digest.html', page: 'digest', label: 'Digest' },
   { file: 'about.html', page: 'about', label: 'About' },
-  { file: 'l1.html', page: 'l1', label: 'Starknet L1' },
   { file: 'answers.html', page: 'answers', label: 'Answers' },
 ];
 

@@ -1,6 +1,13 @@
 import type { NextConfig } from "next";
 
-const STATIC_PAGES = ["privacy", "quantum", "btcfi", "strk", "ecosystem", "digest", "about", "l1", "answers"];
+const STATIC_PAGES = ["privacy", "quantum", "btcfi", "strk", "ecosystem", "digest", "about", "answers"];
+
+/* (2026-12-25, owner's call) The site's own Starknet L1 page is retired: the
+   L1 story lives on its own site, and every old address of the page answers
+   with a permanent redirect to it. Anything on this site that points to
+   Starknet L1 uses this address. */
+const L1_HISTORY = "https://starknet-l1-history.vercel.app/";
+const L1_OLD_PATHS = ["/l1", "/l1.html", "/l1.md"];
 
 /* (2026-12-24) The production alias that Vercel gives every project. It
    served a full second copy of the site; it now answers with a permanent
@@ -38,6 +45,7 @@ const nextConfig: NextConfig = {
         destination: "https://starknetthesis.io/:path*",
         permanent: true,
       },
+      ...L1_OLD_PATHS.map((source) => ({ source, destination: L1_HISTORY, permanent: true })),
       ...STATIC_PAGES.map((page) => ({ source: `/${page}.html`, destination: `/${page}`, permanent: true })),
     ];
   },
