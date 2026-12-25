@@ -600,7 +600,15 @@ function main() {
     name: 'Starknet Thesis',
     url: ORIGIN + '/',
     description: home.facts.description,
-    author: { name: AUTHOR, url: 'https://x.com/Lyskey' },
+    /* (2026-12-26, owner's call) the same author facts as the pages' JSON-LD
+       (src/data/schema-person.json): employer named, site stated as personal */
+    author: {
+      name: AUTHOR,
+      url: 'https://x.com/Lyskey',
+      website: 'https://lyskey.io/',
+      worksFor: 'StarkWare',
+      note: 'Starknet Thesis is a personal project, not related to StarkWare.',
+    },
     disclosure: DISCLOSURE,
     generated,
     pages: results.map((r) => ({
