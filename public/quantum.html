@@ -537,19 +537,10 @@ body.page-quantum { --qh-ai: #cfe0ff; --qh-ai-rgb: 207, 224, 255; --qh-ai-dust: 
   .qh-sig-list { grid-template-columns: minmax(0, 1fr); }
 }
 /* THE SHORT ANSWER under the hero: a mono question, four lines of answer */
-.qh-answer { padding: 6px 0 60px; }
-.qh-answer-in { width: calc(100% - 48px); max-width: 1392px; margin: 0 auto; }
-.qh-answer-q { margin: 0 0 12px; padding: 0; font-family: var(--mono); font-weight: 500; font-size: 12px; line-height: 1.4;
-  letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
-.qh-answer-a { margin: 0; max-width: 880px; font-family: var(--sans); font-weight: 300; font-size: max(1.06vw, 16px);
-  line-height: 1.7; color: rgba(250, 250, 250, .72); }
-.qh-answer-a b { font-weight: 500; color: #fafafa; }
-.qh-answer-a a { color: #fafafa; text-decoration: underline; text-decoration-color: rgba(var(--accent-rgb), .7);
-  text-underline-offset: 3px; text-decoration-thickness: 1px; }
-.qh-answer-a a:hover { text-decoration-color: var(--accent); }
-.qh-answer-a a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-@media (max-width: 980px) { .qh-answer-in { width: auto; margin: 0 1.5rem; } .qh-answer { padding-top: 10px; } }
-@media (max-width: 380px) { .qh-answer-in { margin: 0 1.25rem; } }
+/* the hero strip carries one line since 2026-12-25 (no countdown): it sits on
+   the right on desktop, and the strip is as tall as that line on a phone */
+.qhx-wrap > .qhx-strip { justify-content: flex-end; }
+@media (max-width: 980px) { .qhx-wrap > .qhx-strip { height: auto; padding-bottom: 1.25rem; } }
 </style>
 </head>
 <body class="page-quantum">
@@ -606,7 +597,7 @@ body.page-quantum { --qh-ai: #cfe0ff; --qh-ai-rgb: 207, 224, 255; --qh-ai-dust: 
         <p class="hero-eyebrow">The quantum reckoning, accelerated by AI</p>
         <h1 id="quantum-will-break-most-chains-starknet" class="hero-title vch-title">Quantum will break most chains. Starknet has been <em>waiting for it.</em></h1>
         <!-- PAGE-META:START --><!-- PAGE-META:END -->
-        <p class="hero-subtitle vch-sub">Governments, Big Tech and researchers are converging on the same timeline for when quantum breaks today’s cryptography. Since late 2026, AI is pulling it closer: models now find new attacks and make known ones cheaper. When it arrives, nearly every onchain wallet is exposed. For most of crypto, this is a threat. For Starknet, it highlights the strength of its architecture.</p>
+        <p class="hero-subtitle vch-sub">Governments, Big Tech and researchers are converging on the same timeline for when quantum breaks today’s cryptography. Since late 2026, AI is pulling it closer: models now find new attacks and make known ones cheaper. When a quantum computer breaks today’s cryptography, nearly every onchain wallet is exposed. For most of crypto, this is a threat. For Starknet, it highlights the strength of its architecture.</p>
         <!-- main's CTA pair, back on the site's glass tier (PART 1,
              2026-09-06): the fault line lands on section 02 (its stepper
              opens on step 01), readiness lands on section 03.
@@ -616,7 +607,6 @@ body.page-quantum { --qh-ai: #cfe0ff; --qh-ai-rgb: 207, 224, 255; --qh-ai-dust: 
         <div class="qhx-ctas">
           <a class="qhx-cta dg-glass dg-glass--primary" href="#q-day-and-the-fault-line">See the fault line</a>
           <a class="qhx-cta dg-glass" href="#head-start-01">How Starknet is ready</a>
-          <a class="qhx-link" href="#then-ai-moved-the-clock">Why AI moved the clock<i aria-hidden="true">&#8599;</i></a>
         </div>
       </div>
       <!-- SIGNALS (2026-12-24, the approved mockup: option B, signals on,
@@ -642,42 +632,14 @@ body.page-quantum { --qh-ai: #cfe0ff; --qh-ai-rgb: 207, 224, 255; --qh-ai-dust: 
       </div>
     </div>
     <div class="qhx-strip">
-      <!-- main's live countdown to 2029 on the strip's fixed geometry
-           (2026-09-06): four tracks, DAYS / HRS / MIN / SEC, written by the
-           same tick that drives the Q-day section (target 2029-01-01T00:00Z,
-           one clock, readouts that cannot disagree). The eyebrow line is
-           main's own label, absolutely positioned inside the strip's top
-           padding band so the value baseline stays untouched; the year is
-           written by the timer from the same target constant. -->
-      <p class="qhx-cdlab">The industry’s converging deadline <span aria-hidden="true">/</span> <b data-qd-year>2029</b></p>
-      <!-- (2026-12-24) the no-JS value: days as of the edit (24 December
-           2026, 738 whole days to the target); hours, minutes and seconds
-           ship empty and their labels wait (CSS, :has) until the tick fills
-           them, instead of a frozen 00 00 00. The digits' struts keep the
-           row's height, so the fill moves nothing. -->
-      <ul class="qhx-stats">
-        <li><b data-qd-days>738</b><span>Days</span></li>
-        <li><b data-qd-hrs></b><span>Hrs</span></li>
-        <li><b data-qd-min></b><span>Min</span></li>
-        <li><b data-qd-sec></b><span>Sec</span></li>
-      </ul>
-      <a class="qh-ai-chip" href="#then-ai-moved-the-clock"><i aria-hidden="true"></i>AI signal · the deadline is moving up</a>
+      <!-- 2026-12-25, owner's review: the "converging deadline / 2029" label, the
+           countdown and the AI chip are gone (the deadline keeps moving); the
+           strip carries the closing line alone. -->
       <p class="qhx-turn">Starknet will be ready before Q-day</p>
     </div>
   </div>
 </div>
 
-<!-- THE SHORT ANSWER (2026-12-24): the question in the page title, answered
-     in four lines right under the hero, from the page's own claims only:
-     the readiness register (section 03), the Foundation row (STARK prover,
-     hash-based), the Accounts row and the 17 December news item (Bramble).
-     It links to the register for the detail. -->
-<div class="qh-answer" role="region" aria-labelledby="is-starknet-quantum-resistant">
-  <div class="qh-answer-in">
-    <h2 id="is-starknet-quantum-resistant" class="qh-answer-q">Is Starknet quantum resistant?</h2>
-    <p class="qh-answer-a"><b>Partly today, fully targeted for 2027.</b> Its STARK proofs are hash-based, post-quantum by design. Accounts still sign with ECDSA by default, but an account can switch to a post-quantum signature in one transaction, and post-quantum accounts have been <a href="https://x.com/Starknet/status/2133540325910266114" target="_blank" rel="noopener noreferrer">live in Bramble Wallet</a> since December 17, 2026. State hashing, address derivation, the Ethereum bridge and data availability still migrate: <a href="#what-remains-is-mapped-owned-and">what is ready, what is not</a>.</p>
-  </div>
-</div>
 
 
 
@@ -1833,7 +1795,7 @@ a.qg-card:focus-visible,.qg-linkcard:has(.th-eo-main:focus-visible){outline:2px 
        it to be updated; the wording is the lead's):
        it now names the AI result (chapter 05) and the December instruction
        from Washington and the eight companies -->
-  <p class="th-q-flow th-pm-reveal">When states set compliance dates for quantum-resistant cryptography, presidents order the machine built and the defenses raised, private capital commits billions in the same months, and an AI model turns up a new theoretical attack on the very standards meant to replace today’s cryptography, the risk profile has changed. The biggest names in quantum have independently converged on the same year: 2029. <b class="acc">That year is now a deadline.</b> And since December 2026, the instruction from Washington and from nine of the largest tech companies is the same: migrate as soon as possible. By December 8, Cloudflare, Anthropic and OpenAI had pulled their own migrations into 2027, and the Ethereum Foundation had declared war mode.</p>
+  <p class="th-q-flow th-pm-reveal">When states set compliance dates for quantum-resistant cryptography, presidents order the machine built and the defenses raised, private capital commits billions in the same months, and an AI model turns up a new theoretical attack on the very standards meant to replace today’s cryptography, the risk profile has changed. Since December 2026, the instruction from Washington and from nine of the largest tech companies is the same: migrate as soon as possible. By December 8, Cloudflare, Anthropic and OpenAI had pulled their own migrations into 2027, and the Ethereum Foundation had declared war mode.</p>
 </section>
 
 <script src="js/selector-rove.js"></script>
@@ -1975,7 +1937,7 @@ if (window.thStickyRail) {
 
 
 
-  <p class="th-q-flow th-pm-reveal">Unlike the turkey, <b class="acc">we can see the knife</b>. And it is moving faster every year: the cost and the hardware needed to break these keys have been collapsing for over a decade, and every new paper brings the drop closer.</p>
+  <p class="th-q-flow th-pm-reveal">Unlike the turkey, <b class="acc">we can see the knife</b>. And it is moving faster every year: the cost and the hardware needed to break these keys have been collapsing for over a decade, and every new paper and AI breakthrough brings the drop closer.</p>
   </div>
 
   <div class="rxa-fviz">
@@ -2073,8 +2035,7 @@ if (window.thStickyRail) {
        chapter 05 document. -->
   <h4 id="ai-makes-the-attack-cheaper" class="qcost-ai-h">AI makes the attack cheaper, without a quantum computer</h4>
   <p class="qcost-assume">The pressure is not only from labs. September 2026: <span class="th-claim" data-perish="ecdsafail-leaderboard" data-perishable="third-party" data-src="https://ecdsa.fail" data-checked="2026-12-04" data-breaks="2027-03-04" data-note="board read 2026-12-04: Challenge Start 10,758,874,395 and Current 885,520,992 (qubits x Toffolis), 91.8% lower; the 86% is the paper's 26 July cutoff">an <a href="https://ecdsa.fail" target="_blank" rel="noopener noreferrer">open leaderboard</a> where humans and AI agents compete to make one step of Shor’s algorithm cheaper cut its score by 86% in months. By early December the same board read 92%</span>. Note that this is one step in the stack a quantum attack needs, the full stack is still far from cheap.</p>
-  <p class="chart-srcs" data-src="https://arxiv.org/abs/2609.09582" data-checked="2026-09-12"><a href="https://arxiv.org/abs/2609.09582" target="_blank" rel="noopener noreferrer">ECDSA.Fail, arXiv:2609.09582</a>, 9 Sep 2026 &middot; <a href="https://ecdsa.fail" target="_blank" rel="noopener noreferrer">project site</a> &middot; <a href="https://github.com/Layr-Labs/ecdsafail-challenge" target="_blank" rel="noopener noreferrer">code</a> &middot; read <time datetime="2026-09-12">2026-09-12</time> &middot; board re-read <time datetime="2026-12-04">2026-12-04</time></p>
-  <p class="chart-srcs"><span class="th-claim" data-perish="ecdsafail-contributors" data-perishable="owner" data-src="owner" data-checked="2026-12-04" data-breaks="2027-03-04" data-note="owner-sourced headcount; arXiv lists 36 authors without affiliations, so there is no public list to cite. The Layr-Labs and Justin Drake attribution was removed from this line on 2026-09-13, so the page no longer states who leads the project">Seven of the 36 authors work at StarkWare and the Starknet Foundation.</span></p>
+  <p class="chart-srcs"><span class="th-claim" data-perish="ecdsafail-contributors" data-perishable="owner" data-src="owner" data-checked="2026-12-04" data-breaks="2027-03-04" data-note="owner-sourced headcount; arXiv lists 36 authors without affiliations, so there is no public list to cite. The Layr-Labs and Justin Drake attribution was removed from this line on 2026-09-13, so the page no longer states who leads the project"><a href="https://arxiv.org/abs/2609.09582" target="_blank" rel="noopener noreferrer">Seven of the 36 authors</a> work at StarkWare and the Starknet Foundation.</span></p>
   <p class="qcost-assume qcost-ai-p">The second strand does not wait for quantum hardware at all. In late 2026, AI models found weaknesses in the mathematics of cryptography in use today: <a href="#ai-finds-a-lattice-attack">a new theoretical attack on lattices</a>, then <a href="#two-ai-labs-find-weaknesses">weaknesses Anthropic and OpenAI found in some of the cryptography that protects the internet</a>. Neither breaks the post-quantum standards, but nobody can say which assumption gives way next. That is why the ability to swap schemes quickly matters.</p>
   </div>
   </div>
@@ -2840,7 +2801,7 @@ if (window.thStickyRail) {
           <li><span class="th-claim" data-perishable="third-party" data-src="https://starkware.co/blog/is-starknet-post-quantum-secure/" data-checked="2026-12-03" data-breaks="2027-03-03" data-says="In October 2026, independent developer Juno, who is not affiliated with StarkWare, showed on testnet that an existing Starknet account can switch to hybrid ECDSA and Falcon-512 signatures in a single transaction, keeping its address and funds. | His prototype works across the eleven wallet account classes he found in active mainnet use"><strong>October 2026:</strong> independent developer Juno, who is not affiliated with StarkWare, showed on testnet that an existing account can switch to hybrid ECDSA and Falcon-512 signatures in a single transaction, keeping its address and funds, across the eleven wallet account classes he found in active mainnet use.</span></li>
           <li><strong>17 December 2026:</strong> <a href="https://x.com/Starknet/status/2133540325910266114" target="_blank" rel="noopener noreferrer">post-quantum accounts went live in Bramble Wallet</a>, for users who opt in.</li>
         </ul>
-        <p>Simply put, quantum-safe accounts can be deployed on Starknet Mainnet today, and adopting one is a single transaction for the user rather than a migration for the network.</p>
+        <p>Quantum-safe accounts can be deployed on Starknet Mainnet today, and adopting one is a single transaction for the user rather than a migration for the network.</p>
         <!-- THE CLOSING LINE MIXES TWO KINDS OF CLAIM, and the wording is
              chosen so neither borrows credibility from the other.
              "Already exist on mainnet" is SOURCED, by the two records above:
