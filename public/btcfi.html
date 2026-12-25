@@ -1163,10 +1163,10 @@
    branded treatment. At small widths the strip scrolls horizontally. */
   .tl-section { margin-top: 64px; padding-top: 8px; }
   .tl-scroll { overflow-x: auto; overflow-y: hidden; padding-bottom: 4px; margin: 36px 0 20px; }
-  .timeline { position: relative; height: 300px; min-width: 980px; }
+  .timeline { position: relative; height: 300px; min-width: 936px; }
   .tl-rail { position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb),0.45) 6%, rgba(var(--accent-rgb),0.45) 94%, transparent); }
   .tl-track { display: flex; height: 100%; position: relative; }
-  .tl-col { flex: 1 0 0; position: relative; min-width: 78px; cursor: pointer; background: none; border: 0; padding: 0; font: inherit; color: inherit; }
+  .tl-col { flex: 1 0 0; position: relative; min-width: 72px; cursor: pointer; background: none; border: 0; padding: 0; font: inherit; color: inherit; }
   .tl-col:focus-visible { outline: 2px solid rgba(250,250,250,.5); outline-offset: 2px; }
   .tl-dot { position: absolute; top: 50%; left: 50%; width: 14px; height: 14px; border-radius: 50%; transform: translate(-50%,-50%);
     background: #141414; border: 2px solid var(--accent); box-shadow: 0 0 0 4px rgba(var(--accent-rgb),0.12); transition: all 0.25s; z-index: 3; }
@@ -2887,33 +2887,36 @@
                    sentence (2026-12-24) is StarkWare's own figures, read from
                    its posts of 12 Oct 2026 ($320 to $59) and 1 Dec 2026 (~$60
                    to as little as $3 to prepare) -->
-              <div class="mode-item-desc">StarkWare executed the first quantum-safe transaction on Bitcoin mainnet, proving a post-quantum path for Bitcoin itself. Preparing it cost about $320. By 12 October 2026 an open challenge had brought that <a href="https://x.com/StarkWareLtd/status/2109651021622354225" target="_blank" rel="noopener noreferrer" class="inline-accent-link">to about $59</a>, and on 1 December 2026 StarkWare reported a new open-source format that could cut it <a href="https://x.com/StarkWareLtd/status/2127824803210076403" target="_blank" rel="noopener noreferrer" class="inline-accent-link">to as little as $3</a>. <a href="https://x.com/StarkWareLtd/status/2092742830170968205" target="_blank" rel="noopener noreferrer" class="inline-accent-link">The transaction</a></div>
+              <div class="mode-item-desc">StarkWare executed the first quantum-safe transaction on Bitcoin mainnet, proving a post-quantum path for Bitcoin itself. <a href="https://x.com/StarkWareLtd/status/2092742830170968205" target="_blank" rel="noopener noreferrer" class="inline-accent-link">The transaction</a></div>
             </div>
           </div>
-          <div id="roadmap-to-quantum-security" class="mode-item btcg-card btcg-violet">
+          <div id="qsb-cost-from-320-to-3" class="mode-item btcg-card btcg-violet">
             <div class="mode-dot" style="background:#C4B5FD;"></div>
             <div>
-              <div class="mode-item-title">Roadmap</div>
-              <!-- CORRECTED 2026-09-12. This card described the roadmap AS
-                   native account abstraction, which is not what the roadmap
-                   is. The published roadmap is the PROTOCOL migration to
-                   end-to-end post-quantum security, surface by surface;
-                   account abstraction is a separate property of Starknet
-                   that makes the WALLET side cheap. The wording is aligned
-                   with /quantum, whose Head Start tab 02 runs under the
-                   heading "One transaction, not a hard fork" and says
-                   "adopting one is a single transaction for the user rather
-                   than a migration for the network"; the last clause here is
-                   that sentence's shape, on the same fact.
-                   THE URL IS WRITTEN TWICE ON PURPOSE, in the href and in
-                   data-src: the link sits mid-sentence on its own wording, so
-                   it cannot be generated from the attribute the way the
-                   bridge roadmap cards are, and the href has to survive with
-                   JS off. Same convention as the sourced inline claims on
-                   /quantum. Keep the two in step when editing. -->
+              <div class="mode-item-title">QSB cost: from $320 to $3</div>
+              <!-- 2026-12-25, owner's request: the cost story as its own card.
+                   Sources: StarkWare's posts of 12 Oct 2026 (QSB Autoresearch
+                   Challenge, $320 to about $59, "driven by developers and AI
+                   agents"; post text read through Grok on 2026-12-25, the X
+                   reader being walled) and of 1 Dec 2026; Fireblocks' own
+                   announcement of PQB, read 2026-12-25 ("About $3 of GPU
+                   grinding per spending transaction, against $59 for the
+                   previous state of the art", "About 20 times cheaper"). -->
+              <div class="mode-item-desc">Preparing the first transaction cost about $320. StarkWare&rsquo;s QSB Autoresearch Challenge, where developers and AI agents competed to cut that cost, brought it <a href="https://x.com/StarkWareLtd/status/2109651021622354225" target="_blank" rel="noopener noreferrer" class="inline-accent-link">to about $59</a> by 12 October 2026. On 1 December 2026, Oren Yomtov at Fireblocks published <a href="https://www.fireblocks.com/blog/post-quantum-bitcoin-pqb-launch" target="_blank" rel="noopener noreferrer" class="inline-accent-link">PQB</a>, an open-source format built on QSB that needs about $3 of compute per transaction, about 20 times less. <a href="https://x.com/StarkWareLtd/status/2127824803210076403" target="_blank" rel="noopener noreferrer" class="inline-accent-link">StarkWare&rsquo;s summary</a></div>
+            </div>
+          </div>
+          <!-- Roadmap, its own full-width block since 2026-12-25 (owner's
+               request): the 30 June 2026 roadmap covers Starknet L2; Starknet
+               L1 (proposed 3 Dec 2026) is added with the wording of /l1.
+               Earlier note (2026-09-12) still holds: the roadmap is the
+               PROTOCOL migration, account abstraction is the wallet side. -->
+          <div id="roadmap-to-quantum-security" class="mode-item btcg-card btcg-violet" style="grid-column:1 / -1;">
+            <div class="mode-dot" style="background:#C4B5FD;"></div>
+            <div>
+              <div class="mode-item-title">Roadmap: Starknet L2 today, Starknet L1 next</div>
               <div class="mode-item-desc th-claim" data-perishable="third-party"
                    data-src="https://x.com/StarkWareLtd/status/2071935303963861074"
-                   data-checked="2026-09-12">Starknet has <a href="https://x.com/StarkWareLtd/status/2071935303963861074" target="_blank" rel="noopener noreferrer" class="inline-accent-link">published a roadmap</a> to end-to-end quantum security, covering the protocol surfaces that still need to migrate. Account Abstraction is making migration as smooth as one click: a user can move to a post-quantum secure signature in one transaction rather than waiting for a protocol hard fork. <a href="/quantum" class="inline-accent-link">How Starknet handles quantum risk</a></div>
+                   data-checked="2026-09-12">On 30 June 2026, Starknet <a href="https://x.com/StarkWareLtd/status/2071935303963861074" target="_blank" rel="noopener noreferrer" class="inline-accent-link">published a roadmap</a> to end-to-end quantum security for Starknet L2, covering the protocol surfaces that still need to migrate. Account Abstraction is making migration as smooth as one click: a user can move to a post-quantum secure signature in one transaction rather than waiting for a protocol hard fork. Two surfaces, the bridge and data availability, depend on Ethereum&rsquo;s own schedule. That is why Starknet proposed <a href="/l1" class="inline-accent-link">Starknet L1</a> on 3 December 2026: a base layer of its own, post-quantum by design, secured by proof of work through merged mining with Bitcoin. Its public testnet is targeted for mid-January 2027 and its mainnet for the first quarter of 2027. It is not live, and the final vote is pending. <a href="/quantum" class="inline-accent-link">How Starknet handles quantum risk</a></div>
             </div>
           </div>
         </div>
@@ -2945,7 +2948,10 @@
       <p class="scale-label">The bridge roadmap</p>
       <h3 id="btcfi-ready-today-fully-trustless-tomorrow" class="scale-title">BTCFi-ready today. <span>Fully trustless tomorrow.</span></h3>
       <p class="scale-intro">This is the road for the bridge that brings BTC to Starknet. Bitcoiners can already use the full DeFi stack on Starknet through a transparent, community-vetted federation. From there, every phase of the bridge strips away trust assumptions, all the way to a fully trustless bridge once Bitcoin can verify STARK proofs natively.</p>
-      <div class="roadmap-steps">
+      <!-- three phases since 2026-12-25 (owner's call): Federation,
+           ColliderVM, OP_CAT. The BitVM phase is out; the October 2025
+           Alpen Labs item stays in the news list as history. -->
+      <div class="roadmap-steps brm3">
         <div id="federation" class="roadmap-step active">
           <p class="step-phase">Phase 1 · Now</p>
           <p class="step-name">Federation</p>
@@ -2954,18 +2960,10 @@
              data-checked="2026-09-12" data-src-label="Announcement">strkBTC backed by a transparent federation: Near Intents, Xverse, Luganodes, Twinstake, UTXO. Trust assumptions are explicit and public.</p>
           <span class="step-status status-live">Live</span>
         </div>
-        <div id="bitvm" class="roadmap-step">
-          <p class="step-phase">Phase 2 · Next</p>
-          <p class="step-name">BitVM</p>
-          <p class="step-desc th-claim" data-perishable="third-party"
-             data-src="https://x.com/Starknet/status/1978445862171726204"
-             data-checked="2026-09-12" data-src-label="Announcement">Trust-minimized verification without fraud proofs. Only one honest party needed. Working with Alpen Labs on a BitVM-based bridge for Starknet.</p>
-          <span class="step-status status-next">In progress</span>
-        </div>
         <div id="collidervm" class="roadmap-step">
-          <p class="step-phase">Phase 3 · Research</p>
+          <p class="step-phase">Phase 2 · Research</p>
           <p class="step-name">ColliderVM</p>
-          <p class="step-desc">Bitcoin-native stateful computation without fraud proofs. Same trust model as BitVM2 but capital-efficient: operators reimbursed immediately.</p>
+          <p class="step-desc">Bitcoin-native stateful computation without fraud proofs. Same trust model as BitVM2 but capital-efficient: operators reimbursed immediately. <a class="inline-accent-link" href="https://eprint.iacr.org/2025/591" target="_blank" rel="noopener noreferrer">The ColliderVM paper</a></p>
           <span class="step-status status-research">Research</span>
         </div>
         <!-- THE DEMO CANNOT BE CHECKED, THE CODE CAN, and the sentence is
@@ -2996,7 +2994,7 @@
              The OP_CAT specification status was considered for this paragraph
              and left out: see the commit message. -->
         <div id="op-cat" class="roadmap-step">
-          <p class="step-phase">Endgame</p>
+          <p class="step-phase">Phase 3 · Endgame</p>
           <p class="step-name">OP_CAT</p>
           <p class="step-desc th-claim" data-perishable="third-party"
              data-src="https://starkware.co/blog/general-computation-on-bitcoin/"
@@ -3391,6 +3389,12 @@
             <div class="bsk-amt" data-bsk-amt="btc" hidden>
               <dt>BTC staked</dt><dd data-bsk-val="btc"></dd>
             </div>
+            <!-- 2026-12-25, owner's request: the network's BTC staking APY
+                 (Endur overview, current_network_apy_btc, the figure /strk
+                 shows). Live only: hidden without a reading from this load. -->
+            <div class="bsk-amt" data-bsk-amt="apy" hidden>
+              <dt>BTC staking APY</dt><dd data-bsk-val="apy"></dd>
+            </div>
             <div class="bsk-amt" data-bsk-amt="strk" hidden>
               <dt>STRK staked</dt><dd data-bsk-val="strk"></dd>
             </div>
@@ -3426,7 +3430,7 @@
       <div class="sbt">
         <p class="scale-label">Bitcoin security</p>
         <h3 id="secured-by-bitcoin-twice" class="scale-title">Secured by Bitcoin, <span>twice.</span></h3>
-        <p class="scale-intro">Starknet is its own network. It does not settle on Bitcoin and does not depend on the Bitcoin network. Bitcoin helps secure it in two ways: BTC stakers today, and Bitcoin miners on the proposed base layer.</p>
+        <p class="scale-intro">Starknet is building its own base layer, <a class="inline-accent-link" href="/l1">Starknet L1</a>. It does not settle on Bitcoin and is not designed to. The link between the two is the bridge, which could become <a class="inline-accent-link" href="#op-cat">fully trustless</a> if Bitcoin activates OP_CAT. In the meantime, Bitcoin helps secure Starknet in two ways: BTC stakers today, and Bitcoin miners on the proposed base layer.</p>
         <div class="roadmap-steps sbt-steps">
           <div id="secured-by-btc-stakers" class="roadmap-step active">
             <p class="step-phase">Today</p>
@@ -3435,20 +3439,17 @@
                data-src="https://www.starknet.io/blog/starknet-2025-year-in-review/"
                data-checked="2026-12-24"
                data-says="Bitcoin holders can now stake their BTC to secure Starknet and earn STRK rewards, launching a dual-token consensus model where STRK represents 75% and BTC 25% of the network&#39;s total security weight">Since late 2025, Bitcoin holders can stake BTC natively to help secure Starknet. BTC holds a protocol-fixed 25% of staking power, STRK the other 75%. <a class="inline-accent-link" href="#native-btc-staking-a-first-for">How BTC staking works</a></p>
-            <p class="step-desc sbt-src">Source: <a class="inline-accent-link" href="https://www.starknet.io/blog/starknet-2025-year-in-review/" target="_blank" rel="noopener noreferrer">Starknet 2025 year in review</a></p>
             <span class="step-status status-live">Live</span>
           </div>
           <div id="secured-by-bitcoin-miners" class="roadmap-step">
-            <p class="step-phase">Proposed</p>
+            <p class="step-phase">In development</p>
             <p class="step-name">Bitcoin miners</p>
             <p class="step-desc th-claim" data-perishable="third-party"
                data-src="https://l1.starknet.io/L1/blog/starknet-l1-consensus-and-finality"
                data-src-also="https://github.com/starkware-libs/starknet-l1"
                data-checked="2026-12-24"
                data-says="Starknet L1 will be secured by proof-of-work merged mining. | Miners use the same hardware and spend no extra energy. | Miners get paid Starknet L1 block rewards in STRK, in addition to their Bitcoin block rewards. | it does not depend on the Bitcoin network itself"><a class="inline-accent-link" href="/l1">Starknet L1</a>, the base layer StarkWare proposed on 3 December 2026, would be secured by proof-of-work merged mining with Bitcoin. Each hash a miner makes would count toward Bitcoin and Starknet L1 at the same time: same hardware, no extra energy, and Starknet L1 block rewards paid in STRK on top of the Bitcoin rewards. Starknet L1 would still verify its own blocks and follow its own chain, without depending on the Bitcoin network.</p>
-            <p class="step-desc sbt-status">Status: merged mining proposed on 22 December 2026. The public node code mines with a simulated Bitcoin job, and real mining pools are not connected yet. Testnet is targeted for mid-January 2027, mainnet for the first quarter of 2027.</p>
-            <p class="step-desc sbt-src">Sources: <a class="inline-accent-link" href="https://l1.starknet.io/L1/blog/starknet-l1-consensus-and-finality" target="_blank" rel="noopener noreferrer">Starknet, Consensus and Finality</a> <span aria-hidden="true">·</span> <a class="inline-accent-link" href="https://github.com/starkware-libs/starknet-l1" target="_blank" rel="noopener noreferrer">node code</a> <span aria-hidden="true">·</span> <a class="inline-accent-link" href="/quantum#base-layer">dates on /quantum</a></p>
-            <span class="step-status status-next">Proposed</span>
+            <span class="step-status status-next">In development</span>
           </div>
         </div>
       </div>
@@ -3903,7 +3904,8 @@
     {year:'2024', name:'L2 staking', desc:'Advanced L2 staking and decentralized infrastructure, moving Starknet toward deeper decentralization.'},
     {year:'2025', name:'Dual-token consensus (STRK & BTC)', desc:'Introduced a dual-token consensus mechanism where STRK and BTC secure the network together, bringing Bitcoin into Starknet\u2019s security model.'},
     {year:'2025', name:'Decentralized sequencer architecture', desc:'Decentralized sequencer architecture and the transition toward full decentralization of the network.'},
-    {year:'2026', name:'STRK20', desc:'Protocol-level privacy for ERC-20 assets, with strkBTC as the first major expression of the privacy roadmap. Bitcoin, made private and programmable.'}
+    {year:'2026', name:'STRK20', desc:'Protocol-level privacy for ERC-20 assets, with strkBTC as the first major expression of the privacy roadmap. Bitcoin, made private and programmable.'},
+    {year:'2027', name:'Starknet L1 (targeted)', desc:'Proposed on 3 December 2026: a base layer of Starknet\u2019s own, post-quantum by design, with STRK as its native asset, secured by proof of work through merged mining with Bitcoin. The node code has been public since 9 December 2026. The public testnet is targeted for mid-January 2027 and mainnet for the first quarter of 2027. It is not live yet, and the final vote is pending.'}
   ];
 
   var active = 0;
@@ -4605,7 +4607,7 @@
   // number, its tooltip TOTAL and the sum of its displayed rows are one
   // number by construction.
   function makeSnapshot(f){
-    var s = { updated: f.updated, btcUsd: f.btcUsd, supplies: f.supplies, stakedTokens: f.stakedTokens, stakedOther: f.stakedOther || 0, encryptedStrkBtc: f.encryptedStrkBtc, btcApy: f.btcApy, btcApyByToken: f.btcApyByToken, strkStaked: f.strkStaked, strkStakedAt: f.strkStakedAt, prov: f.prov };
+    var s = { updated: f.updated, btcUsd: f.btcUsd, supplies: f.supplies, stakedTokens: f.stakedTokens, stakedOther: f.stakedOther || 0, encryptedStrkBtc: f.encryptedStrkBtc, btcApy: f.btcApy, btcApyByToken: f.btcApyByToken, netApyBtc: f.netApyBtc, strkStaked: f.strkStaked, strkStakedAt: f.strkStakedAt, prov: f.prov };
     s.networkBtc = TOKENS.reduce(function(a, t){ return a + s.supplies[t.name]; }, 0);
     s.stakedBtc = TOKENS.reduce(function(a, t){ return a + s.stakedTokens[t.name]; }, s.stakedOther);
     return s;
@@ -4711,7 +4713,7 @@
     var c = loadCache();
     if (!validSnapshot(c)) return SEED;
     GROUPS.forEach(function(k){ if (c.prov[k].origin === 'live') c.prov[k].origin = 'cache'; });
-    c.btcApy = null; c.btcApyByToken = null; // an APY from an earlier visit is stale: hidden until this load fetches one
+    c.btcApy = null; c.btcApyByToken = null; c.netApyBtc = null; // an APY from an earlier visit is stale: hidden until this load fetches one
     return makeSnapshot(c);
   })();
 
@@ -4870,6 +4872,7 @@
       cell.appendChild(a);
     }
     line('btc', snap.stakedBtc, Math.round(snap.stakedBtc) + ' BTC');
+    line('apy', snap.netApyBtc, (typeof snap.netApyBtc === 'number' ? snap.netApyBtc.toFixed(1) : '') + '%');
     line('strk', snap.strkStaked, abbrStrk(snap.strkStaked) + ' STRK');
   }
   function renderAll(){
@@ -4970,7 +4973,7 @@
     // build a candidate off-screen, starting from the current snapshot; nothing
     // on screen changes until the candidate is committed wholesale at the end
     var next = { updated: snap.updated, btcUsd: snap.btcUsd, supplies: snap.supplies, stakedTokens: snap.stakedTokens, stakedOther: snap.stakedOther, encryptedStrkBtc: snap.encryptedStrkBtc,
-      btcApy: null, btcApyByToken: null, // a failed APY fetch hides the line: no carry-over
+      btcApy: null, btcApyByToken: null, netApyBtc: null, // a failed APY fetch hides the line: no carry-over
       prov: { supplies: snap.prov.supplies, staked: snap.prov.staked, shielded: snap.prov.shielded, price: snap.prov.price, apy: snap.prov.apy } };
     var stamped = false;
     function stamp(group){
@@ -5032,6 +5035,9 @@
            field hides one line instead of failing the BTC group with it. */
         var strkStake = parseFloat(d && d.total_stake) / 1e18;
         if (isFinite(strkStake) && strkStake > 0) { next.strkStaked = strkStake; next.strkStakedAt = Date.now(); }
+        /* the network's BTC staking rate, in percent, same response */
+        var apyBtc = parseFloat(d && d.current_network_apy_btc);
+        if (isFinite(apyBtc) && apyBtc > 0 && apyBtc < 200) next.netApyBtc = apyBtc;
       })
       .catch(function(){}); // the WHOLE staked group keeps its previous vintage
     // the pool summary comes through js/pool-summary.js (one fetch rule and
@@ -6142,6 +6148,10 @@ html .news-eyebrow{font-size:max(10px,11px)}
 .sbt-steps .sbt-status{color:rgba(245,242,236,.78)}
 .sbt-steps .sbt-src{font-size:12px;color:rgba(245,242,236,.5)}
 .sbt-steps .step-name{font-size:18px}
+/* the bridge roadmap has three phases (2026-12-25): three columns on
+   desktop; on phone the shared sheet's two columns, the last phase full width */
+.brm3{grid-template-columns:repeat(3,1fr)}
+@media (max-width:768px){.brm3{grid-template-columns:1fr 1fr}.brm3 .roadmap-step:last-child{grid-column:1 / -1;border-top:1px solid var(--border)}}
 @media (max-width:768px){
   .sbt{margin-top:64px}
   .sbt-steps{grid-template-columns:1fr}
