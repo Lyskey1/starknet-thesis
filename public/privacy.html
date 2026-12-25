@@ -4429,12 +4429,21 @@ var pvVideoChrome = thVideoChrome({
     /* no chart shorter than 220px (2026-09-07, the dashboard section) */
     return Math.max(220, Math.min(PLOT_H[k] || 220, Math.round(w * 0.8)));
   }
+  /* 2026-12-25: one failed request used to leave a card on VIEW LIVE until
+     the hourly refresh. Each request now gets three tries (0.7 s, then 2 s
+     apart), and load() below comes back quickly while a card is missing. */
+  function wait(ms){ return new Promise(function(res){ setTimeout(res, ms); }); }
+  function retrying(fn){
+    return fn().catch(function(){ return wait(700).then(fn); }).catch(function(){ return wait(2000).then(fn); });
+  }
   function get(path, query){
     // cache-busting param: every page load and refresh pulls fresh numbers
-    return fetch(API + path + '?' + (query ? query + '&' : '') + '_=' + Date.now()).then(function(r){ if (!r.ok) throw new Error(path); return r.json(); });
+    return retrying(function(){
+      return fetch(API + path + '?' + (query ? query + '&' : '') + '_=' + Date.now()).then(function(r){ if (!r.ok) throw new Error(path); return r.json(); });
+    });
   }
   function getAbs(url){
-    return fetch(url).then(function(r){ if (!r.ok) throw new Error(url); return r.json(); });
+    return retrying(function(){ return fetch(url).then(function(r){ if (!r.ok) throw new Error(url); return r.json(); }); });
   }
   // the dashboard's activity window: all-time (ten years)
   var OPS_WINDOW_MS = 10 * 365 * 24 * 60 * 60 * 1000;
@@ -4658,7 +4667,7 @@ var pvVideoChrome = thVideoChrome({
   // paint side by side within a cycle
   // the draw closure and the width each card was last drawn at, so a resize
   // can re-render from the data already in hand instead of refetching
-  var drawn = {}, drawnW = {};
+  var drawn = {}, drawnW = {}, quickRetry = 0;
 
   function commit(next, silent){
     var stats = document.getElementById('pmxStats');
@@ -4867,6 +4876,11 @@ var pvVideoChrome = thVideoChrome({
       if (acts) stage('acts', function(){ return { chart: actsBlock(acts, raw), legend: '', meta: null }; });
       next.stats = buildStats(raw, silent);
       commit(next, silent);
+      /* a card still without data after this cycle: come back at 5 s, 15 s
+         and 45 s (silent, so good cards keep their chart), then leave it to
+         the hourly refresh */
+      var missing = Object.keys(bodies).some(function(k){ return !next[k] && !drawn[k]; });
+      if (missing && quickRetry < 3) { quickRetry++; setTimeout(function(){ load(true); }, [5000, 15000, 45000][quickRetry - 1]); }
     });
   }
 
