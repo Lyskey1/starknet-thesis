@@ -3185,7 +3185,7 @@
            the static figures here are only the no-JS fallback of the same
            committed data. -->
       <div class="eco-count-row" aria-label="Ecosystem counters">
-        <span><b id="ecoCountProtocols">36</b> protocols</span>
+        <span><b id="ecoCountProtocols">35</b> protocols</span>
         <span><b id="ecoCountCats">3</b> categories</span>
       </div>
 
@@ -3226,9 +3226,9 @@
       <div class="eco-section-wrap mst-bleed">
         <div class="mst-eco" id="btcfiEco" data-cat="all">
           <div class="mst-rail" role="group" aria-label="Filter the ecosystem by category">
-            <button type="button" class="mst-rail-row is-active" aria-pressed="true" data-cat="all">All<span class="mst-rail-n" data-count="all">36</span></button>
+            <button type="button" class="mst-rail-row is-active" aria-pressed="true" data-cat="all">All<span class="mst-rail-n" data-count="all">35</span></button>
             <button type="button" class="mst-rail-row" aria-pressed="false" data-cat="wallets">Wallets<span class="mst-rail-n" data-count="wallets">4</span></button>
-            <button type="button" class="mst-rail-row" aria-pressed="false" data-cat="bridges">Bridges<span class="mst-rail-n" data-count="bridges">13</span></button>
+            <button type="button" class="mst-rail-row" aria-pressed="false" data-cat="bridges">Bridges<span class="mst-rail-n" data-count="bridges">12</span></button>
             <button type="button" class="mst-rail-row" aria-pressed="false" data-cat="defi">DeFi protocols<span class="mst-rail-n" data-count="defi">19</span></button>
           </div>
           <div class="mst-main">
@@ -3276,13 +3276,6 @@
                     <span class="mstc-kind">Bridge</span>
                   </div>
                   <a class="mstc-name" href="https://x.com/StarkWareLtd" target="_blank" rel="noopener">StarkGate<i class="ti ti-brand-x mstc-ext" aria-hidden="true"></i></a>
-                </div>
-                <div class="mstc" id="eco-atomiq-labs">
-                  <div class="mstc-top">
-                    <span class="mstc-logo"><img alt="" width="48" height="48" loading="lazy" decoding="async" src="assets/logos/atomiq-labs.png" onerror="this.style.display='none';this.parentNode.querySelector('.eco-mono').style.display='flex'"><span class="eco-mono" style="display:none">A</span></span>
-                    <span class="mstc-kind">Bridge</span>
-                  </div>
-                  <a class="mstc-name" href="https://x.com/atomiqlabs" target="_blank" rel="noopener">Atomiq Labs<i class="ti ti-brand-x mstc-ext" aria-hidden="true"></i></a>
                 </div>
                 <div class="mstc" id="eco-layerswap">
                   <div class="mstc-top">
@@ -3721,8 +3714,9 @@
         <span class="metric-val" data-bm="staked" data-fmt="dec1">381.7</span>
         <div class="metric-label">BTC staked</div>
         <div class="metric-sub" data-bm-sub="staked">≈ $19.1M</div>
-        <!-- highest APY across Endur's BTC pools (/api/endur-btc-apy); shown
-             only from a fetch made on this load, hidden on failure -->
+        <!-- the network's BTC staking rate as Endur's dashboard shows it
+             (current_network_apy_btc); shown only from a fetch made on this
+             load, hidden on failure -->
         <div class="metric-sub" data-bm-apy style="display:none"></div>
         <span class="mlk-src" aria-hidden="true">SOURCE <i class="ti ti-arrow-up-right"></i></span>
       </a>
@@ -5023,7 +5017,7 @@
   // highest rate (every token tied at it, if several are) is marked MAX and
   // the TOTAL row carries no APY. Without one, the two-column form as before.
   var stakedTip = cardTip('staked', function(tip){
-    var by = snap.btcApyByToken;
+    var by = null; // 2026-12-25: the card shows the network rate, one figure for every token, so no per-token APY column
     tip.classList.toggle('has-apy', !!by);
     if (!by) { tip.innerHTML = tipHtml('BTC STAKED, BY TOKEN', displayedStakedRows(), displayedStakedTotal()); return; }
     var top = rnd(snap.btcApy * 100, 2);
@@ -5109,7 +5103,7 @@
       cell.appendChild(a);
     }
     line('btc', snap.stakedBtc, Math.round(snap.stakedBtc) + ' BTC');
-    line('apy', snap.netApyBtc, (typeof snap.netApyBtc === 'number' ? snap.netApyBtc.toFixed(1) : '') + '%');
+    line('apy', snap.netApyBtc, (typeof snap.netApyBtc === 'number' ? snap.netApyBtc.toFixed(2) : '') + '%');
     line('strk', snap.strkStaked, abbrStrk(snap.strkStaked) + ' STRK');
   }
   function renderAll(){
@@ -5132,9 +5126,9 @@
        pools, two decimals; hidden (never empty, never remembered) without a
        reading from this load */
     if (apyLine) {
-      var shownApy = (typeof snap.btcApy === 'number' && isFinite(snap.btcApy)) ? rnd(snap.btcApy * 100, 2) : null;
+      var shownApy = (typeof snap.netApyBtc === 'number' && isFinite(snap.netApyBtc) && snap.netApyBtc > 0) ? rnd(snap.netApyBtc, 2) : null;
       apyLine.style.display = shownApy === null ? 'none' : '';
-      apyLine.textContent = shownApy === null ? '' : 'Up to ' + fmtDec2(shownApy) + '% APY';
+      apyLine.textContent = shownApy === null ? '' : fmtDec2(shownApy) + '% APY';
     }
     netTip.refill();
     stakedTip.refill();
@@ -5290,25 +5284,10 @@
     // (getJson adds one). Per token by the TOKENS names; the line shows the
     // highest of them. A failure, or a reading over two hours old, leaves
     // both null and the line and column hidden.
-    var pApy = fetch('/api/endur-btc-apy')
-      .then(function(r){ if (!r.ok) throw new Error('endur-btc-apy ' + r.status); return r.json(); })
-      .then(function(d){
-        if (!d || !Array.isArray(d.pools) || !isFinite(d.ts) || Date.now() - d.ts > 7200000) throw new Error('bad apy payload');
-        var by = {}, max = null;
-        d.pools.forEach(function(p){
-          var t = TOKENS.filter(function(t){ return p && typeof p.asset === 'string' && t.name.toLowerCase() === p.asset.toLowerCase(); })[0];
-          if (!t || typeof p.apy !== 'number' || !isFinite(p.apy) || p.apy < 0 || p.apy > 1) return;
-          by[t.name.toUpperCase()] = p.apy;
-          if (max === null || p.apy > max) max = p.apy;
-        });
-        if (max === null) throw new Error('no BTC pool APYs');
-        next.btcApy = max; next.btcApyByToken = by;
-        stamp('apy');
-        // the CDN copy can be up to an hour old: date the group by the route's
-        // own reading, so the freshness line counts the APY's real age
-        if (d.ts <= Date.now()) next.prov.apy = { origin: 'live', at: d.ts };
-      })
-      .catch(function(){});
+    /* 2026-12-25 (owner's call): the BTC staking rate is the network rate on
+       Endur's dashboard (current_network_apy_btc, read with the staked group
+       above); the per-pool route /api/endur-btc-apy is no longer read here */
+    var pApy = Promise.resolve();
     Promise.all([pPrice, pSupplies, pStaked, pShielded, pApy]).then(function(){
       snap = makeSnapshot(next); // atomic commit: one object, one vintage
       if (stamped) saveCache(snap); // a good fetch rewrites the cache, so returning visitors start from this vintage
@@ -5369,11 +5348,6 @@
       "name": "StarkGate",
       "logo": "assets/logos/starkgate.png",
       "url": "https://x.com/StarkWareLtd"
-    },
-    {
-      "name": "Atomiq Labs",
-      "logo": "assets/logos/atomiq-labs.png",
-      "url": "https://x.com/atomiqlabs"
     },
     {
       "name": "Layerswap",
