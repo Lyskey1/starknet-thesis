@@ -4136,7 +4136,10 @@
     {year:'2025', name:'Dual-token consensus (STRK & BTC)', desc:'Introduced a dual-token consensus mechanism where STRK and BTC secure the network together, bringing Bitcoin into Starknet\u2019s security model.'},
     {year:'2025', name:'Decentralized sequencer architecture', desc:'Decentralized sequencer architecture and the transition toward full decentralization of the network.'},
     {year:'2026', name:'STRK20', desc:'Protocol-level privacy for ERC-20 assets, with strkBTC as the first major expression of the privacy roadmap. Bitcoin, made private and programmable.'},
-    {year:'2027', name:'Starknet L1 (targeted)', desc:'Proposed on 3 December 2026: a base layer of Starknet\u2019s own, post-quantum by design, with STRK as its native asset, secured by proof of work through merged mining with Bitcoin. The node code has been public since 9 December 2026. The public testnet is targeted for mid-January 2027 and mainnet for the first quarter of 2027. It is not live yet, and the final vote is pending.'}
+    {year:'2027', name:'Starknet L1', desc:'Proposed on 3 December 2026: a base layer of Starknet\u2019s own, post-quantum by design, with STRK as its native asset, secured by proof of work through merged mining with Bitcoin. The node code has been public since 9 December 2026. The public testnet is targeted for mid-January 2027 and mainnet for the first quarter of 2027.',
+     /* the one milestone with a source link (owner's request, 2026-12-25):
+        html is our own literal, never reader input */
+     html:'Proposed on 3 December 2026: a base layer of Starknet\u2019s own, post-quantum by design, with STRK as its native asset, secured by proof of work through merged mining with Bitcoin. <a class="inline-accent-link" href="https://github.com/starkware-libs/starknet-l1" target="_blank" rel="noopener noreferrer">The node code has been public since 9 December 2026</a>. The public testnet is targeted for mid-January 2027 and mainnet for the first quarter of 2027.'}
   ];
 
   var active = 0;
@@ -4169,7 +4172,7 @@
     var m = milestones[i];
     dYear.textContent = m.year;
     dTitle.textContent = m.name;
-    dDesc.textContent = m.desc;
+    if (m.html) dDesc.innerHTML = m.html; else dDesc.textContent = m.desc;
   }
 
   /* arrow keys walk the nodes (roving tabindex; Home/End jump) */
