@@ -248,9 +248,6 @@ export const homeFooter: FooterCopy = {
         { label: "Quantum", href: "/quantum" },
         { label: "BTCFi", href: "/btcfi" },
         { label: "STRK", href: "/strk" },
-        { label: "About", href: "/about" },
-        { label: "Starknet L1", href: "/l1" },
-        { label: "Answers", href: "/answers" },
       ],
     },
     {
@@ -264,6 +261,16 @@ export const homeFooter: FooterCopy = {
       heading: "Follow",
       // one source with the nav icons: src/lib/links.ts
       links: [...FOLLOW_LINKS],
+    },
+    {
+      // 2026-12-25, owner's review: these three left the Thesis column;
+      // Starknet L1 points to its history site
+      heading: "More",
+      links: [
+        { label: "About", href: "/about" },
+        { label: "Starknet L1", href: "https://starknet-l1-history.vercel.app/" },
+        { label: "Answers", href: "/answers" },
+      ],
     },
     // CONNECT went with the 2026-09 footer grid: /llms.txt keeps being
     // served, only its footer link went.

@@ -130,10 +130,10 @@ export const SiteFooter = ({ copy }: SiteFooterProps) => {
           aria-label="Footer"
           className="vc-links dgf-grid grid grid-cols-12 items-start gap-x-[24px] max-[700px]:flex max-[700px]:flex-col"
         >
-          {copy.columns.map((column) => (
+          {copy.columns.map((column, index) => (
             <div
               key={column.heading}
-              className="vc-col col-span-4 flex flex-col gap-[20px] py-[48px] max-[700px]:py-[24px]"
+              className={`vc-col ${index < 2 ? "col-span-4" : "col-span-2"} flex flex-col gap-[20px] py-[48px] max-[700px]:py-[24px]`}
             >
               <h3 className="font-hud-mono text-[12px] leading-[1.2] font-normal tracking-[0.18em] text-[rgba(250,250,250,0.65)] uppercase">
                 {column.heading}
