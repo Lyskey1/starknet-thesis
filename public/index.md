@@ -1,9 +1,9 @@
-# Starknet Thesis: Privacy, Quantum Security, BTCFi
+# Why Starknet? The Thesis on Privacy, Quantum and BTCFi
 
-An independent thesis on Starknet's three differentiators: private transfers via STRK20, a post-quantum proving system, and Bitcoin staking and DeFi (BTCFi).
+Starknet is the one chain that sits in all three: private transfers for any token, hash-based post-quantum proofs, and native BTC staking. STRK ties them together.
 
 - Page: https://starknetthesis.io/
-- Last modified: 2026-12-04
+- Last modified: 2026-12-24
 - Author: Lyskey
 - Disclosure: Website made for educational purposes only. This is not financial advice. Always DYOR. A personal project, not affiliated with or endorsed by StarkWare. All views expressed here are my own.
 - Live numbers: The hero’s three figures are fetched live when the page loads and when it regenerates (hourly); no value for them is committed to the site, so this copy lists their sources instead.
@@ -44,7 +44,7 @@ Live on Mainnet today.
 
 ### Quantum will break most chains.
 
-Every major chain signs with elliptic-curve cryptography, and a working quantum computer breaks it. While most chains will have to migrate everything, Starknet has already done most of the work: its proofs are hash-based, which is post-quantum by construction, account abstraction lets a wallet migrate in a single transaction, and quantum-safe accounts are already running on Starknet. For the rest, a committed roadmap to full end-to-end post-quantum security is public and updated in real time. Next: Starknet L1, a proposed quantum-resistant base layer with STRK as its native asset, is targeted for mainnet in Q1 2027. (sources: https://www.linkedin.com/posts/starkware_post-quantum-wallets-are-now-live-on-starknet-activity-7445099734052225024-MUUi, https://x.com/StarkWareLtd/status/2079955780019864015, checked 2026-08-21) (source: https://quantum.starkware.co/roadmap, checked 2026-12-03) (source: https://x.com/EliBenSasson/status/2128529650976473282, checked 2026-12-04)
+Every major chain signs with elliptic-curve cryptography, and a working quantum computer breaks it. While most chains will have to migrate everything, Starknet has already done most of the work: its proofs are hash-based, which is post-quantum by construction, account abstraction lets a wallet migrate in a single transaction, and quantum-safe accounts are already running on Starknet. For the rest, a committed roadmap to full end-to-end post-quantum security is public and updated in real time. Next: Starknet L1, a proposed quantum-resistant base layer with STRK as its native asset, is targeted for mainnet in Q1 2027 ([explainer](https://starknetthesis.io/l1)). (sources: https://www.linkedin.com/posts/starkware_post-quantum-wallets-are-now-live-on-starknet-activity-7445099734052225024-MUUi, https://x.com/StarkWareLtd/status/2079955780019864015, checked 2026-08-21) (source: https://quantum.starkware.co/roadmap, checked 2026-12-03) (source: https://x.com/EliBenSasson/status/2128529650976473282, checked 2026-12-04)
 
 1.93 · STRK per post-quantum account tx
 
@@ -78,7 +78,7 @@ Onchain privacy, Bitcoin put to work in DeFi, and quantum resistance as the long
 
 The builders and projects worth following.
 
-69 PROJECTS TRACKED · 66 VOICES
+75 PROJECTS TRACKED · 65 VOICES
 
 Featured projects: StarkWare ([@StarkWareLtd](https://x.com/StarkWareLtd)), AVNU ([@avnu_fi](https://x.com/avnu_fi)), Ekubo ([@EkuboProtocol](https://x.com/EkuboProtocol)), Endur ([@endurfi](https://x.com/endurfi)), SuperVega ([@SuperVegaXYZ](https://x.com/SuperVegaXYZ))
 
@@ -88,11 +88,11 @@ Featured projects: StarkWare ([@StarkWareLtd](https://x.com/StarkWareLtd)), AVNU
 
 Starknet’s shipping, recapped every week and every month.
 
-246 weekly roundups · 38 monthly recaps · 34 research articles (counts from the committed archive; the live page follows the newsletter feed hourly)
+249 weekly roundups · 39 monthly recaps · 35 research articles (counts from the committed archive; the live page follows the newsletter feed hourly)
 
 [Read the digest](https://starknetthesis.io/digest)
 
-Latest issue: [Starknet roundup 246](https://starknetresearch.substack.com/p/starknet-roundup-246), 2026-11-30
+Latest issue: [Starknet 2026, The Year of Reinvention](https://starknetresearch.substack.com/p/starknet-2026-the-year-of-reinvention), 2026-12-21
 
 04 · Frequently asked
 

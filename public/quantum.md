@@ -1,25 +1,38 @@
-# Is Starknet Quantum Resistant? The Quantum Thesis
+# Is Starknet Quantum Resistant? What Is Safe, What Is Not
 
-Starknet's STARK proving system is post-quantum by design, with full end-to-end quantum resistance on a committed roadmap. The evidence and the timeline.
+Partly today, fully targeted for 2027. Starknet's STARK proofs are post-quantum by design; accounts and the bridge still migrate. AI is moving the deadline up.
 
 - Page: https://starknetthesis.io/quantum
-- Last modified: 2026-12-04
+- Last modified: 2026-12-24
 - Author: Lyskey
 - Disclosure: Website made for educational purposes only. This is not financial advice. Always DYOR. A personal project, not affiliated with or endorsed by StarkWare. All views expressed here are my own.
 - Live numbers: Figures marked live are refreshed in the browser; the values here are the last ones committed to the site.
 - Section anchors are written {#id}: append #id to the page URL to cite a section.
 
-The quantum reckoning
+The quantum reckoning, accelerated by AI
 
 ## Quantum will break most chains. Starknet has been waiting for it. {#quantum-will-break-most-chains-starknet}
 
-Governments, Big Tech, and researchers are increasingly converging on the same timeline for when quantum breaks today’s cryptography. When it arrives, nearly every onchain wallet is exposed. For most of crypto, this is a threat. For Starknet, it highlights the strength of its architecture.
+Governments, Big Tech and researchers are converging on the same timeline for when quantum breaks today’s cryptography. Since late 2026, AI is pulling it closer: models now find new attacks and make known ones cheaper. When it arrives, nearly every onchain wallet is exposed. For most of crypto, this is a threat. For Starknet, it highlights the strength of its architecture.
 
-[See the fault line](https://starknetthesis.io/quantum#q-day-and-the-fault-line) [How Starknet is ready](https://starknetthesis.io/quantum#head-start-01)
+[See the fault line](https://starknetthesis.io/quantum#q-day-and-the-fault-line) [How Starknet is ready](https://starknetthesis.io/quantum#head-start-01) [Why AI moved the clock](https://starknetthesis.io/quantum#then-ai-moved-the-clock)
+
+1. SEP 2026: [AI agents cut one step of Shor’s algorithm by 86%. By December: 92%.](https://starknetthesis.io/quantum#ai-makes-the-attack-cheaper)
+2. NOV 30: [An AI model finds a theoretical quantum attack on lattices.](https://starknetthesis.io/quantum#ai-finds-a-lattice-attack)
+3. DEC 02: [NSA, CISA and the White House cyber office: upgrade now. Nine tech giants: as soon as possible.](https://starknetthesis.io/quantum#washington-answers)
+4. DEC 03: [Cloudflare moves its deadline from 2029 to 2027.](https://starknetthesis.io/quantum#cloudflare-moves-to-2027)
+5. DEC 05: [Anthropic and OpenAI: unreleased models found weaknesses in internet cryptography.](https://starknetthesis.io/quantum#two-ai-labs-find-weaknesses)
+6. DEC 08: [Ethereum Foundation enters war mode.](https://starknetthesis.io/quantum#ethereum-enters-war-mode)
 
 The industry’s converging deadline 2029
 
+[AI signal · the deadline is moving up](https://starknetthesis.io/quantum#then-ai-moved-the-clock)
+
 Starknet will be ready before Q-day
+
+## Is Starknet quantum resistant? {#is-starknet-quantum-resistant}
+
+Partly today, fully targeted for 2027. Its STARK proofs are hash-based, post-quantum by design. Accounts still sign with ECDSA by default, but an account can switch to a post-quantum signature in one transaction, and post-quantum accounts have been [live in Bramble Wallet](https://x.com/Starknet/status/2133540325910266114) since December 17, 2026. State hashing, address derivation, the Ethereum bridge and data availability still migrate: [what is ready, what is not](https://starknetthesis.io/quantum#what-remains-is-mapped-owned-and).
 
 ## 01 · Money and mandates converged on quantum. {#nation-states-became-quantum-investors}
 
@@ -205,7 +218,7 @@ Link: https://cloud.google.com/blog/products/identity-security/pqc-in-plaintext-
 
 ### Then AI moved the clock. {#then-ai-moved-the-clock}
 
-In four days at the turn of December 2026, the pressure stopped coming only from quantum hardware. An AI model produced new results on the math behind the newest encryption standards, Washington answered within 48 hours, and the largest technology companies asked everyone to migrate as soon as possible.
+In nine days, from November 30 to December 8, 2026, the pressure stopped coming only from quantum hardware. An AI model produced new results on the math behind the newest encryption standards, Washington answered within 48 hours, the largest technology companies asked everyone to migrate as soon as possible, Cloudflare, Anthropic and OpenAI pulled their own migrations into 2027, and the Ethereum Foundation declared war mode.
 
 #### An AI finds a new attack on lattices {#ai-finds-a-lattice-attack}
 
@@ -227,13 +240,13 @@ The Office of the National Cyber Director, the NSA and CISA issue a joint statem
 
 Link: https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities
 
-#### Eight tech giants: as soon as possible {#eight-tech-giants}
+#### Nine tech giants: as soon as possible {#nine-tech-giants}
 
 December 2, 2026
 
-8
+9
 
-Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle sign a joint statement saying they "strongly support the guidance issued by the U.S. government", and urging organizations "to accelerate the migration as soon as possible".
+Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle sign a joint statement saying they "strongly support the guidance issued by the U.S. government", and urging organizations "to accelerate the migration as soon as possible".
 
 Link: https://www.anthropic.com/news/joint-statement-post-quantum-cryptography
 
@@ -247,7 +260,27 @@ Cloudflare had planned to be fully post-quantum by 2029. It now says: "We are ac
 
 Link: https://blog.cloudflare.com/project-quantum-leap/
 
-When states set compliance dates for quantum-resistant cryptography, presidents order the machine built and the defenses raised, private capital commits billions in the same months, and an AI model turns up a new theoretical attack on the very standards meant to replace today’s cryptography, the risk profile has changed. The biggest names in quantum have independently converged on the same year: 2029. That year is now a deadline. And since December 2026, the instruction from Washington and from eight of the largest tech companies is the same: migrate as soon as possible.
+#### Two AI labs find weaknesses in today’s cryptography {#two-ai-labs-find-weaknesses}
+
+December 5, 2026
+
+H1 2027
+
+Anthropic and OpenAI say that, while testing unreleased models, their researchers separately found weaknesses in some of the cryptography that protects the internet, in its underlying mathematics. "These findings do not affect NIST’s post-quantum standards and they aren’t an immediate threat to the public", and they are unrelated to Anthropic’s lattice papers. Both are "bringing forward the migration of our own systems from several years out to the first half of 2027".
+
+Link: https://www.anthropic.com/news/joint-statement-cryptography
+
+#### The Ethereum Foundation enters war mode {#ethereum-enters-war-mode}
+
+December 8, 2026
+
+Q1 2027
+
+The Ethereum Foundation says post-quantum and post-AI security "is now the top priority of everyone at the EF". "Until Ethereum is post-quantum on Mainnet, the EF is in war mode", it writes, and it favors targeting the Hegotá release on Mainnet in Q1 2027.
+
+Link: https://blog.ethereum.org/2026/12/08/pqai-2
+
+When states set compliance dates for quantum-resistant cryptography, presidents order the machine built and the defenses raised, private capital commits billions in the same months, and an AI model turns up a new theoretical attack on the very standards meant to replace today’s cryptography, the risk profile has changed. The biggest names in quantum have independently converged on the same year: 2029. That year is now a deadline. And since December 2026, the instruction from Washington and from nine of the largest tech companies is the same: migrate as soon as possible. By December 8, Cloudflare, Anthropic and OpenAI had pulled their own migrations into 2027, and the Ethereum Foundation had declared war mode.
 
 ## 02 · Q-day, and the fault line it draws. {#q-day-and-the-fault-line}
 
@@ -309,11 +342,15 @@ physical qubits, as estimated at the time · log scale · not one series
 
 ~19,400 · Sep 2026 · ECDLP-256, secp256k1 (IonQ, trapped ions), ~26 days (link: https://eprint.iacr.org/2026/1916)
 
+#### AI makes the attack cheaper, without a quantum computer {#ai-makes-the-attack-cheaper}
+
 The pressure is not only from labs. September 2026: an [open leaderboard](https://ecdsa.fail) where humans and AI agents compete to make one step of Shor’s algorithm cheaper cut its score by 86% in months. By early December the same board read 92%. Note that this is one step in the stack a quantum attack needs, the full stack is still far from cheap.
 
 [ECDSA.Fail, arXiv:2609.09582](https://arxiv.org/abs/2609.09582), 9 Sep 2026 · [project site](https://ecdsa.fail) · [code](https://github.com/Layr-Labs/ecdsafail-challenge) · read 2026-09-12 · board re-read 2026-12-04
 
 Seven of the 36 authors work at StarkWare and the Starknet Foundation. (source: the author, checked 2026-12-04)
+
+The second strand does not wait for quantum hardware at all. In late 2026, AI models found weaknesses in the mathematics of cryptography in use today: [a new theoretical attack on lattices](https://starknetthesis.io/quantum#ai-finds-a-lattice-attack), then [weaknesses Anthropic and OpenAI found in some of the cryptography that protects the internet](https://starknetthesis.io/quantum#two-ai-labs-find-weaknesses). Neither breaks the post-quantum standards, but nobody can say which assumption gives way next. That is why the ability to swap schemes quickly matters.
 
 - Conditional estimates
 - Physical qubits
@@ -356,7 +393,7 @@ Bitcoin’s signatures are ECDSA and Schnorr, and neither survives Shor. One pub
 
 **What it costs**
 
-StarkWare is explicit about what this is not: QSB does not make Bitcoin itself quantum-safe, and it would not help an address whose public key was already published. The paper estimates $75 to $150 of cloud GPU compute for the off-chain search behind a single transaction, and the transactions it produces are non-standard, so they never travel the ordinary mempool and need a direct path to a miner. It works, and it shows what quantum safety costs on a chain that was not built for it.
+StarkWare is explicit about what this is not: QSB does not make Bitcoin itself quantum-safe, and it would not help an address whose public key was already published. The paper estimates $75 to $150 of cloud GPU compute for the off-chain search behind a single transaction. StarkWare has since reported lower costs for preparing one: [from $320 to $59](https://x.com/StarkWareLtd/status/2109651021622354225) on October 12, 2026, then [from $60 to $3](https://x.com/StarkWareLtd/status/2127824803210076403) on December 1. The transactions it produces are non-standard, so they never travel the ordinary mempool and need a direct path to a miner. It works, and it shows what quantum safety costs on a chain that was not built for it.
 
 - 1,200 logical qubits, whole ECDLP-256 circuit
 - 6.9M BTC
@@ -390,6 +427,8 @@ On Starknet, signature logic lives in the account contract, not in the protocol.
 
 December 2026 made this more than a convenience. The schemes demonstrated so far, Falcon and ML-DSA, are lattice-based, and lattices are now under closer scrutiny. On Starknet a signature scheme is not a protocol commitment: an account that adopts one can replace it later the same way, with one transaction, while the proofs underneath stay hash-based. [StarkWare calls this cryptographic agility](https://starkware.co/blog/is-starknet-post-quantum-secure/), "a network’s ability to replace its cryptography without disrupting its operation".
 
+Nobody knows which assumption AI weakens next. Starknet’s proofs rest on hash functions alone, and an account can change its signature scheme in one transaction, keeping its address and funds.
+
 Most chains
 
 - Protocol-level hard fork
@@ -415,6 +454,7 @@ WALLET / ACCOUNT CONTRACT
 - Two teams wrote Falcon-512 accounts in Cairo independently, and neither needed the protocol to change: signature logic lives in the account, so shipping a post-quantum one takes nobody’s permission.
 - October 2026: StarkWare sent a testnet transaction signed with an ML-DSA key that a phone generated and held inside its secure hardware, verified onchain without a hard fork. (source: https://starkware.co/blog/is-starknet-post-quantum-secure/, checked 2026-12-03)
 - October 2026: independent developer Juno, who is not affiliated with StarkWare, showed on testnet that an existing account can switch to hybrid ECDSA and Falcon-512 signatures in a single transaction, keeping its address and funds, across the eleven wallet account classes he found in active mainnet use. (source: https://starkware.co/blog/is-starknet-post-quantum-secure/, checked 2026-12-03)
+- 17 December 2026: [post-quantum accounts went live in Bramble Wallet](https://x.com/Starknet/status/2133540325910266114), for users who opt in.
 
 Simply put, quantum-safe accounts can be deployed on Starknet Mainnet today, and adopting one is a single transaction for the user rather than a migration for the network.
 
@@ -478,7 +518,7 @@ State trie hashing Address derivation OS program & config hash
 | --- | --- | --- | --- | --- |
 | Accounts | ECDSA (Stark curve) | Post-quantum account | Demonstrated | Account owners |
 
-**Accounts** {#accounts}: Standard Starknet accounts still sign with ECDSA on the Stark curve, which a large quantum computer running Shor’s algorithm could forge. Protocol upgrades leave existing accounts as they are: an account becomes post-quantum only when its owner moves it. Demonstrated so far: an OpenZeppelin Falcon-512 account on mainnet (July 2026), an ML-DSA account signed from phone secure hardware on testnet (October 2026), and an independent in-place migration prototype on Sepolia (October 2026). What remains: wallet support, key management, audits and adoption.
+**Accounts** {#accounts}: Standard Starknet accounts still sign with ECDSA on the Stark curve, which a large quantum computer running Shor’s algorithm could forge. Protocol upgrades leave existing accounts as they are: an account becomes post-quantum only when its owner moves it. Demonstrated so far: an OpenZeppelin Falcon-512 account on mainnet (July 2026), an ML-DSA account signed from phone secure hardware on testnet (October 2026), and an independent in-place migration prototype on Sepolia (October 2026). Since December 17, 2026, post-quantum accounts have been [live in Bramble Wallet](https://x.com/Starknet/status/2133540325910266114) for users who opt in; default accounts in other wallets still sign with ECDSA. What remains: wider wallet support, key management, audits and adoption.
 
 Source [StarkWare Quantum Hub, roadmap and migration register (updated 24 November 2026)](https://quantum.starkware.co/roadmap), read 2026-12-03
 
@@ -486,9 +526,9 @@ Accounts
 
 The owner’s move
 
-When wallets support it
+Opt-in, wallet by wallet
 
-Account owners choose when to adopt a post-quantum account, once wallets support it. No network upgrade is involved.
+Account owners choose when to adopt a post-quantum account. Bramble Wallet has offered one since December 17, 2026; default accounts in other wallets still sign with ECDSA. No network upgrade is involved.
 
 Accounts
 
@@ -530,20 +570,22 @@ Fallback Starknet’s sequencer can already post state diffs as calldata instead
 
 **Base layer** {#base-layer}: On October 8, 2026, StarkWare CEO [Eli Ben-Sasson](https://x.com/EliBenSasson/status/2108110129572741426) asked publicly whether Starknet should become an L1 for post-quantum agility, and [Starknet](https://x.com/Starknet/status/2108113391525204034) confirmed the same day that it was actively considering it. A non-binding [Snapshot poll](https://starkware.co/blog/whats-next-following-the-starknet-l1-vote/) of STRK stakers and delegators followed from October 15 to 22: 93.52% of voting power backed researching it, with 3,236 votes cast.
 
-On December 3, 2026, Ben-Sasson set out the plan in a [vision paper](https://x.com/EliBenSasson/status/2128529650976473282), “Starknet L1: Post-Quantum Money”. It proposes a lean base chain that only holds and moves assets, whose first signature schemes are all hash-based. STRK would be its native asset, and today’s Starknet would keep running as a layer on top of it, settling to it through ZK-STARKs.
+On December 3, 2026, Ben-Sasson set out the plan in a [vision paper](https://x.com/EliBenSasson/status/2128529650976473282), “Starknet L1: Post-Quantum Money”. It proposes a lean base chain that only holds and moves assets, whose first signature schemes are all hash-based. [STRK](https://starknetthesis.io/strk) would be its native asset, and today’s Starknet would keep running as a layer on top of it, settling to it through ZK-STARKs.
+
+On December 9, 2026, the node code went public on [GitHub](https://github.com/starkware-libs/starknet-l1), where it is described as not audited and running only on development networks, and [Starknet said that day](https://x.com/Starknet/status/2130656639560950204) that the public testnet would follow in about 40 days. Its [December 22 post on consensus and finality](https://l1.starknet.io/L1/blog/starknet-l1-consensus-and-finality) proposes a base layer secured by proof of work through merged mining with [Bitcoin](https://starknetthesis.io/btcfi), with a finality rule that stops finalized blocks from being reorganized.
 
 Roadmap
 
 - Technical papers detailing the full design
 - Community discussion & governance vote
-- Testnet within the next 45 days
+- Public testnet targeted for mid-January 2027
 - Mainnet targeted for Q1 2027
 
 (source: https://x.com/EliBenSasson/status/2128529650976473282, checked 2026-12-04)
 
 - Public status: Vision paper published, [code open-sourced](https://github.com/starkware-libs/starknet-l1) (9 Dec 2026)
 - October poll (non-binding): 93.52% in favor
-- Public testnet: Within 45 days (target)
+- Public testnet: Targeted for mid-January 2027
 - Mainnet target: Q1 2027
 - Ethereum roadmap: [December 2029](https://ethereum.org/roadmap/security/quantum-resistance/)
 
@@ -555,7 +597,7 @@ A new base layer: Starknet L1
 
 Starknet L1, mainnet target Q1 2027
 
-Two surfaces sit outside Starknet’s direct control while it settles on Ethereum: the bridge’s secp syscalls and blob data availability. As an Ethereum L2 they would have followed Ethereum’s schedule, which targets December 2029. Starknet is building its own base layer instead: Starknet L1, proposed on December 3, 2026, with its node code public since December 9. On it, both become Starknet’s to decide.
+Two surfaces sit outside Starknet’s direct control while it settles on Ethereum: the bridge’s secp syscalls and blob data availability. As an Ethereum L2 they would have followed Ethereum’s schedule, which targets December 2029. Starknet is building its own base layer instead: [Starknet L1](https://starknetthesis.io/l1), proposed on December 3, 2026, with its node code public since December 9. On it, both become Starknet’s to decide.
 
 secp syscalls (bridge) Blob data availability (KZG)
 
@@ -587,15 +629,11 @@ StarkWare’s goal for 2027 is post-quantum security across every component Star
 
 Eli Ben-Sasson 01
 
-Video: https://pub-3274162cfa1d48728621d5ec2d0906ad.r2.dev/16x9%20landscape%20%E2%80%93%20Starknet%20could%20become%20an%20L1%20%281%29.mp4
-
 **Tab: Eli Ben-Sasson 02**
 
 #### Where Ethereum is heading, Starknet already is. Why wait?
 
 Eli Ben-Sasson 02
-
-Video: https://pub-3274162cfa1d48728621d5ec2d0906ad.r2.dev/16x9%20landscape%20%E2%80%93%20Where%20Ethereum%20is%20heading%20is%20where%20Starknet%20is%20now%20%281%29.mp4
 
 **Tab: Eli Ben-Sasson 03**
 
@@ -603,15 +641,11 @@ Video: https://pub-3274162cfa1d48728621d5ec2d0906ad.r2.dev/16x9%20landscape%20%E
 
 Eli Ben-Sasson 03
 
-Video: https://pub-3274162cfa1d48728621d5ec2d0906ad.r2.dev/16x9%20landscape%20%E2%80%93%20Built%20for%20post-quantum%20from%20the%20start%20%281%29.mp4
-
 **Tab: Eli Ben-Sasson 04**
 
 #### AI is accelerating the quantum threat. We must prepare now.
 
 Eli Ben-Sasson 04
-
-Video: https://pub-3274162cfa1d48728621d5ec2d0906ad.r2.dev/16x9%20landscape%20%E2%80%93%20AI%20could%20break%20crypto%20first%20%281%29.mp4
 
 In February 2026, Prof. Scott Aaronson joined [StarkWare’s Scientific Advisory Board](https://starkware.co/blog/quantum-computing-expert-scott-aaronson-joins-starkware/) with a clear mandate: pressure-test this roadmap. Every assumption about what quantum computers can and cannot do, every cryptographic choice on the path to end-to-end resistance, now gets challenged by one of the foremost authorities in the field.
 
@@ -655,13 +689,16 @@ Q-day
 
 **Latest Quantum × Starknet news**
 
+- 22 December, 2026: [Second technical blog post explaining the choice of consensus mechanism for Starknet L1](https://x.com/Starknet/status/2135371788347650428?s=20)
+- 17 December, 2026: [Post-quantum accounts are now live in Bramble Wallet](https://x.com/Starknet/status/2133540325910266114?s=20)
+- 15 December, 2026: [First technical blog post explaining the four core principles behind Starknet L1](https://x.com/Starknet/status/2132875684133384560?s=20)
+- 9 December, 2026: [Open-sourcing of the Starknet L1 code](https://x.com/Starknet/status/2130656639560950204?s=20)
 - 4 December, 2026: [Starknet L1 roadmap](https://x.com/StarkWareLtd/status/2128792267918090518?s=20)
 - 3 December, 2026: [Nikita Bier joins Starknet as an advisor, to prepare consumers for the transition to a post-quantum world](https://x.com/nikitabier/status/2128539378649641145)
 - 3 December, 2026: [Release of the Starknet L1 vision paper](https://x.com/EliBenSasson/status/2128529650976473282)
 - 1 December, 2026: [Reduction in the cost of preparing a quantum-safe Bitcoin tx from $60 to $3](https://x.com/StarkWareLtd/status/2127824803210076403?s=20)
 - 3 November, 2026: [Anthropic announced that it is using STARKs for its verifiable AI research](https://x.com/StarkWareLtd/status/2117717695340724544?a=KMHWo1CBsmKhcTXYIKI&s=20)
 - 26 October, 2026: [In less than a week, the Falcon Challenge has reduced Falcon-512 verification costs by 50.2%](https://x.com/StarkWareLtd/status/2114756478301315228?s=20)
-- 22 October, 2026: [93.52% of voting power backs researching a post-quantum Starknet L1](https://starkware.co/blog/whats-next-following-the-starknet-l1-vote/)
 - 22 October, 2026: [The community endorsed the idea of Starknet becoming an independent L1, giving StarkWare and the Starknet Foundation the green light to begin researching the possibility.](https://x.com/Starknet/status/2113220132512420110?s=20)
 - 21 October, 2026: [The Starknet ecosystem launches an open challenge to make quantum-safe signatures cheaper on Starknet](https://x.com/Starknet/status/2112922637848703424?s=20)
 - 15 October, 2026: [The Starknet ecosystem launches a non-binding vote on whether Starknet should become an independent L1](https://x.com/StarkWareLtd/status/2110635783862321354?s=20)
@@ -674,7 +711,7 @@ Q-day
 - 23 September, 2026: [In a single week of the QSB Challenge, the cost of a quantum-safe Bitcoin transaction dropped by 79%](https://x.com/StarkWareLtd/status/2102791757104849320?s=20)
 - Sep 16, 2026: [StarkWare launched the Quantum-Safe Bitcoin Autoresearch Challenge in partnership with Eigen Labs and Yukon Research](https://x.com/StarkWareLtd/status/2100239431764705353)
 - September 10, 2026: [Seven people from StarkWare and the Starknet Foundation are among the co-authors of the ECDSA paper.](https://x.com/StarkWareLtd/status/2098041660655464869?s=20)
-- August 27, 2026: [StarkWare executed the first quantum-safe Bitcoin transaction on mainnet.](https://x.com/avihu28/status/2092742315995480266)
+- August 26, 2026: [StarkWare executed the first quantum-safe Bitcoin transaction on mainnet.](https://x.com/avihu28/status/2092742315995480266)
 - 30 July 2026: [StarkWare launches the Starknet Post-Quantum Hub](https://x.com/StarkWareLtd/status/2082815746632016364)
 - July 2026: [A post-quantum Starknet account, built according to the full Falcon-512 specification, executed a real transaction on Mainnet.](https://x.com/StarkWareLtd/status/2079955780019864015)
 - June 2026: [StarkWare unveils its roadmap to make Starknet fully post-quantum secure, end-to-end](https://x.com/StarkWareLtd/status/2071935303963861074)

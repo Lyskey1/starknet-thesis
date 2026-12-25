@@ -1,9 +1,9 @@
-# The Privacy Thesis: STRK20 and Private Transfers on Starknet
+# What Is STRK20? Private Transfers on Starknet, Explained
 
-Why crypto's radical transparency fails its users, and how Starknet's STRK20 standard enables private transfers, swaps and balances with wallet-level UX.
+STRK20 is Starknet's privacy pool for any token: shield in seconds for about $0.12, swap and lend privately, with a scoped lawful-disclosure path. How it works.
 
 - Page: https://starknetthesis.io/privacy
-- Last modified: 2026-12-04
+- Last modified: 2026-12-24
 - Author: Lyskey
 - Disclosure: Website made for educational purposes only. This is not financial advice. Always DYOR. A personal project, not affiliated with or endorsed by StarkWare. All views expressed here are my own.
 - Live numbers: Figures marked live are refreshed in the browser; the values here are the last ones committed to the site.
@@ -21,6 +21,10 @@ Crypto built the most surveilled financial system in history, by accident. Stark
 - ~$0.12 Lowest privacy fee in DeFi
 
 Starknet made that optional
+
+## What is STRK20? {#what-is-strk20}
+
+STRK20 is Starknet’s privacy standard: one shared pool where any token, from STRK and USDC to ETH and [BTC](https://starknetthesis.io/btcfi), sits shielded in any amount. You shield in seconds from Ready or Xverse, then transfer, swap and lend privately, for about $0.12 per action, settled in [STRK](https://starknetthesis.io/strk). A viewing key is escrowed at entry: only a verified lawful request can use it, and only within its scope.
 
 ## 01 · The cost of being visible {#the-cost-of-being-visible}
 
@@ -201,7 +205,7 @@ At Bitcoin 2013, Eli Ben-Sasson puts succinct zero-knowledge proofs in front of 
 
 Fully private payments on a public ledger, from zero-knowledge proofs, with Eli Ben-Sasson among the authors.
 
-[Zerocash, IEEE S&P 2014](http://zerocash-project.org/paper)
+[Zerocash, IEEE S&P 2014](https://eprint.iacr.org/2014/349)
 
 **Tab: 2016 Zcash founding scientist**
 
@@ -215,7 +219,7 @@ The Zerocash design ships as a live chain, with Eli Ben-Sasson as founding scien
 
 #### StarkWare founded {#starkware-founded}
 
-STARK proofs go to production: transparent, hash-based, built to scale. The proof system that would carry Starknet.
+STARK proofs go to production: transparent, [hash-based](https://starknetthesis.io/quantum), built to scale. The proof system that would carry Starknet.
 
 [StarkWare](https://starkware.co)
 
@@ -263,7 +267,7 @@ Based on that, Starknet built everything around proving, from scratch, optimizin
 
 PROPERTY 01
 
-A privacy system is a consumer product before it is a cryptographic one, and private UX dies at high latency. Starknet runs at around 1,000 TPS today, with 10,000+ targeted for 2027, and latency sits in the hundreds of milliseconds for regular transactions, a few seconds for private ones.
+A privacy system is a consumer product before it is a cryptographic one, and private UX dies at high latency. Starknet has capacity for around 1,000 TPS (a ceiling, not today’s average use), with 10,000+ targeted for 2027, and latency sits in the hundreds of milliseconds for regular transactions, a few seconds for private ones.
 
 ELIMINATES: DEDICATED PRIVACY L1s
 
@@ -309,11 +313,9 @@ From first announcement to a live, multi-asset, wallet-native privacy system: in
 
 ### The foundation everything builds on. {#the-foundation-everything-builds-on}
 
-14,532 BTC
-
 FEE: ~$0.12 · PAID IN STRK SHIELDED IN SECONDS
 
-##### One pool for all assets
+#### One pool for all assets
 
 01
 
@@ -321,7 +323,7 @@ STRK, USDC, USDT, ETH, BTC, memecoins: every asset deepens the same crowd.
 
 A first in crypto: STRK, USDC, USDT, ETH, BTC, memecoins... ALL crypto assets in the same pool. Every new user and asset deepens the same crowd.
 
-##### Any amount, no denominations
+#### Any amount, no denominations
 
 02
 
@@ -329,7 +331,7 @@ Arbitrary amounts through note splitting and merging, no fixed sizes.
 
 Where Tornado forced fixed sizes and fragmented its crowd, the Starknet pool takes arbitrary amounts through note splitting and merging.
 
-##### Fee: ~$0.12 per action
+#### Fee: ~$0.12 per action
 
 03
 
@@ -337,7 +339,7 @@ Charged per action, not per amount, and settled in STRK.
 
 Shielding a billion dollars costs the same as shielding a hundred: the fee is charged per action, not per amount. The protocol targets about $0.12 per action and settles it in STRK; the STRK amount floats, adjusted by the protocol as the price moves.
 
-##### Best-in-class UX
+#### Best-in-class UX
 
 04
 
@@ -345,7 +347,7 @@ A few clicks inside Ready or Xverse, settled in seconds.
 
 A few clicks inside Ready or Xverse, settled in seconds. No separate app, no new seed phrase, no protocol to learn.
 
-##### Security-first stack
+#### Security-first stack
 
 05
 
@@ -353,7 +355,7 @@ Public whitepaper, OpenZeppelin audit, formal Lean model, Apache 2.0.
 
 Public whitepaper, OpenZeppelin audit, formal Lean model with machine-checked theorems, and fully open source under Apache 2.0.
 
-##### Deep DeFi integration
+#### Deep DeFi integration
 
 06
 
@@ -361,7 +363,7 @@ Private swaps, lending, staking and yield, atomic, into live Starknet DeFi.
 
 The pool plugs straight into live Starknet DeFi: private swaps, lending, staking, yield, all atomic, your funds never sitting at a public address in between. And it already reaches other ecosystems: anonymous trading on Polymarket’s liquidity works today, straight from an EVM wallet.
 
-##### A compliance path built in
+#### A compliance path built in
 
 07
 
@@ -523,7 +525,7 @@ Fresh Starknet accounts for DeFi created directly from the privacy pool, with no
 
 ### Anyone can join the ecosystem, at any time. {#anyone-can-join-the-ecosystem-at-any-time}
 
-##### Privacy SDK & Wallet API {#privacy-sdk-wallet-api}
+#### Privacy SDK & Wallet API {#privacy-sdk-wallet-api}
 
 BUILD
 
@@ -531,7 +533,7 @@ The SDK is live and the Wallet API spec is released.
 
 Link: https://strk20.starknet.io/build
 
-##### STRK20 by Example {#strk20-by-example}
+#### STRK20 by Example {#strk20-by-example}
 
 LEARN
 
@@ -539,7 +541,7 @@ How to bring privacy to your specific use case.
 
 Link: https://strk20-by-example.org/
 
-##### The STRK20 RFP {#the-strk20-rfp}
+#### The STRK20 RFP {#the-strk20-rfp}
 
 SHIP
 
@@ -551,55 +553,55 @@ Link: https://strk20.starknet.io/rfp
 
 The pool
 
-Shielded value over time USD, STACKED BY ASSET, DAILY
+Shielded value over time [2](https://starknetthesis.io/privacy#src-pv-2) USD, STACKED BY ASSET, DAILY
 
 [VIEW LIVE](https://starkscan.co/privacy-pool)
 
 [SOURCE: STARKSCAN](https://starkscan.co/privacy-pool) (source: https://strk20-dashboard-production.up.railway.app/agg/shielded-balance, checked 2026-09-20)
 
-Pool composition USD BY ASSET, LATEST
+Pool composition [2](https://starknetthesis.io/privacy#src-pv-2) USD BY ASSET, LATEST
 
 [VIEW LIVE](https://starkscan.co/privacy-pool)
 
 [SOURCE: STARKSCAN](https://starkscan.co/privacy-pool) (source: https://strk20-dashboard-production.up.railway.app/agg/shielded-balance, checked 2026-09-20)
 
-Public vs private, by app EACH APP’S PUBLIC FIGURE AND THE SLICE THAT RAN THROUGH STRK20
+Public vs private, by app [3](https://starknetthesis.io/privacy#src-pv-3) EACH APP’S PUBLIC FIGURE AND THE SLICE THAT RAN THROUGH STRK20
 
 [VIEW LIVE](https://strk20.starknet.io/dashboard)
 
 [SOURCE: STRK20 DASHBOARD](https://strk20.starknet.io/dashboard) (source: https://strk20-dashboard-production.up.railway.app/agg/app-flows, checked 2026-11-16)
 
-Observed pool activities COUNT, ALL-TIME
+Observed pool activities [4](https://starknetthesis.io/privacy#src-pv-4) COUNT, ALL-TIME
 
 [VIEW LIVE](https://strk20.starknet.io/dashboard)
 
 [SOURCE: STRK20 DASHBOARD](https://strk20.starknet.io/dashboard) (source: https://strk20-dashboard-production.up.railway.app/agg/window-ops, checked 2026-11-16)
 
-Transactions COUNT, DAILY
+Transactions [5](https://starknetthesis.io/privacy#src-pv-5) COUNT, DAILY
 
 [VIEW LIVE](https://strk20.starknet.io/dashboard)
 
 [SOURCE: STRK20 DASHBOARD](https://strk20.starknet.io/dashboard) (source: https://strk20-dashboard-production.up.railway.app/agg/transactions, checked 2026-09-20)
 
-New users VIEWING-KEY REGISTRATIONS, DAILY + CUMULATIVE
+New users [6](https://starknetthesis.io/privacy#src-pv-6) VIEWING-KEY REGISTRATIONS, DAILY + CUMULATIVE
 
 [VIEW LIVE](https://strk20.starknet.io/dashboard)
 
 [SOURCE: STRK20 DASHBOARD](https://strk20.starknet.io/dashboard) (source: https://strk20-dashboard-production.up.railway.app/agg/registrations, checked 2026-09-20)
 
-Private swap volume USD, DAILY, LAST 30 DAYS · STARKSCAN OBSERVED
+Private swap volume [7](https://starknetthesis.io/privacy#src-pv-7) USD, DAILY, LAST 30 DAYS · STARKSCAN OBSERVED
 
 [VIEW LIVE](https://strk20.starknet.io/dashboard)
 
 [SOURCE: STRK20 DASHBOARD](https://strk20.starknet.io/dashboard) (source: https://strk20.starknet.io/api/dashboard-sync?source=starkscan, checked 2026-11-16)
 
-DeFi volume privately routed USD BY PROTOCOL, DAILY
+DeFi volume privately routed [8](https://starknetthesis.io/privacy#src-pv-8) USD BY PROTOCOL, DAILY
 
 [VIEW LIVE](https://strk20.starknet.io/dashboard)
 
 [SOURCE: STRK20 DASHBOARD](https://strk20.starknet.io/dashboard) (source: https://strk20-dashboard-production.up.railway.app/agg/routed-volume, checked 2026-09-20)
 
-Revenue PROTOCOL FEES, MEASURED, DAILY + CUMULATIVE
+Revenue [9](https://starknetthesis.io/privacy#src-pv-9) PROTOCOL FEES, MEASURED, DAILY + CUMULATIVE
 
 [VIEW LIVE](https://strk20.starknet.io/dashboard)
 
@@ -645,6 +647,7 @@ One pool for every asset, at the lowest fees of any privacy system with real DeF
 
 **Latest Privacy × Starknet news**
 
+- December 23, 2026: [Anthropic Identifies Starknet’s STRK20 as the Closest Match for Its Next-Generation Private Payment Design](https://x.com/Starknet/status/2135656772224630922)
 - December 01, 2026: [Gloam integrated STRK20 for private payments](https://x.com/gloamtrade/status/2127749728855060581?s=20)
 - November 18, 2026: [Xverse has now integrated multisig support with the STRK20 privacy pool](https://x.com/StarkWareLtd/status/2122752089285706110?s=20)
 - November 11, 2026: [In just a couple of months, Starknet built the most complete privacy ecosystem in crypto](https://x.com/StarkWareLtd/status/2120518952027820446?a=Xo0UFydw5eDcUaP1mWQ&s=20)
@@ -698,6 +701,23 @@ One pool for every asset, at the lowest fees of any privacy system with real DeF
 - Oct 13, 2025: [Privacy becomes the focus](https://x.com/StarkWareLtd/status/1977681198425280960)
 - 2018: [StarkWare founded, STARKs published](https://x.com/StarkWareLtd/status/2058381265884033264)
 - 2014: [The Zerocash whitepaper](https://eprint.iacr.org/2014/349)
+
+## Sources {#sources-privacy}
+
+The live figures in section 05 come from the endpoints below, fetched in your browser. The date is the last time a person checked that each one still returns what the card says.
+
+1. STRK20 dashboard API: [pool summary](https://strk20-dashboard-production.up.railway.app/agg/pool-summary). Used for total shielded value, protected assets and pool users in the row above the charts. Checked 2026-09-20.
+2. STRK20 dashboard API: [shielded balance](https://strk20-dashboard-production.up.railway.app/agg/shielded-balance). Used for shielded value over time and pool composition. Checked 2026-09-20.
+3. STRK20 dashboard API: [app flows](https://strk20-dashboard-production.up.railway.app/agg/app-flows), [DefiLlama, Vesu TVL](https://api.llama.fi/tvl/vesu), [DefiLlama, avnu volume](https://api.llama.fi/summary/aggregators/avnu), [DefiLlama, Polymarket volume](https://api.llama.fi/summary/dexs/polymarket-international). Used for public vs private, by app. Checked 2026-11-16.
+4. STRK20 dashboard API: [pool operations](https://strk20-dashboard-production.up.railway.app/agg/window-ops). Used for observed pool activities. Checked 2026-11-16.
+5. STRK20 dashboard API: [transactions](https://strk20-dashboard-production.up.railway.app/agg/transactions). Used for daily private transactions. Checked 2026-09-20.
+6. STRK20 dashboard API: [registrations](https://strk20-dashboard-production.up.railway.app/agg/registrations). Used for new users, as viewing-key registrations. Checked 2026-09-20.
+7. STRK20 dashboard: [dashboard sync, Starkscan observed](https://strk20.starknet.io/api/dashboard-sync?source=starkscan). Used for private swap volume and volume swapped. Checked 2026-11-16.
+8. STRK20 dashboard API: [routed volume](https://strk20-dashboard-production.up.railway.app/agg/routed-volume). Used for DeFi volume privately routed. Checked 2026-09-20.
+9. STRK20 dashboard API: [fee history](https://strk20-dashboard-production.up.railway.app/agg/tvl-history). Used for revenue chart, measured protocol fees. Checked 2026-09-20.
+10. STRK20 dashboard API: [lifetime revenue](https://strk20-dashboard-production.up.railway.app/agg/lifetime-revenue). Used for revenue and private transaction cost in the row above the charts. Checked 2026-11-16.
+11. STRK20 dashboard API: [lifetime volume](https://strk20-dashboard-production.up.railway.app/agg/lifetime-volume). Used for gross pool flow. Checked 2026-11-16.
+12. STRK20 dashboard API: [lifetime conversions](https://strk20-dashboard-production.up.railway.app/agg/lifetime-conversions). Used for private staking. Checked 2026-11-16.
 
 ---
 

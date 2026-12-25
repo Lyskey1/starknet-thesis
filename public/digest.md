@@ -1,9 +1,9 @@
-# Starknet Digest: Weekly Roundups and Research
+# Starknet News: Weekly Roundups, Monthly Recaps, Research
 
-Weekly roundups, monthly digests and research notes covering what is shipping and changing across the Starknet ecosystem, from the Starknet Research newsletter.
+Every week of Starknet shipping: 249 weekly roundups, 39 monthly recaps and 35 research pieces from the Starknet Research newsletter, newest first.
 
 - Page: https://starknetthesis.io/digest
-- Last modified: 2026-12-04
+- Last modified: 2026-12-24
 - Author: Lyskey
 - Disclosure: Website made for educational purposes only. This is not financial advice. Always DYOR. A personal project, not affiliated with or endorsed by StarkWare. All views expressed here are my own.
 - Live numbers: Figures marked live are refreshed in the browser; the values here are the last ones committed to the site.
@@ -15,9 +15,9 @@ Digest
 
 A thesis only holds if the ecosystem actually ships behind it. Starknet is among the very few ecosystems shipping this much, this consistently, and the digest is the record of it: weekly roundups, monthly recaps, and original research.
 
-- 246 Weekly roundups published
-- 38 Monthly recaps
-- 34 Research articles
+- 249 Weekly roundups published
+- 39 Monthly recaps
+- 35 Research articles
 
 Every week accounted for
 
@@ -25,8 +25,13 @@ The newsletter
 
 ## Latest from the Starknet ecosystem {#latest-from-the-starknet-ecosystem}
 
-**Every issue in the archive (264), newest first**
+**Every issue in the archive (269), newest first**
 
+- 2026-12-21: [Starknet 2026, The Year of Reinvention](https://starknetresearch.substack.com/p/starknet-2026-the-year-of-reinvention) (research)
+- 2026-12-21: [Starknet roundup 249](https://starknetresearch.substack.com/p/starknet-roundup-249) (weekly roundup)
+- 2026-12-14: [Starknet roundup 248](https://starknetresearch.substack.com/p/starknet-roundup-248) (weekly roundup)
+- 2026-12-07: [Starknet monthly recap #39: November 2026](https://starknetresearch.substack.com/p/starknet-monthly-recap-39-november) (monthly recap)
+- 2026-12-07: [Starknet roundup 247](https://starknetresearch.substack.com/p/starknet-roundup-247) (weekly roundup)
 - 2026-11-30: [Starknet roundup 246](https://starknetresearch.substack.com/p/starknet-roundup-246) (weekly roundup)
 - 2026-11-23: [Starknet roundup 245](https://starknetresearch.substack.com/p/starknet-roundup-245) (weekly roundup)
 - 2026-11-16: [Starknet roundup 244](https://starknetresearch.substack.com/p/starknet-roundup-244) (weekly roundup)

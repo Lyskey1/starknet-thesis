@@ -1,9 +1,9 @@
-# Starknet Ecosystem: Builders and Who to Follow
+# Starknet Ecosystem: 75 Projects and 65 Voices to Follow
 
 Who to follow across the Starknet ecosystem: official accounts, StarkWare and Foundation voices, builders and community figures, in one directory.
 
 - Page: https://starknetthesis.io/ecosystem
-- Last modified: 2026-12-04
+- Last modified: 2026-12-24
 - Author: Lyskey
 - Disclosure: Website made for educational purposes only. This is not financial advice. Always DYOR. A personal project, not affiliated with or endorsed by StarkWare. All views expressed here are my own.
 - Section anchors are written {#id}: append #id to the page URL to cite a section.
@@ -14,7 +14,7 @@ Every project, every voice, on one chain.
 
 Powered by Starknet: Every project shipping on the network, in one place.
 
-Projects: 69 · Voices: 66
+Projects: 75 · Voices: 65
 
 **Featured: New · 2026 yearly recap**
 
@@ -33,10 +33,9 @@ The projects & the voices
 - Starknet Foundation ([@StarknetFndn](https://x.com/StarknetFndn)): Official account of the Starknet Foundation · category: Official accounts
 - Cairo ([@CairoLang](https://x.com/CairoLang)): Official account of the Cairo Language, managed by StarkWare · category: Official accounts
 
-#### Bridges (11) {#bridges}
+#### Bridges (12) {#bridges}
 
 - StarkGate ([@StarkWareLtd](https://x.com/StarkWareLtd)): Canonical Ethereum bridge · category: Bridges
-- Atomiq Labs ([@atomiqlabs](https://x.com/atomiqlabs)): Trustless Bitcoin bridge · category: Bridges
 - Layerswap ([@layerswap](https://x.com/layerswap)): Transfers from exchanges and chains · category: Bridges
 - Near Intents ([@near_intents](https://x.com/near_intents)): Intent-based cross-chain swaps · category: Bridges
 - Rhino.fi ([@rhinofi](https://x.com/rhinofi)): Multi-chain bridge · category: Bridges
@@ -46,8 +45,10 @@ The projects & the voices
 - Hyperlane ([@hyperlane](https://x.com/hyperlane)): Permissionless interoperability layer · category: Bridges
 - Garden ([@gardenfi](https://x.com/gardenfi)): Bitcoin bridge · category: Bridges
 - ShapeShift ([@ShapeShift](https://x.com/ShapeShift/status/2111155216368148847)): Cross-chain trading · category: Bridges
+- Rhea ([@Rhea](https://x.com/rhea_finance)): Chain abstraction liquidity layer · category: Bridges
+- Omnisea ([@Omnisea](https://x.com/omnisea)): LayerZero-powered bridge · category: Bridges
 
-#### DeFi (15) {#defi}
+#### DeFi (19) {#defi}
 
 - AVNU ([@avnu_fi](https://x.com/avnu_fi)): DEX aggregator · category: DeFi
 - Ekubo ([@EkuboProtocol](https://x.com/EkuboProtocol)): AMM · category: DeFi
@@ -55,44 +56,45 @@ The projects & the voices
 - Endur ([@endurfi](https://x.com/endurfi)): Liquid staking · category: DeFi
 - Vesu ([@vesuxyz](https://x.com/vesuxyz)): Lending/borrowing · category: DeFi
 - Troves ([@trovesfi](https://x.com/trovesfi)): DeFi vaults · category: DeFi
-- arcxtrade ([@arcxtrade](https://x.com/arcxtrade)): Yield farming on Perps · category: DeFi
-- OffMarket ([@OffMarketcx](https://x.com/OffMarketcx)): Privacy on top of Polymarket · category: DeFi
+- arcxtrade ([@arcxtrade](https://x.com/arcxtrade)): Pre-TGE points markets & tokenized stocks · category: DeFi
 - Opus ([@OpusMoney](https://x.com/OpusMoney)): CASH stablecoin · category: DeFi
-- ForgeYields ([@ForgeYields](https://x.com/ForgeYields)): Cross-chain yield · category: DeFi
 - 0DFinance ([@0DFinance](https://x.com/0DFinance)): PropAMM · category: DeFi
 - Mist Cash ([@_mistcash](https://x.com/_mistcash)): Private payments · category: DeFi
 - Zylith ([@ZylithFi](https://x.com/ZylithFi)): Dark pool · category: DeFi
-- Typhoon ([@Typhoon_mixer](https://x.com/Typhoon_mixer)): Mixer · category: DeFi
-- Brove ([@just_brove_it](https://x.com/just_brove_it)): Bitcoin portal · category: DeFi
+- Typhoon ([@Typhoon](https://x.com/Typhoon)): Agentic finance · category: DeFi
+- Gloam ([@Gloam](https://x.com/Gloam)): Private Money · category: DeFi
+- Privacy Pools ([@Privacy Pools](https://x.com/Privacy%20Pools)): Privacy pools · category: DeFi
+- Sats Terminal ([@Sats Terminal](https://x.com/SatsTerminal)): Bitcoin Hub · category: DeFi
+- Pulsar ([@Pulsar](https://x.com/PulsarMoneyApp)): Neobank · category: DeFi
+- Launchy ([@Launchy](https://x.com/StarkLaunchy)): Token Launchpad · category: DeFi
+- DashX ([@DashX](https://x.com/DashXHQ)): Private Payroll · category: DeFi
+- Haven ([@Haven](https://x.com/Haven_Hn_)): Private Neobank · category: DeFi
 
-#### Consumer apps & gaming (18) {#consumer}
+#### Consumer apps & gaming (14) {#consumer}
 
 - Realms ([@realms_gg](https://x.com/realms_gg)): Age of Empires onchain · category: Consumer apps & gaming
 - strkworld ([@strkworld](https://x.com/strkworld)): Explore everything Starknet in a gamified way · category: Consumer apps & gaming
 - Loot Survivor ([@LootSurvivor](https://x.com/LootSurvivor)): RPG dungeon crawler · category: Consumer apps & gaming
 - Jokers of Neon ([@jokers_of_neon](https://x.com/jokers_of_neon)): Strategy card game · category: Consumer apps & gaming
 - Blob Arena ([@Blobarena](https://x.com/Blobarena)): Pokemon-like fight · category: Consumer apps & gaming
-- Medieval_Tech ([@Medieval_Tech](https://x.com/Medieval_Tech)): AMMA Prediction · category: Consumer apps & gaming
+- Medieval_Tech ([@Medieval_Tech](https://x.com/Medieval_Tech)): Armored MMA Predictions · category: Consumer apps & gaming
 - Gaffer ([@Play_Gaffer](https://x.com/Play_Gaffer)): Fantasy football · category: Consumer apps & gaming
 - Cartridge ([@cartridge_gg](https://x.com/cartridge_gg)): Gaming wallet · category: Consumer apps & gaming
 - Summit ([@summitdotgame](https://x.com/summitdotgame)): 1v1 fighting game · category: Consumer apps & gaming
 - LootRealms ([@LootRealms](https://x.com/LootRealms)): Gaming DAO · category: Consumer apps & gaming
-- Abyss ([@abyssdotfun](https://x.com/abyssdotfun)): Roguelite slot-machine · category: Consumer apps & gaming
-- Everyday ([@everydaydotapp](https://x.com/everydaydotapp)): Prediction markets on yourself · category: Consumer apps & gaming
-- Ponzi Land ([@ponzidotland](https://x.com/ponzidotland)): MetaDeFi game · category: Consumer apps & gaming
 - Pistols at Dawn ([@Pistols_gg](https://x.com/Pistols_gg)): 1v1 fighting game · category: Consumer apps & gaming
 - Dark Shuffle ([@darkshuffle_gg](https://x.com/darkshuffle_gg)): Deck-building game · category: Consumer apps & gaming
-- Guess My NFT ([@GuessmyNft](https://x.com/GuessmyNft)): Guess who game · category: Consumer apps & gaming
 - Nums ([@numsgg](https://x.com/numsgg)): Numerical arrangement · category: Consumer apps & gaming
-- Escape Saylor ([@Escape Saylor](https://x.com/Escape%20Saylor)): A Subway Surfers-style game · category: Consumer apps & gaming
+- Tone Music ([@Tone Music](https://x.com/tone_music_app)): Tokenizing artists · category: Consumer apps & gaming
 
-#### NFT & Memecoins (5) {#nft}
+#### NFT & Memecoins (6) {#nft}
 
 - Slay ([@SlayOnStarknet](https://x.com/SlayOnStarknet)): Memecoin - NFT - Launchpad · category: NFT & Memecoins
 - StarknetBro ([@StarknetBro](https://x.com/StarknetBro)): Memecoin · category: NFT & Memecoins
 - Schizodio ([@schizodio](https://x.com/schizodio)): NFT & memecoin · category: NFT & Memecoins
 - Ducks Everywhere ([@DucksEverywher2](https://x.com/DucksEverywher2)): NFT collection · category: NFT & Memecoins
 - Element ([@Element_Market](https://x.com/Element_Market)): NFT marketplace · category: NFT & Memecoins
+- Medialane ([@Medialane](https://x.com/medialane_io)): Creator launchpad and NFT marketplace · category: NFT & Memecoins
 
 #### L2 & L3 appchains (6) {#appchains}
 
@@ -103,7 +105,7 @@ The projects & the voices
 - Herodotus ([@HerodotusDev](https://x.com/HerodotusDev)): Data and coprocessing · category: L2 & L3 appchains
 - Storage Proofs ([@StorageProofs](https://x.com/StorageProofs)): Storage Proofs · category: L2 & L3 appchains
 
-#### Tooling (10) {#tooling}
+#### Tooling (14) {#tooling}
 
 - Bramble ([@Bramble](https://x.com/Bramble_fi)): Wallet created and maintained by the Starknet Foundation · category: Tooling
 - Ready ([@ready__x](https://x.com/ready__x)): Wallet · category: Tooling
@@ -115,13 +117,17 @@ The projects & the voices
 - Aegis ([@Aegis_fyi](https://x.com/Aegis_fyi)): Data provider · category: Tooling
 - Cavos ([@cavosxyz](https://x.com/cavosxyz)): Wallet provider · category: Tooling
 - Tongo ([@tongoxyz](https://x.com/tongoxyz)): Confidential ERC20 · category: Tooling
+- Outis Wallet ([@Outis Wallet](https://x.com/outis_wallet)): Privacy focused wallet · category: Tooling
+- Starkscan ([@Starkscan](https://x.com/StarkscanCo)): Explorer · category: Tooling
+- Chance ([@Chance](https://x.com/Chance_)): AI Trading Harness · category: Tooling
+- Voyager ([@Voyager](https://x.com/0xvoyageronline)): Explorer · category: Tooling
 
 ### The voices
 
 #### StarkWare gang (17) {#starkware}
 
 - EliBenSasson ([@EliBenSasson](https://x.com/EliBenSasson)): Co-founder · category: StarkWare gang
-- odin_free ([@odin_free](https://x.com/odin_free)): Head of ecosystem · category: StarkWare gang
+- odin_free ([@odin_free](https://x.com/odin_free)): Head Product Growth · category: StarkWare gang
 - akashneelesh ([@akashneelesh](https://x.com/akashneelesh)): Ecosystem Lead · category: StarkWare gang
 - 8am1am ([@8am1am](https://x.com/8am1am)): Marketing lead · category: StarkWare gang
 - avihu28 ([@avihu28](https://x.com/avihu28)): CPO · category: StarkWare gang
@@ -129,19 +135,19 @@ The projects & the voices
 - starkience ([@starkience](https://x.com/starkience)): Ecosystem · category: StarkWare gang
 - bbrandtom ([@bbrandtom](https://x.com/bbrandtom)): GTM lead · category: StarkWare gang
 - OhadBarta ([@OhadBarta](https://x.com/OhadBarta)): Core Infra · category: StarkWare gang
-- MayaDotan_ ([@MayaDotan_](https://x.com/MayaDotan_)): Privacy lead · category: StarkWare gang
+- MayaDotan_ ([@MayaDotan_](https://x.com/MayaDotan_)): Proving Product Manager · category: StarkWare gang
 - adiiHQ ([@adiiHQ](https://x.com/adiiHQ)): Ecosystem · category: StarkWare gang
 - VolokhIlia ([@VolokhIlia](https://x.com/VolokhIlia)): App lead · category: StarkWare gang
 - Calcutat ([@Calcutat](https://x.com/Calcutat)): Product marketing · category: StarkWare gang
 - LiorGoldberg2 ([@LiorGoldberg2](https://x.com/LiorGoldberg2)): CTO · category: StarkWare gang
 - 0xNagmo ([@0xNagmo](https://x.com/0xNagmo)): Software Engineer · category: StarkWare gang
-- itamardvir ([@itamardvir](https://x.com/itamardvir)): Marketing growth · category: StarkWare gang
+- itamardvir ([@itamardvir](https://x.com/itamardvir)): GTM engineer · category: StarkWare gang
 - HaymanLiron ([@HaymanLiron](https://x.com/HaymanLiron)): COO · category: StarkWare gang
 
-#### Starknet Foundation gang (10) {#snf}
+#### Starknet Foundation gang (11) {#snf}
 
 - blue_clarity ([@blue_clarity](https://x.com/blue_clarity)): Marketing · category: Starknet Foundation gang
-- thedamooo ([@thedamooo](https://x.com/thedamooo)): Head of growth · category: Starknet Foundation gang
+- thedamooo ([@thedamooo](https://x.com/thedamooo)): VP growth · category: Starknet Foundation gang
 - omarespejel ([@omarespejel](https://x.com/omarespejel)): Crypto x AI · category: Starknet Foundation gang
 - robertkp13 ([@robertkp13](https://x.com/robertkp13)): Product · category: Starknet Foundation gang
 - franklyteddy ([@franklyteddy](https://x.com/franklyteddy)): Engineering · category: Starknet Foundation gang
@@ -150,8 +156,9 @@ The projects & the voices
 - dylankugler ([@dylankugler](https://x.com/dylankugler)): Ecosystem · category: Starknet Foundation gang
 - gyanlakshmi ([@gyanlakshmi](https://x.com/gyanlakshmi)): Ecosystem · category: Starknet Foundation gang
 - _mickeymimi ([@_mickeymimi](https://x.com/_mickeymimi)): Event · category: Starknet Foundation gang
+- Krinza ([@Krinza](https://x.com/Krinza)): Social · category: Starknet Foundation gang
 
-#### Builders gang (21) {#builders}
+#### Builders gang (20) {#builders}
 
 - MentorNotPseudo ([@MentorNotPseudo](https://x.com/MentorNotPseudo)): avnu CEO · category: Builders gang
 - itamarl ([@itamarl](https://x.com/itamarl)): Ready CEO · category: Builders gang
@@ -166,7 +173,6 @@ The projects & the voices
 - milancermak ([@milancermak](https://x.com/milancermak)): Opus Founder · category: Builders gang
 - shrameetweets ([@shrameetweets](https://x.com/shrameetweets)): Mist Cash Founder · category: Builders gang
 - fiddybps1 ([@fiddybps1](https://x.com/fiddybps1)): Paradex CEO · category: Builders gang
-- 0xSacha ([@0xSacha](https://x.com/0xSacha)): Forge Yields Founder · category: Builders gang
 - lordOfAFew ([@lordOfAFew](https://x.com/lordOfAFew)): Daydreams founder · category: Builders gang
 - Nadai02010 ([@Nadai02010](https://x.com/Nadai02010)): Brove It CEO · category: Builders gang
 - carldlfr ([@carldlfr](https://x.com/carldlfr)): GuessmyNFT CEO · category: Builders gang
@@ -175,11 +181,10 @@ The projects & the voices
 - lordcumberlord ([@lordcumberlord](https://x.com/lordcumberlord)): Medieval Tech CEO · category: Builders gang
 - alon_haramati ([@alon_haramati](https://x.com/alon_haramati)): Tone CEO · category: Builders gang
 
-#### Shitposter gang (18) {#shitposter}
+#### Shitposter gang (17) {#shitposter}
 
 - Cudan_Svat ([@Cudan_Svat](https://x.com/Cudan_Svat)): Degen lead · category: Shitposter gang
 - Yoyo_343_ ([@Yoyo_343_](https://x.com/Yoyo_343_)): OG community member · category: Shitposter gang
-- 0xCramJam ([@0xCramJam](https://x.com/0xCramJam)): Vesu intern · category: Shitposter gang
 - 0xKodawari ([@0xKodawari](https://x.com/0xKodawari)): Community Manager · category: Shitposter gang
 - FearmeKVV ([@FearmeKVV](https://x.com/FearmeKVV)): OG Community member · category: Shitposter gang
 - 0xEndrit ([@0xEndrit](https://x.com/0xEndrit)): avnu intern · category: Shitposter gang
