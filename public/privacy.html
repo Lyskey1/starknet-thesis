@@ -1783,7 +1783,7 @@ h3.pmv-title { margin: 0 0 22px; font-weight: 300; letter-spacing: -.01em; color
 .pv-hl { display: inline-block; vertical-align: baseline; line-height: 1; white-space: nowrap; padding: 0 .12em 0 .1em;
   background: var(--accent); color: #fff; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .pl-prose { margin-top: 22px; gap: 20px 48px; }
-.pl-prose > .th-pm-intro, .pl-prose > .lead { font-size: 15px; line-height: 1.55; }
+.pl-prose > .th-pm-intro, .pl-prose > .lead { font-size: 15px; line-height: 1.55; color: #9a9a9a; } /* one tone for both paragraphs (2026-12-25): .lead alone is whiter */
 .pl { margin: 30px -24px 0; }
 .pl-title { margin-top: 16px; font-size: 16px; }
 .pl-sum { margin-top: 8px; font-size: 13px; line-height: 1.55; }
@@ -2297,7 +2297,7 @@ a.eco-logo:focus-visible { outline: 2px solid var(--em); outline-offset: 2px; }
 /* in-text links to the sibling pages: the text colour, a quiet underline */
 .pv-xlink { color: inherit; text-decoration: underline; text-decoration-color: rgba(250, 250, 250, .35); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .pv-xlink:hover { text-decoration-color: currentColor; }
-.pv-xlink:focus-visible, .src-ref a:focus-visible, .src-list a:focus-visible { outline: 2px solid var(--accent-text, #e8501a); outline-offset: 2px; border-radius: 2px; }
+.pv-xlink:focus-visible { outline: 2px solid var(--accent-text, #e8501a); outline-offset: 2px; border-radius: 2px; }
 /* the comparison table's "no" mark: a drawn bar like the tick and the half
    disc beside it, so no dash character stands in for a word (the word "no"
    is the visually hidden label next to it) */
@@ -2307,21 +2307,6 @@ a.eco-logo:focus-visible { outline: 2px solid var(--em); outline-offset: 2px; }
 .fx-legend .fx-n { margin-left: 14px; }
 /* source references: a small mono number after a card title, pointing at
    the Sources list (quantum's source-line voice: mono, 11px, muted) */
-.src-ref { margin-left: 2px; font-family: var(--mono); font-size: 11px; line-height: 0; vertical-align: super; letter-spacing: 0; }
-.src-ref a { color: var(--muted); text-decoration: none; padding: 0 2px; }
-.src-ref a:hover { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
-.src-list { max-width: 1160px; margin: 0 auto; padding: 8px 32px 96px; }
-.src-list-h { margin: 0; font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: .04em; color: var(--white); }
-.src-list-note { margin: 8px 0 0; max-width: 78ch; font-family: var(--mono); font-size: 11px; line-height: 1.7; letter-spacing: .04em; color: var(--muted); }
-.src-list-ol { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid rgba(250, 250, 250, .08); }
-.src-list-ol li { display: grid; grid-template-columns: 3ch minmax(0, 1fr); gap: 10px; padding: 9px 0; border-bottom: 1px solid rgba(250, 250, 250, .05);
-  font-family: var(--mono); font-size: 11px; line-height: 1.7; letter-spacing: .04em; color: var(--muted); overflow-wrap: anywhere; }
-.src-list-ol li:target { color: var(--white); }
-.src-list time { white-space: nowrap; }
-.src-list-ol .src-n { color: rgba(250, 250, 250, .45); }
-.src-list a { color: var(--white); text-decoration: underline; text-decoration-color: rgba(250, 250, 250, .3); text-underline-offset: 3px; text-decoration-thickness: 1px; }
-.src-list a:hover { text-decoration-color: currentColor; }
-@media (max-width: 768px) { .src-list { padding: 8px 24px 72px; } }
 </style>
 <script src="js/admin-gate.js"></script>
 </head>
@@ -3077,12 +3062,12 @@ a.eco-logo:focus-visible { outline: 2px solid var(--em); outline-offset: 2px; }
            live; the two chart cards' Starkscan links are correct for them
            (Starkscan is the balances' upstream) and stay. -->
       <div class="pmx-card" data-pmx="shielded" style="--span:8" data-src="https://strk20-dashboard-production.up.railway.app/agg/shielded-balance" data-checked="2026-09-20">
-        <div class="pmx-head"><span class="pmx-t">Shielded value over time <sup class="src-ref"><a href="#src-pv-2" title="Source: STRK20 dashboard API, shielded balance, checked 2026-09-20" aria-label="Source 2: STRK20 dashboard API, shielded balance, checked 2026-09-20">2</a></sup></span><span class="pmx-sub">USD, STACKED BY ASSET, DAILY</span></div>
+        <div class="pmx-head"><span class="pmx-t">Shielded value over time</span><span class="pmx-sub">USD, STACKED BY ASSET, DAILY</span></div>
         <div class="pmx-body"><a class="pmx-live" href="https://starkscan.co/privacy-pool" target="_blank" rel="noopener">VIEW LIVE &rarr;</a></div>
         <a class="pmx-src" href="https://starkscan.co/privacy-pool" target="_blank" rel="noopener">SOURCE: STARKSCAN &#8599;</a>
       </div>
       <div class="pmx-card" data-pmx="comp" style="--span:4" data-src="https://strk20-dashboard-production.up.railway.app/agg/shielded-balance" data-checked="2026-09-20">
-        <div class="pmx-head"><span class="pmx-t">Pool composition <sup class="src-ref"><a href="#src-pv-2" title="Source: STRK20 dashboard API, shielded balance, checked 2026-09-20" aria-label="Source 2: STRK20 dashboard API, shielded balance, checked 2026-09-20">2</a></sup></span><span class="pmx-sub">USD BY ASSET, LATEST</span></div>
+        <div class="pmx-head"><span class="pmx-t">Pool composition</span><span class="pmx-sub">USD BY ASSET, LATEST</span></div>
         <div class="pmx-body"><a class="pmx-live" href="https://starkscan.co/privacy-pool" target="_blank" rel="noopener">VIEW LIVE &rarr;</a></div>
         <a class="pmx-src" href="https://starkscan.co/privacy-pool" target="_blank" rel="noopener">SOURCE: STARKSCAN &#8599;</a>
       </div>
@@ -3092,22 +3077,22 @@ a.eco-logo:focus-visible { outline: 2px solid var(--em); outline-offset: 2px; }
            (dashboard/modules/appflows.js + applivevolume.js). Each row
            carries its own data-src; nothing in the table is a literal. -->
       <div class="pmx-card" data-pmx="apps" style="--span:8" data-src="https://strk20-dashboard-production.up.railway.app/agg/app-flows" data-checked="2026-11-16">
-        <div class="pmx-head"><span class="pmx-t">Public vs private, by app <sup class="src-ref"><a href="#src-pv-3" title="Source: STRK20 dashboard API, app flows, checked 2026-11-16" aria-label="Source 3: STRK20 dashboard API, app flows, checked 2026-11-16">3</a></sup></span><span class="pmx-sub">EACH APP’S PUBLIC FIGURE AND THE SLICE THAT RAN THROUGH STRK20</span></div>
+        <div class="pmx-head"><span class="pmx-t">Public vs private, by app</span><span class="pmx-sub">EACH APP’S PUBLIC FIGURE AND THE SLICE THAT RAN THROUGH STRK20</span></div>
         <div class="pmx-body"><a class="pmx-live" href="https://strk20.starknet.io/dashboard" target="_blank" rel="noopener">VIEW LIVE &rarr;</a></div>
         <a class="pmx-src" href="https://strk20.starknet.io/dashboard" target="_blank" rel="noopener">SOURCE: STRK20 DASHBOARD &#8599;</a>
       </div>
       <div class="pmx-card" data-pmx="acts" style="--span:4" data-src="https://strk20-dashboard-production.up.railway.app/agg/window-ops" data-checked="2026-11-16">
-        <div class="pmx-head"><span class="pmx-t">Observed pool activities <sup class="src-ref"><a href="#src-pv-4" title="Source: STRK20 dashboard API, pool operations, checked 2026-11-16" aria-label="Source 4: STRK20 dashboard API, pool operations, checked 2026-11-16">4</a></sup></span><span class="pmx-sub">COUNT, ALL-TIME</span></div>
+        <div class="pmx-head"><span class="pmx-t">Observed pool activities</span><span class="pmx-sub">COUNT, ALL-TIME</span></div>
         <div class="pmx-body"><a class="pmx-live" href="https://strk20.starknet.io/dashboard" target="_blank" rel="noopener">VIEW LIVE &rarr;</a></div>
         <a class="pmx-src" href="https://strk20.starknet.io/dashboard" target="_blank" rel="noopener">SOURCE: STRK20 DASHBOARD &#8599;</a>
       </div>
       <div class="pmx-card" data-pmx="txs" style="--span:4" data-src="https://strk20-dashboard-production.up.railway.app/agg/transactions" data-checked="2026-09-20">
-        <div class="pmx-head"><span class="pmx-t">Transactions <sup class="src-ref"><a href="#src-pv-5" title="Source: STRK20 dashboard API, transactions, checked 2026-09-20" aria-label="Source 5: STRK20 dashboard API, transactions, checked 2026-09-20">5</a></sup></span><span class="pmx-sub">COUNT, DAILY</span></div>
+        <div class="pmx-head"><span class="pmx-t">Transactions</span><span class="pmx-sub">COUNT, DAILY</span></div>
         <div class="pmx-body"><a class="pmx-live" href="https://strk20.starknet.io/dashboard" target="_blank" rel="noopener">VIEW LIVE &rarr;</a></div>
         <a class="pmx-src" href="https://strk20.starknet.io/dashboard" target="_blank" rel="noopener">SOURCE: STRK20 DASHBOARD &#8599;</a>
       </div>
       <div class="pmx-card" data-pmx="users" style="--span:4" data-src="https://strk20-dashboard-production.up.railway.app/agg/registrations" data-checked="2026-09-20">
-        <div class="pmx-head"><span class="pmx-t">New users <sup class="src-ref"><a href="#src-pv-6" title="Source: STRK20 dashboard API, viewing-key registrations, checked 2026-09-20" aria-label="Source 6: STRK20 dashboard API, viewing-key registrations, checked 2026-09-20">6</a></sup></span><span class="pmx-sub">VIEWING-KEY REGISTRATIONS, DAILY + CUMULATIVE</span></div>
+        <div class="pmx-head"><span class="pmx-t">New users</span><span class="pmx-sub">VIEWING-KEY REGISTRATIONS, DAILY + CUMULATIVE</span></div>
         <div class="pmx-body"><a class="pmx-live" href="https://strk20.starknet.io/dashboard" target="_blank" rel="noopener">VIEW LIVE &rarr;</a></div>
         <a class="pmx-src" href="https://strk20.starknet.io/dashboard" target="_blank" rel="noopener">SOURCE: STRK20 DASHBOARD &#8599;</a>
       </div>
@@ -3116,17 +3101,17 @@ a.eco-logo:focus-visible { outline: 2px solid var(--em); outline-offset: 2px; }
            this source); fetched through /api/strk20-private-swaps because
            the upstream sends no CORS header. Last 30 UTC days. -->
       <div class="pmx-card" data-pmx="swaps" style="--span:4" data-src="https://strk20.starknet.io/api/dashboard-sync?source=starkscan" data-checked="2026-11-16">
-        <div class="pmx-head"><span class="pmx-t">Private swap volume <sup class="src-ref"><a href="#src-pv-7" title="Source: STRK20 dashboard sync, Starkscan observed, checked 2026-11-16" aria-label="Source 7: STRK20 dashboard sync, Starkscan observed, checked 2026-11-16">7</a></sup></span><span class="pmx-sub">USD, DAILY, LAST 30 DAYS · STARKSCAN OBSERVED</span></div>
+        <div class="pmx-head"><span class="pmx-t">Private swap volume</span><span class="pmx-sub">USD, DAILY, LAST 30 DAYS · STARKSCAN OBSERVED</span></div>
         <div class="pmx-body"><a class="pmx-live" href="https://strk20.starknet.io/dashboard" target="_blank" rel="noopener">VIEW LIVE &rarr;</a></div>
         <a class="pmx-src" href="https://strk20.starknet.io/dashboard" target="_blank" rel="noopener">SOURCE: STRK20 DASHBOARD &#8599;</a>
       </div>
       <div class="pmx-card" data-pmx="defi" style="--span:6" data-src="https://strk20-dashboard-production.up.railway.app/agg/routed-volume" data-checked="2026-09-20">
-        <div class="pmx-head"><span class="pmx-t">DeFi volume privately routed <sup class="src-ref"><a href="#src-pv-8" title="Source: STRK20 dashboard API, routed volume, checked 2026-09-20" aria-label="Source 8: STRK20 dashboard API, routed volume, checked 2026-09-20">8</a></sup></span><span class="pmx-sub">USD BY PROTOCOL, DAILY</span></div>
+        <div class="pmx-head"><span class="pmx-t">DeFi volume privately routed</span><span class="pmx-sub">USD BY PROTOCOL, DAILY</span></div>
         <div class="pmx-body"><a class="pmx-live" href="https://strk20.starknet.io/dashboard" target="_blank" rel="noopener">VIEW LIVE &rarr;</a></div>
         <a class="pmx-src" href="https://strk20.starknet.io/dashboard" target="_blank" rel="noopener">SOURCE: STRK20 DASHBOARD &#8599;</a>
       </div>
       <div class="pmx-card" data-pmx="revenue" style="--span:6" data-src="https://strk20-dashboard-production.up.railway.app/agg/tvl-history" data-checked="2026-09-20">
-        <div class="pmx-head"><span class="pmx-t">Revenue <sup class="src-ref"><a href="#src-pv-9" title="Source: STRK20 dashboard API, fee history, checked 2026-09-20" aria-label="Source 9: STRK20 dashboard API, fee history, checked 2026-09-20">9</a></sup></span><span class="pmx-sub">PROTOCOL FEES, MEASURED, DAILY + CUMULATIVE</span></div>
+        <div class="pmx-head"><span class="pmx-t">Revenue</span><span class="pmx-sub">PROTOCOL FEES, MEASURED, DAILY + CUMULATIVE</span></div>
         <div class="pmx-body"><a class="pmx-live" href="https://strk20.starknet.io/dashboard" target="_blank" rel="noopener">VIEW LIVE &rarr;</a></div>
         <a class="pmx-src" href="https://strk20.starknet.io/dashboard" target="_blank" rel="noopener">SOURCE: STRK20 DASHBOARD &#8599;</a>
       </div>
@@ -3219,7 +3204,6 @@ a.eco-logo:focus-visible { outline: 2px solid var(--em); outline-offset: 2px; }
 
   </div>
 
-  <p class="lead th-pm-reveal">And the whole stack is open source under Apache 2.0.</p>
 </section>
 
 <!-- ================= CLOSING ================= -->
@@ -3248,29 +3232,9 @@ a.eco-logo:focus-visible { outline: 2px solid var(--em); outline-offset: 2px; }
   </div>
 </section>
 
-<!-- SOURCES (2026-12-24): the data-src / data-checked pairs this page has
-     always carried, printed once as plain links so a reader, a crawler or an
-     assistant can follow them without running any script. The superscript
-     numbers on the pool cards point here. Static markup: re-check a source,
-     then update its date here AND on the card's data-checked. -->
-<section class="src-list" aria-labelledby="sources-privacy">
-  <h2 id="sources-privacy" class="src-list-h">Sources</h2>
-  <p class="src-list-note">The live figures in section 05 come from the endpoints below, fetched in your browser. The date is the last time a person checked that each one still returns what the card says.</p>
-  <ol class="src-list-ol">
-    <li id="src-pv-1"><span class="src-n" aria-hidden="true">1</span><span>STRK20 dashboard API: <a href="https://strk20-dashboard-production.up.railway.app/agg/pool-summary" target="_blank" rel="noopener">pool summary</a>. Used for total shielded value, protected assets and pool users in the row above the charts. Checked <time datetime="2026-09-20">2026-09-20</time>.</span></li>
-    <li id="src-pv-2"><span class="src-n" aria-hidden="true">2</span><span>STRK20 dashboard API: <a href="https://strk20-dashboard-production.up.railway.app/agg/shielded-balance" target="_blank" rel="noopener">shielded balance</a>. Used for shielded value over time and pool composition. Checked <time datetime="2026-09-20">2026-09-20</time>.</span></li>
-    <li id="src-pv-3"><span class="src-n" aria-hidden="true">3</span><span>STRK20 dashboard API: <a href="https://strk20-dashboard-production.up.railway.app/agg/app-flows" target="_blank" rel="noopener">app flows</a>, <a href="https://api.llama.fi/tvl/vesu" target="_blank" rel="noopener">DefiLlama, Vesu TVL</a>, <a href="https://api.llama.fi/summary/aggregators/avnu" target="_blank" rel="noopener">DefiLlama, avnu volume</a>, <a href="https://api.llama.fi/summary/dexs/polymarket-international" target="_blank" rel="noopener">DefiLlama, Polymarket volume</a>. Used for public vs private, by app. Checked <time datetime="2026-11-16">2026-11-16</time>.</span></li>
-    <li id="src-pv-4"><span class="src-n" aria-hidden="true">4</span><span>STRK20 dashboard API: <a href="https://strk20-dashboard-production.up.railway.app/agg/window-ops" target="_blank" rel="noopener">pool operations</a>. Used for observed pool activities. Checked <time datetime="2026-11-16">2026-11-16</time>.</span></li>
-    <li id="src-pv-5"><span class="src-n" aria-hidden="true">5</span><span>STRK20 dashboard API: <a href="https://strk20-dashboard-production.up.railway.app/agg/transactions" target="_blank" rel="noopener">transactions</a>. Used for daily private transactions. Checked <time datetime="2026-09-20">2026-09-20</time>.</span></li>
-    <li id="src-pv-6"><span class="src-n" aria-hidden="true">6</span><span>STRK20 dashboard API: <a href="https://strk20-dashboard-production.up.railway.app/agg/registrations" target="_blank" rel="noopener">registrations</a>. Used for new users, as viewing-key registrations. Checked <time datetime="2026-09-20">2026-09-20</time>.</span></li>
-    <li id="src-pv-7"><span class="src-n" aria-hidden="true">7</span><span>STRK20 dashboard: <a href="https://strk20.starknet.io/api/dashboard-sync?source=starkscan" target="_blank" rel="noopener">dashboard sync, Starkscan observed</a>. Used for private swap volume and volume swapped. Checked <time datetime="2026-11-16">2026-11-16</time>.</span></li>
-    <li id="src-pv-8"><span class="src-n" aria-hidden="true">8</span><span>STRK20 dashboard API: <a href="https://strk20-dashboard-production.up.railway.app/agg/routed-volume" target="_blank" rel="noopener">routed volume</a>. Used for DeFi volume privately routed. Checked <time datetime="2026-09-20">2026-09-20</time>.</span></li>
-    <li id="src-pv-9"><span class="src-n" aria-hidden="true">9</span><span>STRK20 dashboard API: <a href="https://strk20-dashboard-production.up.railway.app/agg/tvl-history" target="_blank" rel="noopener">fee history</a>. Used for revenue chart, measured protocol fees. Checked <time datetime="2026-09-20">2026-09-20</time>.</span></li>
-    <li id="src-pv-10"><span class="src-n" aria-hidden="true">10</span><span>STRK20 dashboard API: <a href="https://strk20-dashboard-production.up.railway.app/agg/lifetime-revenue" target="_blank" rel="noopener">lifetime revenue</a>. Used for revenue and private transaction cost in the row above the charts. Checked <time datetime="2026-11-16">2026-11-16</time>.</span></li>
-    <li id="src-pv-11"><span class="src-n" aria-hidden="true">11</span><span>STRK20 dashboard API: <a href="https://strk20-dashboard-production.up.railway.app/agg/lifetime-volume" target="_blank" rel="noopener">lifetime volume</a>. Used for gross pool flow. Checked <time datetime="2026-11-16">2026-11-16</time>.</span></li>
-    <li id="src-pv-12"><span class="src-n" aria-hidden="true">12</span><span>STRK20 dashboard API: <a href="https://strk20-dashboard-production.up.railway.app/agg/lifetime-conversions" target="_blank" rel="noopener">lifetime conversions</a>. Used for private staking. Checked <time datetime="2026-11-16">2026-11-16</time>.</span></li>
-  </ol>
-</section>
+<!-- 2026-12-25, owner's review: the printed Sources list and the superscript
+     numbers on the pool cards are gone. Each card still links its source
+     (SOURCE: ...) and carries data-src / data-checked. -->
 </main>
 
 <footer class="vc-footer">
@@ -4544,6 +4508,8 @@ var pvVideoChrome = thVideoChrome({
         !fin(b.public) || !fin(b.private)) return null;
     return { pub: b.public, pri: b.private, at: Date.parse(b.asOf) || 0 };
   }
+  /* the app feeds the activities card reuses (set by loadApps, read by actsRows) */
+  var APPX = null;
   function loadApps(){
     var c = function(p){ return p.catch(function(){ return null; }); };
     return Promise.all([
@@ -4565,6 +4531,7 @@ var pvVideoChrome = thVideoChrome({
       if (routed && Array.isArray(routed.days) && Array.isArray(routed.protocols) && routed.protocols.indexOf('offmarket') !== -1) {
         offPri = routed.days.reduce(function(a, d){ var v = d.byProtocol && d.byProtocol.offmarket; return a + (fin(v) ? v : 0); }, 0);
       }
+      APPX = { flows: ok1 ? flows : null, lp: r[4], troves: r[1], offPri: offPri };
       var got = {
         vesu:      { pub: fin(r[7]) ? r[7] : null, pri: null, soon: true },
         ekubo:     split(r[4], 'starknet-ekubo-lp-nfts-by-strk20-shadow-owners'),
@@ -4623,19 +4590,41 @@ var pvVideoChrome = thVideoChrome({
       { name: 'LENDING',     v: fin(ops.lends) ? ops.lends : null }
     ];
     if (!rows.some(function(r){ return r.v !== null; })) return null;
+    /* 2026-12-25, owner's request: every activity of the app table that the
+       dashboard publishes a count for. A row is added only on a live reading:
+       private transfers (lifetime-conversions), Opus credit and savings
+       actions and ArcX points actions (app-flows), Ekubo LP positions open
+       now (ekubo-lp-tvl; a current count, named as such). No count exists
+       for Troves, OFFMARKET or Supervega actions: Troves accounts and the
+       OFFMARKET volume go to the foot, Supervega has no live figure. */
+    var x = APPX || {}, apps = x.flows && x.flows.apps ? x.flows.apps : {};
+    if (raw.conv && fin(raw.conv.privateTransfers)) rows.push({ name: 'PRIVATE TRANSFERS', v: raw.conv.privateTransfers });
+    var opus = apps.opus;
+    if (opus && opus.status === 'live' && opus.unit === 'actions' && fin(opus.private)) rows.push({ name: 'CREDIT & SAVINGS', v: opus.private });
+    var arcx = apps.arcx;
+    if (arcx && arcx.status === 'live' && Array.isArray(arcx.privateActionDays)) {
+      var pts = arcx.privateActionDays.reduce(function(a, d){ return a + (d && fin(d.value) ? d.value : 0); }, 0);
+      rows.push({ name: 'POINTS', v: pts });
+    }
+    var lp = x.lp, lpOk = lp && lp.schemaVersion === 1 && lp.status === 'live' && fin(lp.openPositions);
+    if (lpOk) rows.push({ name: 'LPING, OPEN POSITIONS', v: lp.openPositions });
     rows.sort(function(a, b){ return (b.v === null ? -1 : b.v) - (a.v === null ? -1 : a.v); });
-    return rows.concat([{ name: 'BORROWING', soon: true }, { name: 'LPING', soon: true }]);
+    return rows.concat(lpOk ? [{ name: 'BORROWING', soon: true }] : [{ name: 'BORROWING', soon: true }, { name: 'LPING', soon: true }]);
   }
   function actsBlock(rows, raw){
     var max = Math.max.apply(null, rows.map(function(r){ return r.v || 0; }).concat([1]));
     var lend = raw.conv && fin(raw.conv.lendVolumeUsd) ? fmtUsd(raw.conv.lendVolumeUsd) : UNAVAILABLE;
+    var x = APPX || {}, extra = '';
+    if (fin(x.offPri) && x.offPri > 0) extra += '<div><span>PREDICTION MARKETS VOLUME</span><b>' + fmtUsd(x.offPri) + '</b></div>';
+    var tv = x.troves;
+    if (tv && tv.schemaVersion === 1 && tv.status === 'live' && fin(tv.observedAccounts)) extra += '<div><span>YIELD STRATEGIES, ACCOUNTS</span><b>' + Math.round(tv.observedAccounts).toLocaleString('en-US') + '</b></div>';
     return '<div class="pmx-comp pmx-acts">' + rows.map(function(r){
       var val = r.soon ? 'SOON' : r.v === null ? UNAVAILABLE : Math.round(r.v).toLocaleString('en-US');
       var pct = r.v ? Math.max(1.5, r.v / max * 100) : 0;
       return '<div class="pmx-comp-r"><span class="n">' + r.name + '</span><span class="v">' + val + '</span>' +
         '<span class="pmx-comp-bar"><i style="width:' + pct.toFixed(1) + '%;background:#6EB5FF"></i></span></div>';
     }).join('') +
-      '<div class="foot"><div><span>LENDING VOLUME</span><b>' + lend + '</b></div><div><span>BORROWING VOLUME</span><b>SOON</b></div></div></div>';
+      '<div class="foot"><div><span>LENDING VOLUME</span><b>' + lend + '</b></div>' + extra + '<div><span>BORROWING VOLUME</span><b>SOON</b></div></div></div>';
   }
 
   var upEl = document.getElementById('pmxUpdated');
@@ -4962,12 +4951,8 @@ var pvVideoChrome = thVideoChrome({
     var foot = (s || d)
       ? '<div class="s">' + (s ? '<span>' + s + '</span>' : '') + (d ? '<b>' + d + '</b>' : '') + '</div>'
       : '';
-    /* the superscript points at this source's line in the page's static
-       Sources list (2026-12-24); the numbers match that list */
-    var ref = { '/agg/pool-summary': 1, '/agg/lifetime-revenue': 10, '/agg/lifetime-volume': 11, '/agg/lifetime-conversions': 12 }[src.replace(API, '')] ||
-      (src.indexOf('dashboard-sync?source=starkscan') >= 0 ? 7 : 0);
     var ck = checked || CHECKED;
-    var sup = ref ? '<sup class="src-ref"><a href="#src-pv-' + ref + '" title="Source ' + ref + ', checked ' + ck + '" aria-label="Source ' + ref + ', checked ' + ck + '">' + ref + '</a></sup>' : '';
+    var sup = ''; // no superscript: the Sources list it pointed to was removed (2026-12-25)
     return '<div class="pmx-stat gx-card" data-src="' + src + '" data-checked="' + ck + '"><div class="l">' + label + (sup ? ' ' + sup : '') + '</div><div class="v">' + v + '</div>' + foot + '</div>';
   }
   function buildStats(raw, silent){
